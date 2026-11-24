@@ -2,15 +2,11 @@
 
 [Repository Guide](../../../README.md) | [English](Assignment.md) | [한국어](Assignment.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-24
 
 This is the week 4 take-home assignment (Week 04 Assignment) of Algorithms. Its topic is divide and conquer: build a web app that compares two approaches for finding the closest pair among points in a 2D plane and visualizes the result on a canvas. It connects to the [Week 4 Lecture](../../../Lecture-Notes/Week04_Divide-and-Conquer-Algorithms/Concepts_Lecture.md).
 
 - **Weight:** 1% of the total grade
-- **Deadline:** Monday before the next theory class, 11:59 PM
-- **Submission:** Submit the source code (`.zip`) and the report (`.pdf`) to the LMS
-
-> **Caution:** The LMS may experience issues near the deadline. Submit by **Sunday** at the latest to avoid problems. Late submissions due to system errors **will not be excused**, and meeting the deadline is the student's responsibility.
 
 ---
 
@@ -102,8 +98,6 @@ week04_assignment/
 *Table 3. Grading criteria and weights*
 
 > **Caution:** Assignment content may appear on **written exams**. If there is a significant discrepancy between your assignment results and your exam performance, a **grade penalty** may apply.
-
-Submit to the LMS before the deadline.
 
 ---
 
