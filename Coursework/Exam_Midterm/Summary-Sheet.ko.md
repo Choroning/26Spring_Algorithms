@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Summary-Sheet.md) | [한국어](Summary-Sheet.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-26
 
 ---
 
@@ -150,7 +150,7 @@ O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!
 3. **마스터 정리:** $T(n) = aT(n/b) + f(n)$ 형태의 점화식을 표준적으로 해결한다.
 
 ### 마스터 정리 빠른 참조
-| Case | 조건 | 결과 |
+| 경우 | 조건 | 결과 |
 |---|---|---|
 | 1 | $f(n) = O(n^{\log_b a - \varepsilon})$ | $\Theta(n^{\log_b a})$ |
 | 2 | $f(n) = \Theta(n^{\log_b a})$ | $\Theta(n^{\log_b a} \log n)$ |
@@ -159,7 +159,7 @@ O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!
 *표 2. 마스터 정리의 세 경우*
 
 ### 마스터 정리 예시표
-| 점화식 | $a, b$ | $n^{\log_b a}$ | $f(n)$ | Case | 결과 |
+| 점화식 | $a, b$ | $n^{\log_b a}$ | $f(n)$ | 경우 | 결과 |
 |---|---|---|---|---|---|
 | $T(n) = 2T(n/2) + n$ | 2, 2 | $n$ | $n$ | 2 | $\Theta(n \log n)$ |
 | $T(n) = T(n/2) + 1$ | 1, 2 | $1$ | $1$ | 2 | $\Theta(\log n)$ |
@@ -552,7 +552,7 @@ $T(n) = 4T(n/2) + n$의 복잡도를 구하라.
 <summary>풀이 보기</summary>
 
 - $a = 4$, $b = 2$이므로 $n^{\log_b a} = n^2$이다.
-- $f(n) = n = O(n^{2 - 1})$이므로 Case 1에 해당한다.
+- $f(n) = n = O(n^{2 - 1})$이므로 경우 1에 해당한다.
 - 따라서 $T(n) = \Theta(n^2)$이다.
 
 </details>
@@ -611,7 +611,7 @@ $X$ = "ABCB", $Y$ = "BDCAB" 의 LCS를 구하라.
 <details>
 <summary>풀이 보기</summary>
 
-**답안:** 마스터 정리의 표준 형태 $T(n) = a T(n/b) + f(n)$에서 $a = 3$, $b = 2$이므로 비교 함수는 $h(n) = n^{\log_2 3} \approx n^{1.585}$이다. $f(n) = n^2$을 $h(n)$과 비교하면 $n^2 = \Omega(n^{1.585 + \varepsilon})$이 $\varepsilon \approx 0.4$로 성립한다. 정규성 조건(Regularity Condition) $a f(n/b) \leq c f(n)$은 $3 (n/2)^2 = 0.75 n^2 \leq 0.75 n^2$로 $c = 0.75 < 1$에 대해 성립하므로 Case 3에 해당한다. 따라서 $T(n) = \Theta(f(n)) = \Theta(n^2)$이다. 이 경우 루트에서의 작업량이 재귀 비용을 지배한다는 의미이며, 이는 재귀 트리의 각 레벨 비용이 기하급수적으로 감소하는 구조이다.
+**답안:** 마스터 정리의 표준 형태 $T(n) = a T(n/b) + f(n)$에서 $a = 3$, $b = 2$이므로 비교 함수는 $h(n) = n^{\log_2 3} \approx n^{1.585}$이다. $f(n) = n^2$을 $h(n)$과 비교하면 $n^2 = \Omega(n^{1.585 + \varepsilon})$이 $\varepsilon \approx 0.4$로 성립한다. 정규성 조건(Regularity Condition) $a f(n/b) \leq c f(n)$은 $3 (n/2)^2 = 0.75 n^2 \leq 0.75 n^2$로 $c = 0.75 < 1$에 대해 성립하므로 경우 3에 해당한다. 따라서 $T(n) = \Theta(f(n)) = \Theta(n^2)$이다. 이 경우 루트에서의 작업량이 재귀 비용을 지배한다는 의미이며, 이는 재귀 트리의 각 레벨 비용이 기하급수적으로 감소하는 구조이다.
 
 </details>
 
