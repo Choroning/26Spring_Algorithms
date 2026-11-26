@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 3, 4
 
@@ -99,8 +99,8 @@ $$A \mod B = (a \mod b) \cdot G$$
 
 ```text
 Euclid(a, b)
-  입력:  정수 a, b  (a >= b >= 0)
-  출력:  GCD(a, b)
+  Input:  integers a, b  (a >= b >= 0)
+  Output: GCD(a, b)
 
   if b == 0
       return a

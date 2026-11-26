@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 15, 25
 
@@ -141,7 +141,7 @@ graph TD
 - 모든 부분 문제를 순서대로 푸는 체계적인 방식이다.
 
 ```text
-하향식 (메모이제이션)                상향식 (테이블화)
+Top-Down (Memoization)          Bottom-Up (Tabulation)
 ┌──────────────────────┐        ┌──────────────────────┐
 │ fib(n):              │        │ f[1] = f[2] = 1      │
 │   if memo[n] exists  │        │ for i = 3 to n:      │
@@ -193,7 +193,7 @@ fib(5)는 두 번, fib(4)는 3번, fib(3)은 5번 계산된다.
 **메모이제이션 (하향식):**
 
 ```text
-f[1] = f[2] = 1; 나머지 모두 = 0
+f[1] = f[2] = 1; all others = 0
 
 fib(n):
     if f[n] != 0: return f[n]
@@ -312,8 +312,8 @@ c[i-1, j-1] + 1 & \text{if } i,j > 0 \text{ and } x_i = y_j \\
 
 ```text
 LCS(m, n):
-    for i = 0 to m: C[i, 0] = 0    // Y가 빈 경우
-    for j = 0 to n: C[0, j] = 0    // X가 빈 경우
+    for i = 0 to m: C[i, 0] = 0    // empty Y
+    for j = 0 to n: C[0, j] = 0    // empty X
     for i = 1 to m:
         for j = 1 to n:
             if x[i] = y[j]:
@@ -478,9 +478,9 @@ $$
 
 ```text
 FloydWarshall(W, n):
-    // W[i,j] = 간선 가중치 (간선이 없으면 infinity)
-    D = W                    // D^(0) 초기화
-    for k = 1 to n:          // 정점 k를 중간으로 추가
+    // W[i,j] = edge weight (infinity if no edge)
+    D = W                    // initialize D^(0)
+    for k = 1 to n:          // add vertex k as intermediate
         for i = 1 to n:
             for j = 1 to n:
                 D[i,j] = min(D[i,j], D[i,k] + D[k,j])
@@ -498,7 +498,7 @@ FloydWarshall(W, n):
 ### 2.12 플로이드-워셜: 예시
 
 ```text
-초기 D^(0):                k=1,2,3,4 후: D^(4):
+Initial D^(0):            After k=1,2,3,4: D^(4):
 |   1   2   3   4         |   1   2   3   4
 |-------------------      |-------------------
 1|  0   3  inf  7         1|  0   3   5   6

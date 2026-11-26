@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 3, 11
 
@@ -68,21 +68,21 @@
 
 ```text
 Coursework/HW01_Algorithm-Design-and-Complexity-Analysis/
-├── Assignment-Explanation.md       # 과제 해설 (영어)
-├── Assignment-Explanation.ko.md    # 과제 해설 (한국어, 이 문서)
-├── Code-Walkthrough.md             # 코드 총정리 (영어)
-├── Code-Walkthrough.ko.md          # 코드 총정리 (한국어)
+├── Assignment-Explanation.md       # Assignment explanation (English, this document)
+├── Assignment-Explanation.ko.md    # Assignment explanation (Korean)
+├── Code-Walkthrough.md             # Code walkthrough (English)
+├── Code-Walkthrough.ko.md          # Code walkthrough (Korean)
 ├── Original/
-│   ├── Assignment.md               # 과제 안내문 (영어)
-│   └── Assignment.ko.md            # 과제 안내문 (한국어)
+│   ├── Assignment.md               # Assignment handout (English)
+│   └── Assignment.ko.md            # Assignment handout (Korean)
 └── Solution/
-    ├── app.py                      # FastAPI 백엔드: 상품 데이터와 검색 엔드포인트
-    ├── locustfile.py               # Locust 부하 테스트 스크립트
-    ├── requirements.txt            # 의존 패키지 목록
+    ├── app.py                      # FastAPI backend: product data and search endpoints
+    ├── locustfile.py               # Locust load test script
+    ├── requirements.txt            # List of dependencies
     └── static/
-        ├── index.html              # 화면 구조
-        ├── style.css               # 화면 스타일
-        └── app.js                  # 검색 요청과 결과 표시
+        ├── index.html              # Page structure
+        ├── style.css               # Page style
+        └── app.js                  # Search requests and result display
 ```
 
 *그림 1. HW1 과제의 디렉토리 구성*
@@ -93,8 +93,8 @@ Coursework/HW01_Algorithm-Design-and-Complexity-Analysis/
 
 ```bash
 cd Coursework/HW01_Algorithm-Design-and-Complexity-Analysis/Solution
-python3 -m pip install -r requirements.txt   # fastapi, uvicorn, locust 설치
-python3 app.py                               # http://localhost:8000 에서 서버 시작
+python3 -m pip install -r requirements.txt   # install fastapi, uvicorn, locust
+python3 app.py                               # start the server at http://localhost:8000
 ```
 
 브라우저에서 `http://localhost:8000`을 열면 검색 화면이 나타난다. 검색창에 상품 이름이나 ID를 넣고 세 버튼 중 하나를 누르거나, Enter 키를 누른다.
@@ -334,13 +334,13 @@ $$
 n = 1,050이면 1,050 × 1,049 / 2 = 550,725번이다. 195번 줄의 `comparisons`가 이 값을 그대로 세어 응답에 담는다. 반복문에 일찍 끝내는 조건이 없으므로 중복이 있든 없든 비교 횟수는 항상 같고, 최선과 최악의 경우가 모두 Θ(n²)이다. `seen_ids`의 확인과 추가는 해시 테이블 연산이어서 평균 O(1)이므로 전체 복잡도를 바꾸지 않는다.
 
 ```text
-n = 5일 때 비교하는 쌍 (i, j)
+Pairs (i, j) compared when n = 5
 
-i = 0:  (0,1) (0,2) (0,3) (0,4)    4번
-i = 1:        (1,2) (1,3) (1,4)    3번
-i = 2:              (2,3) (2,4)    2번
-i = 3:                    (3,4)    1번
-                            합계: 10 = 5 × 4 / 2
+i = 0:  (0,1) (0,2) (0,3) (0,4)    4
+i = 1:        (1,2) (1,3) (1,4)    3
+i = 2:              (2,3) (2,4)    2
+i = 3:                    (3,4)    1
+                          Total: 10 = 5 × 4 / 2
 ```
 
 *그림 4. 중첩 반복문이 비교하는 쌍의 삼각형 모양*
@@ -422,8 +422,8 @@ GET /search/id?id=9999
   -> count 0, results []
 GET /search/id?id=abc
   -> 422 Unprocessable Entity
-GET /search/name?q=Laptop   (q=laptop도 같음)
-  -> count 15, 첫 결과 ID 84 "Premium Laptop" 1296.88
+GET /search/name?q=Laptop   (same for q=laptop)
+  -> count 15, first result ID 84 "Premium Laptop" 1296.88
 GET /search/duplicates
   -> count 129, comparisons 550725
 GET /
@@ -553,7 +553,7 @@ $$
 ```python
 def find_duplicates_linear(products):
     groups = {}
-    for p in products:                      # O(n): 이름별로 모으기
+    for p in products:                      # O(n): group by name
         groups.setdefault(p["name"], []).append(p)
     return [p for g in groups.values() if len(g) > 1 for p in g]   # O(n)
 ```

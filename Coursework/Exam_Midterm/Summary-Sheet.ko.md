@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Summary-Sheet.md) | [한국어](Summary-Sheet.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -109,7 +109,7 @@ gcd(a, b) = gcd(b, a mod b),  gcd(a, 0) = a
 
 ### 이진 탐색 주의
 ```python
-while left <= right:     # 등호 필수
+while left <= right:     # equality is required
     mid = (left + right) // 2
 ```
 **설명:** 정렬된 배열에서 매 단계 중간값과 키를 비교하여 탐색 범위를 절반으로 축소한다. `<=`에서 등호가 빠지면 `left == right`인 마지막 한 원소를 검사하지 않아 실패한다. 복잡도는 $O(\log n)$이다.
@@ -137,7 +137,7 @@ O(g(n)) = \{ f : \exists c > 0, n_0 \geq 0, \forall n \geq n_0, f(n) \leq c \cdo
 
 ### 복잡도 계층
 ```text
-O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!)
+O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2^n) < O(n!)
 ```
 
 ### Big-O 증명 레시피 (다항식)
@@ -236,12 +236,12 @@ O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!
 ### 기본 패턴
 ```text
 DivideAndConquer(P):
-    if P 가 충분히 작으면:
-        직접 해결
+    if P is small enough:
+        solve directly
     else:
-        DIVIDE:   P 를 부분 문제 P1, ..., Pk 로 분할
-        CONQUER:  각 Pi 를 재귀로 해결
-        COMBINE:  부분 해들을 원래 문제의 해로 결합
+        DIVIDE:   split P into subproblems P1, ..., Pk
+        CONQUER:  solve each Pi recursively
+        COMBINE:  combine the partial solutions into a solution of the original problem
 ```
 **설명:** 큰 문제를 독립적인 작은 부분 문제로 나누어 재귀로 풀고 결합하는 패러다임이다. 부분 문제가 서로 겹치지 않으므로 각 부분 문제를 한 번씩만 풀면 된다. 점화식은 보통 $T(n) = aT(n/b) + f(n)$의 형태를 가지며 마스터 정리로 해결한다. 부분 문제가 겹치면 동적 프로그래밍을 써야 한다.
 
@@ -353,14 +353,14 @@ partition(A, p, r):
 
 ### 허프만 코딩
 ```text
-1. 문자 빈도로 최소 힙 Q 를 구성한다.
+1. Build a min-heap Q from the character frequencies.
 2. while |Q| ≥ 2:
      A = extract-min(Q)
      B = extract-min(Q)
-     N = 새 노드, N.freq = A.freq + B.freq
+     N = new node, N.freq = A.freq + B.freq
      N.left = A,  N.right = B
      insert(Q, N)
-3. 루트에서 리프까지의 0/1 경로가 각 문자의 접두 코드이다.
+3. The 0/1 path from the root to each leaf is that character's prefix code.
 ```
 **설명:** 빈도가 가장 낮은 두 노드를 뽑아 합친 뒤 새 노드로 힙에 다시 넣는 과정을 반복한다. 먼저 합쳐지는(빈도가 낮은) 노드는 트리에서 더 깊게 위치하므로 긴 코드가 배정되고, 빈도가 높은 노드는 얕게 위치해 짧은 코드가 배정된다. 루트에서 각 리프까지의 0/1 경로가 바로 접두 코드가 된다. 최적성은 교환 논증으로 증명되며, 핵심은 최저 빈도 두 문자가 반드시 트리에서 형제라는 점이다.
 
@@ -378,11 +378,11 @@ partition(A, p, r):
 ```text
 D[v] = ∞ ; D[s] = 0 ; S = {}
 while S ≠ V:
-    u = S 밖에서 D[u] 가 최소인 정점
+    u = vertex outside S with minimum D[u]
     S += {u}
     for v in neighbors(u) \ S:
         if D[u] + w(u, v) < D[v]:
-            D[v] = D[u] + w(u, v)     # 간선 이완
+            D[v] = D[u] + w(u, v)     # edge relaxation
 ```
 **설명:** 출발 정점 $s$에서 각 정점까지의 최단 거리 $D[v]$를 계산한다. 매 반복에서 아직 확정되지 않은 정점 중 $D$가 최소인 $u$를 확정 집합 $S$에 추가하고, $u$의 이웃들에 대해 간선 이완을 수행한다. 음이 아닌 가중치 가정 덕분에 $S$에 편입된 정점의 $D$ 값은 이후 바뀌지 않는다는 불변식이 성립한다.
 
@@ -439,9 +439,9 @@ else:            c[i][j] = max(c[i-1][j], c[i][j-1])
 ### 편집 거리 점화식
 ```text
 if X[i] == Y[j]: E[i][j] = E[i-1][j-1]
-else:            E[i][j] = 1 + min(E[i-1][j],       # 삭제
-                                   E[i][j-1],       # 삽입
-                                   E[i-1][j-1])     # 교체
+else:            E[i][j] = 1 + min(E[i-1][j],       # delete
+                                   E[i][j-1],       # insert
+                                   E[i-1][j-1])     # replace
 ```
 **설명:** $E[i][j]$는 $X[1..i]$를 $Y[1..j]$로 바꾸는 최소 연산 수이다. 마지막 문자가 일치하면 대각선 값을 그대로 취하고(연산 0), 불일치하면 삭제, 삽입, 교체의 세 경로 중 최소에 1을 더한다. 기저 사례는 $E[i][0] = i$ (i번 삭제), $E[0][j] = j$ (j번 삽입)이다.
 
@@ -455,7 +455,7 @@ else:         K[i][w] = max(K[i-1][w],
 
 ### 플로이드-워셜
 ```text
-for k = 1 to n:     # k 가 반드시 가장 바깥 루프
+for k = 1 to n:     # k must be the outermost loop
     for i = 1 to n:
         for j = 1 to n:
             D[i][j] = min(D[i][j], D[i][k] + D[k][j])

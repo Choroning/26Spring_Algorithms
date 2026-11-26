@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Review.md) | [한국어](Review.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -42,7 +42,7 @@
 
 **학기 전체를 관통하는 흐름:**
 ```text
-문제 해결 ↔ 분할 정복 ↔ 재귀적 사고 ↔ 점화식
+Problem Solving ↔ Divide & Conquer ↔ Recursive Thinking ↔ Recurrence Relations
 ```
 
 *그림 1. 문제 해결, 분할 정복, 재귀적 사고, 점화식의 연결 관계*
@@ -144,7 +144,7 @@ def gcd(a, b):
 ### 2.4 복잡도 계층
 
 ```text
-O(1) ⊂ O(log n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2ⁿ) ⊂ O(n!)
+O(1) ⊂ O(log n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2^n) ⊂ O(n!)
 ```
 
 | 클래스 | 이름 | 예시 | 체감 (n=10⁶) |
@@ -169,7 +169,7 @@ O(1) ⊂ O(log n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2ⁿ) ⊂ 
 ```text
 T(n) = 2T(n/2) + n
      = 4T(n/4) + 2n
-     = 2ᵏ·T(n/2ᵏ) + k·n
+     = 2^k·T(n/2^k) + k·n
      = n·T(1) + n·log₂ n
      = Θ(n log n)
 ```
@@ -297,11 +297,11 @@ PARTITION(A, p, r):
 
 ```text
 DivideAndConquer(P):
-    if P가 충분히 작으면: 직접 해결    (기저)
+    if P is small enough: solve directly    (base case)
     else:
-        DIVIDE     P를 부분 문제 P₁,...,Pₖ로 분할
-        CONQUER    각 Pᵢ를 재귀적으로 해결
-        COMBINE    부분 해들을 원본 P의 해로 결합
+        DIVIDE     P into subproblems P₁,...,P_k
+        CONQUER    each P_i recursively
+        COMBINE    the sub-solutions into a solution to P
 ```
 
 **필수 조건:** 부분 문제가 **독립적**(겹치지 않음). 겹치면 → DP 사용.
@@ -332,7 +332,7 @@ DivideAndConquer(P):
 SELECT(A, p, r, i):
     if p == r: return A[p]
     q = PARTITION(A, p, r)
-    k = q − p + 1          # A[p..r] 내에서 피벗의 순위
+    k = q − p + 1          # pivot rank within A[p..r]
     if i == k: return A[q]
     else if i < k: return SELECT(A, p, q−1, i)
     else:          return SELECT(A, q+1, r, i − k)
@@ -371,10 +371,10 @@ SELECT(A, p, r, i):
 ```text
 Greedy(C):
     S = {}
-    while C ≠ ∅ 이고 S가 미완성:
-        x = C에서 가장 좋아 보이는 원소
+    while C ≠ ∅ and S is not complete:
+        x = the best-looking element in C
         C = C − {x}
-        if S ∪ {x}가 실행 가능:
+        if S ∪ {x} is feasible:
             S = S ∪ {x}
     return S
 ```
@@ -443,11 +443,11 @@ Greedy(C):
 
 ```text
 Dijkstra(G, s):
-    D[v] = ∞, 모든 v; D[s] = 0; S = ∅
+    D[v] = ∞ for all v;  D[s] = 0;  S = ∅
     while S ≠ V:
-        vmin = S에 없으면서 D[v] 최소인 정점
+        vmin = vertex ∉ S with minimum D[v]
         S = S ∪ {vmin}
-        for vmin의 각 이웃 w (w ∉ S):
+        for each neighbor w of vmin with w ∉ S:
             if D[vmin] + weight(vmin, w) < D[w]:     # RELAX
                 D[w] = D[vmin] + weight(vmin, w)
 ```
@@ -515,7 +515,7 @@ Dijkstra(G, s):
 ```text
 FloydWarshall(W, n):
     D = W
-    for k = 1 to n:          # ← 가장 바깥 (이 순서 고정)
+    for k = 1 to n:          # ← OUTERMOST (this order is non-negotiable)
         for i = 1 to n:
             for j = 1 to n:
                 D[i,j] = min(D[i,j], D[i,k] + D[k,j])

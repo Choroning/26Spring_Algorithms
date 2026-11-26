@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 4, 7, 9, 33
 
@@ -238,9 +238,9 @@ $$T(n) = \Theta(f(n))$$
 MERGE-SORT(A, p, r)
   if p < r
     q = floor((p + r) / 2)
-    MERGE-SORT(A, p, q)       // 왼쪽 절반 정렬
-    MERGE-SORT(A, q+1, r)     // 오른쪽 절반 정렬
-    MERGE(A, p, q, r)         // 두 절반 병합
+    MERGE-SORT(A, p, q)       // Sort left half
+    MERGE-SORT(A, q+1, r)     // Sort right half
+    MERGE(A, p, q, r)         // Merge two halves
 ```
 
 교재의 Figure 2.4는 병합 정렬이 정렬된 부분 배열을 아래에서 위로 병합하며 그 길이를 늘려 가는 과정을 보여 준다.
@@ -255,13 +255,13 @@ MERGE-SORT(A, p, r)
 
 ```text
 MERGE(A, p, q, r)
-  n1 = q - p + 1          // 왼쪽 절반의 크기
-  n2 = r - q              // 오른쪽 절반의 크기
-  배열 L[1..n1+1]과 R[1..n2+1]을 생성
+  n1 = q - p + 1          // size of left half
+  n2 = r - q              // size of right half
+  create arrays L[1..n1+1] and R[1..n2+1]
   for i = 1 to n1: L[i] = A[p + i - 1]
   for j = 1 to n2: R[j] = A[q + j]
-  L[n1+1] = ∞             // 보초(sentinel)
-  R[n2+1] = ∞             // 보초(sentinel)
+  L[n1+1] = ∞             // sentinel
+  R[n2+1] = ∞             // sentinel
   i = 1, j = 1
   for k = p to r:
     if L[i] <= R[j]:
@@ -305,18 +305,18 @@ $$T(n) = \Theta(n \log n)$$
 ### 2.3 병합 정렬: 단계별 예시
 
 ```text
-원본:         [38, 27, 43, 3, 9, 82, 10]
-                      ↙ 분할 ↘
-        [38, 27, 43, 3]      [9, 82, 10]
-           ↙ 분할 ↘              ↙ 분할 ↘
-      [38, 27]   [43, 3]    [9, 82]  [10]
-         ↙↘         ↙↘        ↙↘
-      [38] [27]  [43] [3]  [9] [82]
+Original: [38, 27, 43, 3, 9, 82, 10]
+                   ↙ Divide ↘
+     [38, 27, 43, 3]        [9, 82, 10]
+        ↙ Divide ↘           ↙ Divide ↘
+    [38, 27]   [43, 3]    [9, 82]   [10]
+         ↙↘        ↙↘        ↙↘
+      [38] [27] [43] [3]   [9] [82]
          ↘↙         ↘↙        ↘↙
       [27, 38]   [3, 43]    [9, 82]  [10]
-            ↘ 병합 ↙             ↘ 병합 ↙
+            ↘ Merge ↙          ↘ Merge ↙
         [3, 27, 38, 43]       [9, 10, 82]
-                       ↘ 병합 ↙
+                      ↘ Merge ↙
              [3, 9, 10, 27, 38, 43, 82]
 ```
 
@@ -371,14 +371,14 @@ $$T(n) = \Theta(\log n)$$
 정렬된 배열에서 key = **23** 탐색:
 
 ```text
-인덱스: 0   1   2   3   4   5   6   7   8   9
-  값: [3,  8, 11, 15, 20, 23, 29, 31, 48, 65]
+Index: 0   1   2   3   4   5   6   7   8   9
+Value: [3,  8, 11, 15, 20, 23, 29, 31, 48, 65]
 
-단계 1: p=0, r=9, mid=4 → A[4]=20 < 23 → 오른쪽 탐색
-      [                   23, 29, 31, 48, 65]
-단계 2: p=5, r=9, mid=7 → A[7]=31 > 23 → 왼쪽 탐색
-      [23, 29]
-단계 3: p=5, r=6, mid=5 → A[5]=23 == 23 → 인덱스 5에서 발견!
+Step 1: p=0, r=9, mid=4 → A[4]=20 < 23 → search right
+       [                   23, 29, 31, 48, 65]
+Step 2: p=5, r=9, mid=7 → A[7]=31 > 23 → search left
+       [23, 29]
+Step 3: p=5, r=6, mid=5 → A[5]=23 == 23 → found at index 5!
 ```
 
 10개 원소에서 **3번의 비교**만으로 탐색을 마친다(최대 비교 횟수는 $`\lfloor\log_2 10\rfloor + 1 = 4`$).
@@ -403,8 +403,8 @@ $$T(n) = \Theta(\log n)$$
 QUICKSORT(A, p, r)
   if p < r
     q = PARTITION(A, p, r)
-    QUICKSORT(A, p, q-1)    // 피벗 왼쪽 정렬
-    QUICKSORT(A, q+1, r)    // 피벗 오른쪽 정렬
+    QUICKSORT(A, p, q-1)    // Sort left of pivot
+    QUICKSORT(A, q+1, r)    // Sort right of pivot
 ```
 
 > **핵심:** 병합 정렬과 퀵 정렬의 핵심 차이는 다음과 같다. 병합 정렬은 분할이 단순(절반 분할)하고 결합이 어렵다(병합). 반면 퀵 정렬은 분할이 어렵고(피벗 기반 분할) 결합이 자명하다.
@@ -446,19 +446,19 @@ PARTITION(A, p, r)
 ```text
 pivot = A[9] = 15,  i = -1
 
-j=0: A[0]=31 > 15         → 건너뜀            [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]
+j=0: A[0]=31 > 15         → skip              [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]
 j=1: A[1]=8  <= 15 → i=0  → swap(A[0],A[1]) [ 8, 31, 48, 73, 11, 3, 20, 29, 65, 15]
-j=2: A[2]=48 > 15         → 건너뜀            [ 8, 31, 48, 73, 11, 3, 20, 29, 65, 15]
-j=3: A[3]=73 > 15         → 건너뜀            [ 8, 31, 48, 73, 11, 3, 20, 29, 65, 15]
+j=2: A[2]=48 > 15         → skip              [ 8, 31, 48, 73, 11, 3, 20, 29, 65, 15]
+j=3: A[3]=73 > 15         → skip              [ 8, 31, 48, 73, 11, 3, 20, 29, 65, 15]
 j=4: A[4]=11 <= 15 → i=1  → swap(A[1],A[4]) [ 8, 11, 48, 73, 31, 3, 20, 29, 65, 15]
 j=5: A[5]=3  <= 15 → i=2  → swap(A[2],A[5]) [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
-j=6: A[6]=20 > 15         → 건너뜀            [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
-j=7: A[7]=29 > 15         → 건너뜀            [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
-j=8: A[8]=65 > 15         → 건너뜀            [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
+j=6: A[6]=20 > 15         → skip              [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
+j=7: A[7]=29 > 15         → skip              [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
+j=8: A[8]=65 > 15         → skip              [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
 
-최종: swap A[i+1]=A[3]과 A[r]=A[9]:
+Final: swap A[i+1]=A[3] and A[r]=A[9]:
      [ 8, 11,  3, 15, 31, 48, 20, 29, 65, 73]
-                   ^피벗 (인덱스 3)
+                   ^pivot (index 3)
 ```
 
 결과: `[8, 11, 3 | 15 | 31, 48, 20, 29, 65, 73]`
@@ -512,17 +512,17 @@ T(n) \le \max\{T(k-1),\ T(n-k)\} + \Theta(n)
 
 ```text
 SELECT(A, p, r, i)
-  // A[p..r]에서 i번째로 작은 원소를 찾는다
+  // Find the i-th smallest element in A[p..r]
   if p == r
-    return A[p]             // 원소가 하나뿐
-  q = PARTITION(A, p, r)    // 피벗이 인덱스 q에 위치
-  k = q - p + 1             // 피벗은 A[p..r]에서 k번째로 작은 원소
+    return A[p]             // Only one element
+  q = PARTITION(A, p, r)    // Pivot is placed at index q
+  k = q - p + 1             // Pivot is the k-th smallest in A[p..r]
   if i < k
-    return SELECT(A, p, q-1, i)       // 왼쪽에서 탐색
+    return SELECT(A, p, q-1, i)       // Search left
   else if i == k
-    return A[q]                       // 피벗이 정답
+    return A[q]                       // Pivot is the answer
   else
-    return SELECT(A, q+1, r, i-k)     // 오른쪽에서 탐색
+    return SELECT(A, q+1, r, i-k)     // Search right
 ```
 
 - **평균 시간:** $\Theta(n)$
@@ -533,27 +533,27 @@ SELECT(A, p, r, i)
 ### 5.3 선택 예시 1: 2번째로 작은 원소
 
 ```text
-입력: [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]   찾기: i=2
+Input: [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]   Find: i=2
 
-단계 1: pivot=15로 PARTITION
-  결과: [8, 11, 3 | 15 | 31, 48, 20, 29, 65, 73]
-  피벗 위치 k=4 (4번째로 작은 원소)
+Step 1: PARTITION with pivot=15
+  Result: [8, 11, 3 | 15 | 31, 48, 20, 29, 65, 73]
+  Pivot position k=4 (4th smallest element)
 
-  i=2 < k=4 → 왼쪽 그룹 [8, 11, 3]에서 탐색
+  i=2 < k=4 → search left group [8, 11, 3]
 
-단계 2: [8, 11, 3]에서 pivot=3으로 PARTITION
-  결과: [3 | 8, 11]
-  피벗 위치 k=1
+Step 2: PARTITION [8, 11, 3] with pivot=3
+  Result: [3 | 8, 11]
+  Pivot position k=1
 
-  i=2 > k=1 → 오른쪽 그룹 [8, 11]에서 (2-1)=1번째로 작은 원소 탐색
+  i=2 > k=1 → search right group [8, 11] for (2-1)=1st smallest
 
-단계 3: [8, 11]에서 pivot=11로 PARTITION
-  결과: [8 | 11]
-  피벗 위치 k=2
+Step 3: PARTITION [8, 11] with pivot=11
+  Result: [8 | 11]
+  Pivot position k=2
 
-  i=1 < k=2 → 왼쪽 그룹 [8]에서 탐색
+  i=1 < k=2 → search left group [8]
 
-단계 4: 원소가 하나뿐 → 8 반환
+Step 4: Only one element → return 8
 ```
 
 > **참고:** 위 추적의 단계 2는 결과를 [3 | 8, 11]로 적었지만, 4.2절의 PARTITION을 [8, 11, 3]에 그대로 적용하면 피벗 3이 맨 앞 원소 8과 교환되어 [3 | 11, 8]이 된다. 이 경우 단계 3에서는 [11, 8]을 피벗 8로 분할하여 [8 | 11]과 k = 1을 얻고, i = 1 = k이므로 피벗 8을 바로 반환한다. 어느 쪽이든 답은 8이다.
@@ -561,46 +561,46 @@ SELECT(A, p, r, i)
 ### 5.4 선택 예시 2: 7번째로 작은 원소
 
 ```text
-입력: [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]   찾기: i=7
+Input: [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]   Find: i=7
 
-단계 1: pivot=15로 PARTITION
-  결과: [8, 11, 3 | 15 | 31, 48, 20, 29, 65, 73]
-  왼쪽 그룹에 3개 원소, 피벗은 k=4
+Step 1: PARTITION with pivot=15
+  Result: [8, 11, 3 | 15 | 31, 48, 20, 29, 65, 73]
+  Left group has 3 elements, pivot is k=4
 
-  i=7 > k=4 → 오른쪽 그룹 [31, 48, 20, 29, 65, 73]에서
-              (7-4)=3번째로 작은 원소 탐색
+  i=7 > k=4 → search right group [31, 48, 20, 29, 65, 73]
+              for (7-4)=3rd smallest element
 
-단계 2: [31, 48, 20, 29, 65, 73]에서 재귀, 3번째로 작은 원소 찾기
-  pivot=73으로 PARTITION
-  결과: [31, 48, 20, 29, 65 | 73]
-  피벗 위치 k=6
+Step 2: Recurse on [31, 48, 20, 29, 65, 73], find 3rd smallest
+  PARTITION with pivot=73
+  Result: [31, 48, 20, 29, 65 | 73]
+  Pivot position k=6
 
-  i=3 < k=6 → 왼쪽 그룹 [31, 48, 20, 29, 65]에서 탐색
+  i=3 < k=6 → search left group [31, 48, 20, 29, 65]
 
-단계 3: [31, 48, 20, 29, 65]에서 재귀, 3번째로 작은 원소 찾기
-  pivot=65로 PARTITION
-  결과: [31, 48, 20, 29 | 65]
-  피벗 위치 k=5
+Step 3: Recurse on [31, 48, 20, 29, 65], find 3rd smallest
+  PARTITION with pivot=65
+  Result: [31, 48, 20, 29 | 65]
+  Pivot position k=5
 
-  i=3 < k=5 → 왼쪽 그룹 [31, 48, 20, 29]에서 탐색
+  i=3 < k=5 → search left group [31, 48, 20, 29]
 
-단계 4: [31, 48, 20, 29]에서 재귀, 3번째로 작은 원소 찾기
-  pivot=29로 PARTITION
-  결과: [20 | 29 | 31, 48]
-  피벗 위치 k=2
+Step 4: Recurse on [31, 48, 20, 29], find 3rd smallest
+  PARTITION with pivot=29
+  Result: [20 | 29 | 31, 48]
+  Pivot position k=2
 
-  i=3 > k=2 → 오른쪽 그룹 [31, 48]에서 (3-2)=1번째로 작은 원소 탐색
+  i=3 > k=2 → search right group [31, 48] for (3-2)=1st smallest
 
-단계 5: [31, 48]에서 재귀, 1번째로 작은 원소 찾기
-  pivot=48로 PARTITION
-  결과: [31 | 48]
-  피벗 위치 k=2
+Step 5: Recurse on [31, 48], find 1st smallest
+  PARTITION with pivot=48
+  Result: [31 | 48]
+  Pivot position k=2
 
-  i=1 < k=2 → 왼쪽 그룹 [31]에서 탐색
+  i=1 < k=2 → search left group [31]
 
-단계 6: 원소가 하나뿐 → 31 반환
+Step 6: Only one element → return 31
 
-정답: 7번째로 작은 원소는 31이다.
+Answer: The 7th smallest element is 31.
 ```
 
 ### 5.5 선택: 평균 시간 분석
@@ -637,14 +637,14 @@ $$T(n) = T(n-1) + \Theta(n) = \Theta(n^2)$$
 
 ```text
 LINEAR-SELECT(A, p, r, i)
-  // A[p..r]에서 i번째로 작은 원소를 찾는다
-  1. if |A| <= 5: 정렬 후 i번째 원소 반환
-  2. 원소들을 5개씩 그룹으로 나눈다 → ceil(n/5)개 그룹
-  3. 각 그룹의 중앙값을 구한다 → m_1, m_2, ..., m_{ceil(n/5)}
+  // Find the i-th smallest element in A[p..r]
+  1. if |A| <= 5: sort and return the i-th element
+  2. Divide elements into groups of 5 → ceil(n/5) groups
+  3. Find the median of each group → m_1, m_2, ..., m_{ceil(n/5)}
   4. M = LINEAR-SELECT(medians, 1, ceil(n/5), ceil(n/10))
-     // 중앙값들의 중앙값을 재귀적으로 찾는다
-  5. A를 M 기준으로 분할한다
-  6. 적절한 쪽에서 재귀한다
+     // Recursively find the median of medians
+  5. Partition A around M
+  6. Recurse on the appropriate side
 ```
 
 **핵심 통찰:** M은 **균형 잡힌 피벗**임이 보장된다. 대략 $3n/10$개 이상의 원소가 M보다 작고, 대략 $3n/10$개 이상이 M보다 크다.
@@ -656,23 +656,23 @@ LINEAR-SELECT(A, p, r, i)
 **단계 2:** 37개 원소를 5개씩 그룹으로 나눈다:
 
 ```text
-그룹 1: [5, 1, 2, 9, 24]       그룹 5: [34, 6, 20, 32, 4]
-그룹 2: [17, 33, 18, 16, 26]   그룹 6: [35, 15, 25, 11, 8]
-그룹 3: [30, 13, 10, 21, 29]   그룹 7: [28, 23, 27, 22, 19]
-그룹 4: [3, 36, 7, 37, 12]     그룹 8: [31, 14]  (5개 미만)
+Group 1: [5, 1, 2, 9, 24]       Group 5: [34, 6, 20, 32, 4]
+Group 2: [17, 33, 18, 16, 26]   Group 6: [35, 15, 25, 11, 8]
+Group 3: [30, 13, 10, 21, 29]   Group 7: [28, 23, 27, 22, 19]
+Group 4: [3, 36, 7, 37, 12]     Group 8: [31, 14]  (fewer than 5)
 ```
 
 **단계 3:** 각 그룹을 정렬하고 중앙값(3번째 원소)을 취한다:
 
 ```text
-그룹 1: [1,2,5,9,24]      → 중앙값 = 5
-그룹 2: [16,17,18,26,33]  → 중앙값 = 18
-그룹 3: [10,13,21,29,30]  → 중앙값 = 21
-그룹 4: [3,7,12,36,37]    → 중앙값 = 12
-그룹 5: [4,6,20,32,34]    → 중앙값 = 20
-그룹 6: [8,11,15,25,35]   → 중앙값 = 15
-그룹 7: [19,22,23,27,28]  → 중앙값 = 23
-그룹 8: [14,31]           → 중앙값 = 14
+Group 1: [1,2,5,9,24]      → median = 5
+Group 2: [16,17,18,26,33]  → median = 18
+Group 3: [10,13,21,29,30]  → median = 21
+Group 4: [3,7,12,36,37]    → median = 12
+Group 5: [4,6,20,32,34]    → median = 20
+Group 6: [8,11,15,25,35]   → median = 15
+Group 7: [19,22,23,27,28]  → median = 23
+Group 8: [14,31]           → median = 14
 ```
 
 **단계 4:** $`\{5, 18, 21, 12, 20, 15, 23, 14\}`$의 중앙값을 찾는다.
@@ -765,7 +765,7 @@ $T(n) = \Omega(n)$은 자명이므로: $T(n) = \Theta(n)$
         │     ·  │   ·    │
         │        │        │
         └────────┴────────┘
-        중간 띠 (폭 2d)
+        Middle strip (width 2d)
 ```
 
 *그림 10. 분할선 양쪽으로 폭 d씩인 중간 띠*
@@ -781,35 +781,35 @@ $T(n) = \Omega(n)$은 자명이므로: $T(n) = \Theta(n)$
 
 ```text
 CLOSEST-PAIR(S)
-  입력: S — x좌표 기준으로 정렬된 점들
-  출력: 최근접 점 쌍의 거리
+  Input: S — points sorted by x-coordinate
+  Output: distance of the closest pair
 
-  1. if |S| <= 3: 모든 쌍의 거리를 계산하고 최솟값 반환
-  2. S를 x좌표 중앙값 기준으로 S_L과 S_R로 분할
+  1. if |S| <= 3: compute all pairwise distances and return the minimum
+  2. Split S into S_L and S_R at the median x-coordinate
   3. CP_L = CLOSEST-PAIR(S_L)
   4. CP_R = CLOSEST-PAIR(S_R)
   5. d = min(dist(CP_L), dist(CP_R))
-     중간 띠(분할선으로부터 거리 d 이내)에서 최근접 점 쌍 CP_C를 찾는다
-  6. return min(CP_L, CP_C, CP_R) (거리 기준)
+     Find closest pair CP_C in the middle strip (within distance d from dividing line)
+  6. return min(CP_L, CP_C, CP_R) (by distance)
 ```
 
 ### 6.5 최근접 점 쌍: 실행 예시
 
 ```text
-x좌표 정렬된 점: (2,·) (5,·) (10,·) (15,·) (20,·) | (25,·) (26,·) (28,·) (30,·) (37,·)
-                 ←──────── S_L ────────→              ←──────── S_R ────────→
+Points sorted by x: (2,·) (5,·) (10,·) (15,·) (20,·) | (25,·) (26,·) (28,·) (30,·) (37,·)
+                        ←──────── S_L ────────→            ←──────── S_R ────────→
 
-단계 1: S_L에서 재귀 → CP_L (거리 = 10)
-단계 2: S_R에서 재귀 → CP_R (거리 = 15)
-단계 3: d = min(10, 15) = 10
+Step 1: Recurse on S_L → CP_L (distance = 10)
+Step 2: Recurse on S_R → CP_R (distance = 15)
+Step 3: d = min(10, 15) = 10
 
-단계 4: 중간 띠 = x ∈ [20-10, 25+10] = [10, 35] 범위의 점
-       띠 안의 점: (10,·) (15,·) (20,·) (25,·) (26,·) (28,·) (30,·)
+Step 4: Middle strip = points with x ∈ [20-10, 25+10] = [10, 35]
+       Points in strip: (10,·) (15,·) (20,·) (25,·) (26,·) (28,·) (30,·)
 
-단계 5: 띠를 y좌표로 정렬하고 인접 쌍을 검사
-       → CP_C (거리 = 5)를 발견 (예시)
+Step 5: Sort strip by y-coordinate and check adjacent pairs
+       → found CP_C (distance = 5) (example)
 
-단계 6: return min(10, 5, 15) = 5 → CP_C가 최근접 점 쌍
+Step 6: return min(10, 5, 15) = 5 → CP_C is the closest pair
 ```
 
 ### 6.6 최근접 점 쌍: 시간 복잡도

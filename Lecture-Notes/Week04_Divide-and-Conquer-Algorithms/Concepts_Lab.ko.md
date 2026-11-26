@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-04
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 병합 정렬을 구현하고 재귀 실행 트리를 추적할 수 있다
@@ -105,7 +105,7 @@ merge_sort([38, 27, 43, 3, 9, 82, 10])
 
 ```python
 def merge_sort_trace(arr, depth=0):
-    """재귀 호출을 시각화하는 병합 정렬."""
+    """Merge sort that visualizes recursive calls."""
     indent = "  " * depth
     print(f"{indent}merge_sort({arr})")
 
@@ -147,13 +147,13 @@ def merge_sort_trace(arr, depth=0):
 **문제**: 정렬되지 않은 배열에서 k번째로 작은 원소를 찾아라.
 
 ```text
-배열:   [7, 10, 4, 3, 20, 15, 8]
-정렬:   [3, 4, 7, 8, 10, 15, 20]
+Array:   [7, 10, 4, 3, 20, 15, 8]
+Sorted:  [3, 4, 7, 8, 10, 15, 20]
 
-1번째로 작은 원소 = 3
-2번째로 작은 원소 = 4
-3번째로 작은 원소 = 7
-4번째로 작은 원소 = 8    <-- 중앙값
+1st smallest = 3
+2nd smallest = 4
+3rd smallest = 7
+4th smallest = 8    <-- median
 ```
 
 **두 가지 접근법:**
@@ -174,26 +174,26 @@ def merge_sort_trace(arr, depth=0):
 퀵 정렬의 **분할(partition)** 단계를 사용하되, **한쪽**으로만 재귀한다.
 
 ```text
-[7, 10, 4, 3, 20, 15, 8]에서 4번째로 작은 원소 찾기
-                             k = 3 (0-인덱스)
+Find the 4th smallest in [7, 10, 4, 3, 20, 15, 8]
+                             k = 3 (0-indexed)
 
-단계 1: 랜덤 피벗 = 10, 분할:
+Step 1: Random pivot = 10, partition:
         [7, 4, 3, 8]  [10]  [20, 15]
-        ^-- 4개 원소    ^-- 인덱스 4
-        k=3 < 4, 왼쪽만 탐색
+        ^-- 4 elements  ^-- index 4
+        k=3 < 4, search left only
 
-단계 2: 랜덤 피벗 = 4, 분할:
+Step 2: Random pivot = 4, partition:
         [3]  [4]  [7, 8]
-              ^-- 인덱스 1
-        k=3 > 1, 오른쪽 탐색
-        새로운 k = 3 - 2 = 1 (오른쪽 부분 배열에서)
+              ^-- index 1
+        k=3 > 1, search right
+        new k = 3 - 2 = 1 (within right subarray)
 
-단계 3: 랜덤 피벗 = 7, 분할:
+Step 3: Random pivot = 7, partition:
         []  [7]  [8]
-             ^-- 인덱스 0
-        k=1 > 0, 오른쪽 부분 배열 [8]로 재귀.
-        원소가 하나뿐 -> 8을 반환.
-        이것이 전체에서 4번째로 작은 원소이다.
+             ^-- index 0
+        k=1 > 0, recurse into right subarray [8].
+        Single element -> return 8.
+        This is the 4th smallest element overall.
 ```
 
 *그림 2. 랜덤 선택으로 4번째로 작은 원소를 찾는 과정*
@@ -207,20 +207,20 @@ import random
 
 def partition(arr, left, right, pivot_idx):
     pivot = arr[pivot_idx]
-    # 피벗을 맨 끝으로 이동하여 방해되지 않게 한다
+    # Move pivot to the end so it's out of the way
     arr[pivot_idx], arr[right] = arr[right], arr[pivot_idx]
-    store = left  # "작은 원소" 영역과 "미정렬" 영역의 경계
+    store = left  # Boundary between "smaller" and "unsorted" regions
     for i in range(left, right):
         if arr[i] < pivot:
-            # 현재 원소를 "작은 원소" 영역으로 교환
+            # Swap current element into the "smaller" region
             arr[i], arr[store] = arr[store], arr[i]
             store += 1
-    # 피벗을 최종 정렬 위치에 배치
+    # Place pivot in its final sorted position
     arr[store], arr[right] = arr[right], arr[store]
-    return store  # 피벗의 최종 인덱스를 반환
+    return store  # Return the pivot's final index
 
 def randomized_select(arr, left, right, k):
-    """k번째로 작은 원소를 찾는다 (0-인덱스)."""
+    """Find the k-th smallest element (0-indexed)."""
     if left == right:
         return arr[left]
     pivot_idx = random.randint(left, right)
@@ -239,14 +239,14 @@ def randomized_select(arr, left, right, k):
 
 ```python
 def kth_smallest(arr, k):
-    """래퍼: k번째로 작은 원소를 반환한다 (0-인덱스)."""
-    data = arr[:]  # 원본 변경을 방지하기 위해 복사본으로 작업
+    """Wrapper: returns the k-th smallest element (0-indexed)."""
+    data = arr[:]  # work on a copy to avoid mutating the original
     return randomized_select(data, 0, len(data) - 1, k)
 
-# 랜덤 선택: O(n) 평균
+# Randomized select: O(n) average
 result1 = kth_smallest(big_data, n // 2)
 
-# 정렬 + 인덱싱: O(n log n)
+# Sort + index: O(n log n)
 result2 = sorted(big_data)[n // 2 - 1]
 ```
 
@@ -255,10 +255,10 @@ result2 = sorted(big_data)[n // 2 - 1]
 **N = 1,000,000에서의 결과:**
 
 ```text
-방법                 시간        복잡도
-----------------------------------------
-랜덤 선택            0.15s     O(n) 평균
-정렬 + 인덱싱        0.85s     O(n log n)
+Method                  Time      Complexity
+-----------------------------------------
+Randomized Select       0.15s     O(n) average
+Sort + Index            0.85s     O(n log n)
 ```
 
 **핵심 통찰**: 랜덤 선택은 각 단계에서 한쪽 분기만 처리하므로, 문제 크기가 매번 절반으로 줄어든다고 근사하면 평균적으로 O(n) + O(n/2) + O(n/4) + ... = O(2n) = O(n) 작업을 수행한다.
@@ -281,7 +281,7 @@ result2 = sorted(big_data)[n // 2 - 1]
          10 |        o (12,10)
             |
           4 |  o (3,4)
-          3 | o (2,3)   <-- 최근접 점 쌍: 거리 = sqrt(2) ~ 1.41
+          3 | o (2,3)   <-- closest pair: distance = sqrt(2) ~ 1.41
           1 |     o (5,1)
             +--+--+--+--+--+--+--+--+---> x
                2  5  12       40
@@ -303,26 +303,26 @@ result2 = sorted(big_data)[n // 2 - 1]
 #### 2.3.2 분할 정복 전략
 
 ```text
-1. 점들을 x좌표로 정렬
-2. 중간점에서 왼쪽과 오른쪽 절반으로 분할
+1. Sort points by x-coordinate
+2. Split into left and right halves at the midpoint
 
-   왼쪽(LEFT) |  오른쪽(RIGHT)
+       LEFT   |   RIGHT
    o    o     |     o       o
       o       |        o
          o    |  o
               |
             mid_x
 
-3. 왼쪽에서 최근접 점 쌍을 재귀적으로 찾기  -> d_L
-4. 오른쪽에서 최근접 점 쌍을 재귀적으로 찾기 -> d_R
+3. Recursively find closest pair in left  -> d_L
+4. Recursively find closest pair in right -> d_R
 5. d = min(d_L, d_R)
 
-6. 띠(STRIP) 검사: mid_x로부터 거리 d 이내의 점들
-   (최근접 점 쌍이 두 절반에 걸쳐 있을 수 있다!)
+6. STRIP check: points within distance d from mid_x
+   (the closest pair might span the two halves!)
 
         |<- d ->|<- d ->|
-        |  strip 영역   |
-        |   o        o  |  <- 이 점들만 검사
+        |  strip region |
+        |   o        o  |  <- only check these points
         |      o        |
 ```
 
@@ -334,14 +334,14 @@ result2 = sorted(big_data)[n // 2 - 1]
 import math
 
 def dist(p1, p2):
-    """두 점 사이의 유클리드 거리."""
+    """Euclidean distance between two points."""
     return math.sqrt((p1[0]-p2[0])**2 + (p1[1]-p2[1])**2)
 
-# closest_pair_bruteforce(pts)는 모든 쌍을 O(n^2)으로 검사한다;
-# n <= 3일 때 기저 사례로 사용된다.
+# closest_pair_bruteforce(pts) checks all pairs in O(n^2);
+# used as the base case when n <= 3.
 
 def closest_pair_dc(points):
-    """O(n log n): 분할 정복 접근."""
+    """O(n log n): divide and conquer approach."""
     points_sorted = sorted(points, key=lambda p: p[0])
     return _closest_dc(points_sorted)
 
@@ -359,10 +359,10 @@ def _closest_dc(pts):
     best = left_result if left_result[0] <= right_result[0] \
                        else right_result
 
-    # 띠(strip) 검사 — 핵심 사실: 띠 안의 각 점에 대해 최대 7개의
-    # 다른 점만 검사하면 된다 (y 방향으로 거리 d 이내인 점들).
-    # 각 절반의 점들은 최소 d만큼 떨어져 있으므로, d x 2d 직사각형 안에
-    # 상수 개의 점만 들어갈 수 있다. 따라서 띠 검사는 총 O(n)이다.
+    # Strip check — Key fact: for any point in the strip, at most 7 other
+    # points need to be checked (those within distance d in the y-direction).
+    # Points in each half are at least d apart, so only a constant number
+    # fit in a d x 2d rectangle. This keeps the strip check at O(n) total.
     strip = [p for p in pts if abs(p[0] - mid_x) < d]
     strip.sort(key=lambda p: p[1])
     for i in range(len(strip)):
@@ -383,11 +383,11 @@ def _closest_dc(pts):
 완전 탐색과 분할 정복의 실행 시간을 입력 크기별로 비교하면 다음과 같다.
 
 ```text
-N       완전 탐색         분할 정복       속도 향상
+N       Brute Force     Divide & Conquer  Speedup
 ----------------------------------------------
-100     0.0030s         0.0020s        1.5배
-1,000   0.3000s         0.0100s         30배
-5,000   7.5000s         0.0600s        125배
+100     0.0030s         0.0020s           1.5x
+1,000   0.3000s         0.0100s           30x
+5,000   7.5000s         0.0600s           125x
 ```
 
 *(근사값이며, 실행 결과는 다를 수 있다.)*
@@ -395,10 +395,10 @@ N       완전 탐색         분할 정복       속도 향상
 완전 탐색은 금방 비실용적이 되지만, 분할 정복은 입력이 커져도 완만하게 확장된다.
 
 ```text
-시간
+Time
   ^
-  |        x                     x = 완전 탐색 O(n²)
-  |                              o = 분할 정복 O(n log n)
+  |        x                     x = Brute force O(n^2)
+  |                              o = Divide & conquer O(n log n)
   |    x
   |
   | x
@@ -479,9 +479,9 @@ flowchart TD
 이 실습의 알고리즘은 모두 다음 세 단계를 따른다.
 
 ```text
-1. 분할(DIVIDE)   — 문제를 더 작은 부분 문제로 쪼갠다
-2. 정복(CONQUER)  — 각 부분 문제를 재귀적으로 해결한다
-3. 결합(COMBINE)  — 부분 문제의 해를 합친다
+1. DIVIDE    -- Break the problem into smaller subproblems
+2. CONQUER   -- Solve each subproblem recursively
+3. COMBINE   -- Merge the subproblem solutions
 ```
 
 ---

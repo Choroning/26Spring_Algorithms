@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 분리 연쇄법으로 충돌을 해결하는 해시 테이블의 삽입, 조회, 삭제, 부하율 계산을 구현할 수 있다
@@ -90,9 +90,9 @@
 - `load_factor()`: 부하율 `count / size`를 돌려준다.
 
 ```text
-테이블 크기 = 7
+Table size = 7
 put("apple", 3)  -> bucket[hash("apple") % 7]
-put("banana", 5) -> 같은 버킷인가, 다른 버킷인가?
+put("banana", 5) -> same or different bucket?
 ```
 
 두 키가 같은 버킷에 들어가는지는 `hash("apple") % 7`과 `hash("banana") % 7`이 같은지에 달려 있다. 같으면 두 쌍이 한 체인에 차례로 놓이고, 다르면 각자 다른 체인에 놓인다. 어느 경우든 `get`은 그 키의 버킷 하나의 체인만 훑는다.
@@ -103,19 +103,19 @@ put("banana", 5) -> 같은 버킷인가, 다른 버킷인가?
 class HashTableChaining:
     def __init__(self, size=10):
         self.size = size
-        self.table = [[] for _ in range(size)]   # 버킷마다 빈 리스트(체인)
-        self.count = 0                           # 저장된 키-값 쌍의 수
+        self.table = [[] for _ in range(size)]   # An empty list (chain) per bucket
+        self.count = 0                           # Number of stored key-value pairs
 
     def _hash(self, key):
-        return hash(key) % self.size             # 0 ~ size-1의 버킷 번호
+        return hash(key) % self.size             # Bucket number in 0 to size-1
 
     def put(self, key, value):
         idx = self._hash(key)
         for i, (k, v) in enumerate(self.table[idx]):
             if k == key:
-                self.table[idx][i] = (key, value)  # 같은 키가 있으면 값만 갱신
+                self.table[idx][i] = (key, value)  # Same key present: update the value only
                 return
-        self.table[idx].append((key, value))        # 새 키는 체인 끝에 추가
+        self.table[idx].append((key, value))        # New key: append to the end of the chain
         self.count += 1
 
     def get(self, key):
@@ -123,19 +123,19 @@ class HashTableChaining:
         for k, v in self.table[idx]:
             if k == key:
                 return v
-        return None                                 # 체인 끝까지 없으면 None
+        return None                                 # None if not found by the end of the chain
 
     def delete(self, key):
         idx = self._hash(key)
         for i, (k, v) in enumerate(self.table[idx]):
             if k == key:
-                self.table[idx].pop(i)              # 체인에서 그 쌍만 제거
+                self.table[idx].pop(i)              # Remove only that pair from the chain
                 self.count -= 1
                 return True
         return False
 
     def load_factor(self):
-        return self.count / self.size               # 부하율 = n / m
+        return self.count / self.size               # Load factor = n / m
 ```
 
 - **`_hash`:** Python 내장 `hash()`의 값을 테이블 크기로 나눈 나머지를 버킷 번호로 쓴다.
@@ -156,8 +156,8 @@ for i, bucket in enumerate(ht.table):
     print(i, bucket)
 print("load factor:", round(ht.load_factor(), 3))
 
-ht.put(17, "C2")                  # 갱신: count는 그대로
-print(ht.get(17), ht.get(31))     # 31도 버킷 3이지만 체인에 없음
+ht.put(17, "C2")                  # Update: count stays the same
+print(ht.get(17), ht.get(31))     # 31 is also bucket 3 but not in the chain
 print(ht.delete(3), ht.delete(3))
 print(3, ht.table[3], "load factor:", round(ht.load_factor(), 3))
 ```
@@ -198,9 +198,9 @@ True False
 - 테이블이 가득 차면 예외를 발생시킨다.
 
 ```text
-테이블 크기 = 7
-put("apple")  -> 슬롯 3
-put("banana") -> 슬롯 3이 차 있으므로 슬롯 4를 확인
+Table size = 7
+put("apple")  -> slot 3
+put("banana") -> slot 3 occupied, try slot 4
 ```
 
 ### 3.2 풀이 코드
@@ -209,7 +209,7 @@ put("banana") -> 슬롯 3이 차 있으므로 슬롯 4를 확인
 class HashTableProbing:
     def __init__(self, size=10):
         self.size = size
-        self.keys = [None] * size       # None은 빈 슬롯
+        self.keys = [None] * size       # None means an empty slot
         self.values = [None] * size
         self.count = 0
 
@@ -221,9 +221,9 @@ class HashTableProbing:
             raise Exception("Hash table is full")
         idx = self._hash(key)
         while self.keys[idx] is not None and self.keys[idx] != key:
-            idx = (idx + 1) % self.size   # 선형 조사: 다음 슬롯으로
+            idx = (idx + 1) % self.size   # Linear probing: go to the next slot
         if self.keys[idx] is None:
-            self.count += 1               # 빈 슬롯이면 새 키
+            self.count += 1               # An empty slot means a new key
         self.keys[idx] = key
         self.values[idx] = value
 
@@ -234,9 +234,9 @@ class HashTableProbing:
             if self.keys[idx] == key:
                 return self.values[idx]
             idx = (idx + 1) % self.size
-            if idx == start:              # 한 바퀴를 돌았으면 중단
+            if idx == start:              # Stop after one full lap
                 break
-        return None                       # 빈 슬롯을 만나면 키가 없음
+        return None                       # An empty slot means the key is absent
 
     def load_factor(self):
         return self.count / self.size
@@ -286,7 +286,7 @@ C None
 for key in [0, 1, 2]:
     ht.put(key, "X")
 print(ht.keys, ht.load_factor())
-print(ht.get(24))                         # 빈 슬롯이 없으므로 한 바퀴를 돈다
+print(ht.get(24))                         # No empty slot, so it goes one full lap
 for key in [9, 10]:
     try:
         ht.put(key, "new")
@@ -320,7 +320,7 @@ None
 ht = HashTableProbing(size=7)
 for key, value in [(10, "A"), (3, "B"), (17, "C")]:
     ht.put(key, value)
-ht.keys[4] = ht.values[4] = None     # 키 3을 지우고 슬롯 4를 비움
+ht.keys[4] = ht.values[4] = None     # Delete key 3 by emptying slot 4
 ht.count -= 1
 print(ht.keys, ht.get(17))
 ```
@@ -339,23 +339,23 @@ None
 다음은 3.2절의 클래스를 상속하여 묘비를 쓰도록 `put`, `get`, `delete`를 다시 정의한 구현이다.
 
 ```python
-DELETED = object()                    # 묘비: 어떤 키와도 같지 않은 표식
+DELETED = object()                    # Tombstone: a marker equal to no key
 
 class HashTableTombstone(HashTableProbing):
     def put(self, key, value):
         idx = self._hash(key)
-        first_free = None                 # 처음 만난 묘비의 위치
+        first_free = None                 # Position of the first tombstone met
         for _ in range(self.size):
             k = self.keys[idx]
-            if k is None:                 # 빈 슬롯: 키가 테이블에 없음
+            if k is None:                 # Empty slot: the key is not in the table
                 if first_free is None:
                     first_free = idx
                 break
             if k is DELETED:
                 if first_free is None:
-                    first_free = idx      # 재사용 후보만 기억하고 계속 조사
+                    first_free = idx      # Remember a reuse candidate and keep probing
             elif k == key:
-                self.values[idx] = value  # 기존 키는 값만 갱신
+                self.values[idx] = value  # Existing key: update the value only
                 return
             idx = (idx + 1) % self.size
         if first_free is None:
@@ -369,10 +369,10 @@ class HashTableTombstone(HashTableProbing):
         for _ in range(self.size):
             k = self.keys[idx]
             if k is None:
-                return None               # 빈 슬롯에서만 탐색을 멈춤
+                return None               # Stop the search only at an empty slot
             if k is not DELETED and k == key:
                 return self.values[idx]
-            idx = (idx + 1) % self.size   # 묘비는 지나쳐 계속 조사
+            idx = (idx + 1) % self.size   # Pass over tombstones and keep probing
         return None
 
     def delete(self, key):
@@ -382,7 +382,7 @@ class HashTableTombstone(HashTableProbing):
             if k is None:
                 return False
             if k is not DELETED and k == key:
-                self.keys[idx] = DELETED  # 슬롯을 비우지 않고 묘비를 둠
+                self.keys[idx] = DELETED  # Leave a tombstone instead of emptying the slot
                 self.values[idx] = None
                 self.count -= 1
                 return True
@@ -402,8 +402,8 @@ ht = HashTableTombstone(size=7)
 for key, value in [(10, "A"), (3, "B"), (17, "C")]:
     ht.put(key, value)
 print(ht.delete(3), show(ht), ht.get(17))
-ht.put(17, "C2")                      # 묘비 뒤의 17을 찾아 갱신
-ht.put(24, "D")                       # 24는 묘비 자리(슬롯 4)에 들어감
+ht.put(17, "C2")                      # Finds 17 beyond the tombstone and updates it
+ht.put(24, "D")                       # 24 goes into the tombstone's place (slot 4)
 print(show(ht), ht.get(17), ht.get(24), ht.count)
 ```
 
@@ -455,8 +455,8 @@ def chain_probes(m, keys, queries):
     table = [[] for _ in range(m)]
     for k in keys:
         table[k % m].append(k)
-    hit = sum(table[k % m].index(k) + 1 for k in keys) / len(keys)   # 찾을 때까지 비교한 원소 수
-    miss = sum(len(table[q % m]) for q in queries) / len(queries)    # 체인 전체를 비교
+    hit = sum(table[k % m].index(k) + 1 for k in keys) / len(keys)   # Elements compared until found
+    miss = sum(len(table[q % m]) for q in queries) / len(queries)    # Compare the whole chain
     return hit, miss
 
 def probe_probes(m, keys, queries):
@@ -470,18 +470,18 @@ def probe_probes(m, keys, queries):
         i, n = x % m, 1
         while slots[i] is not None and slots[i] != x:
             i, n = (i + 1) % m, n + 1
-        return n                                                     # 확인한 슬롯 수
+        return n                                                     # Number of slots checked
     hit = sum(probes(k) for k in keys) / len(keys)
     miss = sum(probes(q) for q in queries) / len(queries)
     return hit, miss
 
 random.seed(2026)
-m = 1009                                      # 테이블 크기(소수)
+m = 1009                                      # Table size (a prime)
 print(" alpha | chain hit | chain miss | probe hit | probe miss | 1/(1-alpha)")
 for alpha in [0.25, 0.5, 0.75, 0.9]:
     n = int(alpha * m)
     pool = random.sample(range(10**7), n + 2000)
-    keys, queries = pool[:n], pool[n:]        # queries는 테이블에 없는 키
+    keys, queries = pool[:n], pool[n:]        # queries are keys not in the table
     ch, cm = chain_probes(m, keys, queries)
     ph, pm = probe_probes(m, keys, queries)
     print(f" {n/m:5.2f} | {ch:9.2f} | {cm:10.2f} | {ph:9.2f} | {pm:10.2f} | {1/(1-n/m):11.2f}")
@@ -514,8 +514,8 @@ for alpha in [0.25, 0.5, 0.75, 0.9]:
 ```python
 def char_sum_hash(key, size):
     if isinstance(key, int):
-        return key % size                       # 정수 키: k mod m
-    return sum(ord(c) for c in str(key)) % size # 문자열 키: 문자 코드의 합 mod m
+        return key % size                       # Integer key: k mod m
+    return sum(ord(c) for c in str(key)) % size # String key: sum of character codes mod m
 
 for word in ["apple", "banana", "listen", "silent", "enlist"]:
     total = sum(ord(c) for c in word)
@@ -556,16 +556,16 @@ import time
 
 def measure(n, lookups=1000):
     products = [{"id": i, "name": f"Product {i}"} for i in range(n)]
-    product_hash = {p["id"]: p for p in products}      # id -> 상품
+    product_hash = {p["id"]: p for p in products}      # id -> product
     targets = [random.randrange(n) for _ in range(lookups)]
 
     start = time.perf_counter()
-    for t in targets:                                   # 리스트 순차 탐색: O(n)
+    for t in targets:                                   # Sequential list search: O(n)
         result = next((p for p in products if p["id"] == t), None)
     list_time = time.perf_counter() - start
 
     start = time.perf_counter()
-    for t in targets:                                   # 해시 테이블 조회: 평균 O(1)
+    for t in targets:                                   # Hash table lookup: O(1) on average
         result = product_hash.get(t)
     hash_time = time.perf_counter() - start
     return list_time, hash_time

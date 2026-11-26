@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 기초 정렬 알고리즘(선택, 버블, 삽입)을 Python으로 직접 구현할 수 있다
@@ -75,15 +75,15 @@
 ```text
 [64, 34, 25, 12, 22, 11, 90]
 
-Pass 1: 최소=11 찾기    -> [11, 34, 25, 12, 22, 64, 90]
+Pass 1: Find min=11     -> [11, 34, 25, 12, 22, 64, 90]
                             ^^
-Pass 2: 최소=12 찾기    -> [11, 12, 25, 34, 22, 64, 90]
+Pass 2: Find min=12     -> [11, 12, 25, 34, 22, 64, 90]
                                 ^^
-Pass 3: 최소=22 찾기    -> [11, 12, 22, 34, 25, 64, 90]
+Pass 3: Find min=22     -> [11, 12, 22, 34, 25, 64, 90]
                                     ^^
-Pass 4: 최소=25 찾기    -> [11, 12, 22, 25, 34, 64, 90]
+Pass 4: Find min=25     -> [11, 12, 22, 25, 34, 64, 90]
                                         ^^
-완료!                     [11, 12, 22, 25, 34, 64, 90]
+Done!                     [11, 12, 22, 25, 34, 64, 90]
 ```
 
 *그림 1. 선택 정렬의 패스별 배열 상태*
@@ -96,7 +96,7 @@ Pass 4: 최소=25 찾기    -> [11, 12, 22, 25, 34, 64, 90]
 
 ```python
 def selection_sort(arr):
-    """Selection Sort: 최솟값을 찾아 앞으로 교환. O(n²)"""
+    """Selection Sort: Find minimum and swap to front. O(n^2)"""
     a = arr[:]
     n = len(a)
     for i in range(n):
@@ -107,9 +107,9 @@ def selection_sort(arr):
         a[i], a[min_idx] = a[min_idx], a[i]
     return a
 
-# 사용 예시:
+# Example usage:
 print(selection_sort([64, 34, 25, 12, 22, 11, 90]))
-# 출력: [11, 12, 22, 25, 34, 64, 90]
+# Output: [11, 12, 22, 25, 34, 64, 90]
 ```
 
 `arr[:]`는 배열의 **얕은 복사(shallow copy)** 이다. 원본 배열을 수정하지 않고 복사본에서 정렬하기 위한 것이다. `a[i], a[min_idx] = a[min_idx], a[i]`는 Python의 동시 할당(simultaneous assignment)으로, 별도의 임시 변수 없이 두 값을 교환한다.
@@ -123,14 +123,14 @@ print(selection_sort([64, 34, 25, 12, 22, 11, 90]))
 
 Pass 1: [34, 64, 25, 12]  swap(64,34)
         [34, 25, 64, 12]  swap(64,25)
-        [34, 25, 12, 64]  swap(64,12)  <- 64 확정
+        [34, 25, 12, 64]  swap(64,12)  <- 64 fixed
                      ^^
 Pass 2: [25, 34, 12, 64]  swap(34,25)
-        [25, 12, 34, 64]  swap(34,12)  <- 34 확정
+        [25, 12, 34, 64]  swap(34,12)  <- 34 fixed
                  ^^
-Pass 3: [12, 25, 34, 64]  swap(25,12)  <- 25 확정
+Pass 3: [12, 25, 34, 64]  swap(25,12)  <- 25 fixed
              ^^
-완료!   [12, 25, 34, 64]
+Done!   [12, 25, 34, 64]
 ```
 
 *그림 2. 버블 정렬의 패스별 교환 과정*
@@ -141,7 +141,7 @@ Pass 3: [12, 25, 34, 64]  swap(25,12)  <- 25 확정
 
 ```python
 def bubble_sort(arr):
-    """Bubble Sort: 인접 원소를 반복 교환. O(n²)"""
+    """Bubble Sort: Repeatedly swap adjacent elements. O(n^2)"""
     a = arr[:]
     n = len(a)
     for i in range(n):
@@ -168,12 +168,12 @@ def bubble_sort(arr):
 ```text
 [64, 34, 25, 12, 22]
 
-Step 1: [64 | 34, 25, 12, 22]  34 삽입 -> [34, 64 | 25, 12, 22]
-Step 2: [34, 64 | 25, 12, 22]  25 삽입 -> [25, 34, 64 | 12, 22]
-Step 3: [25, 34, 64 | 12, 22]  12 삽입 -> [12, 25, 34, 64 | 22]
-Step 4: [12, 25, 34, 64 | 22]  22 삽입 -> [12, 22, 25, 34, 64]
+Step 1: [64 | 34, 25, 12, 22]  Insert 34 -> [34, 64 | 25, 12, 22]
+Step 2: [34, 64 | 25, 12, 22]  Insert 25 -> [25, 34, 64 | 12, 22]
+Step 3: [25, 34, 64 | 12, 22]  Insert 12 -> [12, 25, 34, 64 | 22]
+Step 4: [12, 25, 34, 64 | 22]  Insert 22 -> [12, 22, 25, 34, 64]
 
-        정렬된 부분 | 미정렬된 부분
+        Sorted portion | Unsorted portion
 ```
 
 *그림 3. 삽입 정렬의 단계별 삽입 과정*
@@ -184,7 +184,7 @@ Step 4: [12, 25, 34, 64 | 22]  22 삽입 -> [12, 22, 25, 34, 64]
 
 ```python
 def insertion_sort(arr):
-    """Insertion Sort: 각 원소를 정렬된 접두사에 삽입. O(n²)"""
+    """Insertion Sort: Insert each element into sorted prefix. O(n^2)"""
     a = arr[:]
     for i in range(1, len(a)):
         key = a[i]
@@ -254,7 +254,7 @@ graph TD
 
 ```python
 def merge_sort(arr):
-    """Merge Sort: 분할, 반쪽 정렬, 병합. O(n log n)"""
+    """Merge Sort: Divide, sort halves, merge. O(n log n)"""
     if len(arr) <= 1:
         return arr[:]
     mid = len(arr) // 2
@@ -288,7 +288,7 @@ def _merge(left, right):
 **아이디어**: 피벗을 선택하고, 피벗보다 작은 원소, 같은 원소, 큰 원소로 분할한 후 재귀한다.
 
 ```text
-피벗 = 43
+pivot = 43
 [38, 27, 43, 3, 9, 82, 10]
 
        < 43          == 43    > 43
@@ -298,7 +298,7 @@ def _merge(left, right):
        |                        |
 [3, 9, 10, 27, 38]             [82]
 
-결과: [3, 9, 10, 27, 38] + [43] + [82]
+Result: [3, 9, 10, 27, 38] + [43] + [82]
      = [3, 9, 10, 27, 38, 43, 82]
 ```
 
@@ -312,7 +312,7 @@ def _merge(left, right):
 
 ```python
 def quick_sort(arr):
-    """Quick Sort: 피벗 기준 분할 후 부분 배열 정렬. 평균 O(n log n)."""
+    """Quick Sort: Partition around pivot, sort subarrays. Average O(n log n)."""
     if len(arr) <= 1:
         return arr[:]
     pivot = arr[len(arr) // 2]
@@ -380,14 +380,14 @@ Quick Sort       0.001s    0.003s     0.03s       0.3s
 **격차 시각화:**
 
 ```text
-시간 (s)
+Time (s)
   ^
   |
-8 |                x              x = 버블 정렬
-  |                               o = 선택 정렬
-6 |                               + = 삽입 정렬
-  |                o              * = 병합 정렬
-4 |                               # = 퀵 정렬
+8 |                x              x = Bubble Sort
+  |                               o = Selection Sort
+6 |                               + = Insertion Sort
+  |                o              * = Merge Sort
+4 |                               # = Quick Sort
   |                +
 2 |
   |
@@ -415,20 +415,20 @@ Flask는 경량 Python 웹 프레임워크이며, `pip install flask`로 설치�
 앱을 실행한 뒤 브라우저에서 `http://localhost:5000`(`http://127.0.0.1:5000`과 같은 주소)을 연다.
 
 ```text
-+-----------------------------------------+
-|  미니 쇼핑몰 - 상품 정렬 데모           |
-|                                         |
-|  상품 수: [1,000 v]                     |
-|                                         |
-|  [버블 정렬로 정렬]  [퀵 정렬로 정렬]   |
-|                                         |
-|  로딩 시간: ______ ms                   |
-|                                         |
-|  상품 목록:                             |
-|  1. 상품 A - ₩12,990                    |
-|  2. 상품 B - ₩24,500                    |
-|  ...                                    |
-+-----------------------------------------+
++---------------------------------------------------+
+|  Mini Shopping Mall - Sort Demo                   |
+|                                                   |
+|  Number of products: [1,000 v]                    |
+|                                                   |
+|  [Sort with Bubble Sort]  [Sort with Quick Sort]  |
+|                                                   |
+|  Loading time: ______ ms                          |
+|                                                   |
+|  Product list:                                    |
+|  1. Product A - 12,990 won                        |
+|  2. Product B - 24,500 won                        |
+|  ...                                              |
++---------------------------------------------------+
 ```
 
 *그림 7. 미니 쇼핑몰 정렬 데모의 화면 구성*
@@ -437,8 +437,8 @@ Flask는 경량 Python 웹 프레임워크이며, `pip install flask`로 설치�
 
 **실험 절차:**
 
-1. **"버블 정렬로 정렬"** 을 클릭하고 로딩 시간을 확인한다.
-2. **"퀵 정렬로 정렬"** 을 클릭하고 로딩 시간을 확인한다.
+1. **`Sort with Bubble Sort`** 를 클릭하고 로딩 시간을 확인한다.
+2. **`Sort with Quick Sort`** 를 클릭하고 로딩 시간을 확인한다.
 3. 상품 수를 **1,000 -> 10,000 -> 50,000**으로 증가시킨다.
 4. 차이를 체감한다.
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 6, 7, 8, 10
 
@@ -229,17 +229,17 @@ In each iteration:
 ```text
 selectionSort(A[], n)          ▷ Sort A[1...n]
 {
-    for last ← n downto 2 {                           ── ①
-        Find the largest element A[k] in A[1...last]; ── ②
-        A[k] ↔ A[last];   ▷ Swap A[k] and A[last]     ── ③
+    for last ← n downto 2 {                           ── (1)
+        Find the largest element A[k] in A[1...last]; ── (2)
+        A[k] ↔ A[last];   ▷ Swap A[k] and A[last]     ── (3)
     }
 }
 ```
 
 **Complexity Analysis:**
-- Loop ① executes **n - 1** times.
-- Finding the maximum ② requires n-1, n-2, ..., 2, 1 comparisons.
-- Swap ③ is constant time.
+- Loop (1) executes **n - 1** times.
+- Finding the maximum (2) requires n-1, n-2, ..., 2, 1 comparisons.
+- Swap (3) is constant time.
 
 $$T(n) = (n-1) + (n-2) + \cdots + 2 + 1 = \frac{n(n-1)}{2} = \Theta(n^2)$$
 
@@ -295,16 +295,16 @@ In each iteration:
 ```text
 bubbleSort(A[], n)             ▷ Sort A[1...n]
 {
-    for last ← n downto 2                            ── ①
-        for i ← 1 to last-1                          ── ②
-            if (A[i] > A[i+1]) then A[i] ↔ A[i+1];   ── ③
+    for last ← n downto 2                            ── (1)
+        for i ← 1 to last-1                          ── (2)
+            if (A[i] > A[i+1]) then A[i] ↔ A[i+1];   ── (3)
 }
 ```
 
 **Complexity Analysis:**
-- Loop ① executes **n - 1** times.
-- Loop ② executes n-1, n-2, ..., 2, 1 times respectively.
-- Swap ③ is constant time.
+- Loop (1) executes **n - 1** times.
+- Loop (2) executes n-1, n-2, ..., 2, 1 times respectively.
+- Swap (3) is constant time.
 
 $$T(n) = (n-1) + (n-2) + \cdots + 2 + 1 = \frac{n(n-1)}{2} = \Theta(n^2)$$
 
@@ -355,14 +355,14 @@ Insertion sort works the same way as sorting the cards in your hand during a car
 ```text
 insertionSort(A[], n)          ▷ Sort A[1...n]
 {
-    for i ← 2 to n                                      ── ①
-        Insert A[i] into its proper place in A[1...i];  ── ②
+    for i ← 2 to n                                      ── (1)
+        Insert A[i] into its proper place in A[1...i];  ── (2)
 }
 ```
 
 **Complexity Analysis:**
-- Loop ① executes **n - 1** times.
-- Insertion ② requires at most i - 1 comparisons.
+- Loop (1) executes **n - 1** times.
+- Insertion (2) requires at most i - 1 comparisons.
 
 | Case | Comparisons | Complexity |
 |:-----|:-----------|:-----------|
@@ -439,11 +439,11 @@ As Section 2.10 showed, elementary sorts reduce the problem by 1 element each st
 ```text
 [31, 3, 65, 73, 8, 11, 20, 29, 48, 15]     Original
 
-[31, 3, 65, 73, 8] | [11, 20, 29, 48, 15]  ① Divide
+[31, 3, 65, 73, 8] | [11, 20, 29, 48, 15]  (1) Divide
 
-[3, 8, 31, 65, 73] | [11, 15, 20, 29, 48]  ②③ Sort each half
+[3, 8, 31, 65, 73] | [11, 15, 20, 29, 48]  (2)(3) Sort each half
 
-[3, 8, 11, 15, 20, 29, 31, 48, 65, 73]     ④ Merge
+[3, 8, 11, 15, 20, 29, 31, 48, 65, 73]     (4) Merge
 ```
 
 *Figure 8. Divide, sort, and merge steps of merge sort*

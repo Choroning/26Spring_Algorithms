@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Review-Detailed.md) | [한국어](Review-Detailed.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -315,7 +315,7 @@ With `c₁ = 3, c₂ = 5, n₀ = 1`: `3n ≤ 3n + 2 ≤ 5n` for `n ≥ 1`. So `3
 ### 2.5 The complexity hierarchy
 
 ```text
-O(1) ⊂ O(log n) ⊂ O(√n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2ⁿ) ⊂ O(n!)
+O(1) ⊂ O(log n) ⊂ O(√n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2^n) ⊂ O(n!)
 ```
 
 | Class | Name | Example | `n = 10⁶` on a PC |
@@ -362,8 +362,8 @@ T(n)   = 2T(n/2) + n
        = 2·[2T(n/4) + n/2] + n      = 4T(n/4) + 2n
        = 4·[2T(n/8) + n/4] + 2n     = 8T(n/8) + 3n
        ⋮
-       = 2ᵏ·T(n/2ᵏ) + kn
-       = n·T(1) + n·log₂ n          (since 2ᵏ = n ⇒ k = log₂ n)
+       = 2^k·T(n/2^k) + kn
+       = n·T(1) + n·log₂ n          (since 2^k = n ⇒ k = log₂ n)
        = n + n log n
        = Θ(n log n)
 ```
@@ -729,8 +729,8 @@ Commit this table to memory. It compares the eight sorting algorithms of week 3 
 DivideAndConquer(P):
     if P is small enough: solve P directly  (base case)
     else:
-        DIVIDE:   split P into subproblems P₁, ..., Pₖ
-        CONQUER:  recursively solve each Pᵢ
+        DIVIDE:   split P into subproblems P₁, ..., P_k
+        CONQUER:  recursively solve each P_i
         COMBINE:  merge the sub-solutions into a solution to P
 ```
 
@@ -1587,7 +1587,7 @@ Sorted by finish: `(1,3), (2,5), (4,7), (1,8), (5,9), (8,10)`.
 ```text
 T(n) = 2T(n/2) + n
      = 4T(n/4) + 2n
-     = 2ᵏ T(n/2ᵏ) + kn
+     = 2^k T(n/2^k) + kn
 ```
 Set `2ᵏ = n` (so `k = log₂ n`): `T(n) = n · T(1) + n log₂ n = n + n log n = Θ(n log n)`. ∎
 
