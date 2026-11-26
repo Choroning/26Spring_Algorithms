@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 21, 22, 23
 
@@ -131,7 +131,7 @@ $N = |V|$일 때 $N \times N$ 행렬을 사용한다:
 *그림 3. 다섯 정점 무방향 그래프의 인접 리스트 표현과 인접 행렬 표현*
 
 ```text
-Graph:             인접 행렬:
+Graph:             Adjacency Matrix:
    1 --- 2              1  2  3  4
    |   / |          1 [ 0  1  1  0 ]
    |  /  |          2 [ 1  0  1  1 ]
@@ -146,7 +146,7 @@ Graph:             인접 행렬:
 **방향 그래프**에서는 행렬이 대칭이 아니다:
 
 ```text
-방향 그래프:               인접 행렬:
+Directed Graph:          Adjacency Matrix:
    1 --> 2                    1  2  3  4
    |     ^                1 [ 0  1  1  0 ]
    v     |                2 [ 0  0  0  0 ]
@@ -159,7 +159,7 @@ Graph:             인접 행렬:
 **가중치 그래프**에서는 행렬이 가중치를 담는다. 간선이 없음은 관례에 따라 $0$ 또는 $\infty$로 나타낸다:
 
 ```text
-가중치 그래프:             인접 행렬:
+Weighted Graph:          Adjacency Matrix:
    1 --5-- 2                  1   2   3   4
    |       |              1 [ 0   5   3   0 ]
    3       7              2 [ 5   0   0   7 ]
@@ -190,7 +190,7 @@ Graph:             인접 행렬:
 정점마다 하나씩, **$N$개의 연결 리스트**를 사용한다. $i$번째 리스트는 정점 $i$에 인접한 모든 정점을 담는다. 가중치 그래프에서는 각 리스트 노드가 간선 가중치도 함께 저장한다.
 
 ```text
-Graph:                인접 리스트:
+Graph:                Adjacency List:
    1 --- 2            1: [2] -> [3]
    |   / |            2: [1] -> [3] -> [4]
    |  /  |            3: [1] -> [2] -> [4]
@@ -203,7 +203,7 @@ Graph:                인접 리스트:
 **가중치 버전**은 `(이웃, 가중치)` 쌍을 저장한다:
 
 ```text
-가중치 그래프:        인접 리스트 (정점, 가중치):
+Weighted Graph:       Adjacency List (vertex, weight):
    1 --5-- 2          1: [(2,5)] -> [(3,3)]
    |       |          2: [(1,5)] -> [(4,7)]
    3       7          3: [(1,3)] -> [(4,2)]
@@ -231,7 +231,7 @@ Graph:                인접 리스트:
 각 정점의 연결 리스트를 **배열**로 바꾸거나, 인덱스 테이블과 함께 **하나의 연속된 배열**에 모두 패킹한다.
 
 ```text
-정점별 배열:              패킹된 배열 형태:
+Per-vertex arrays:        Packed array form:
    Vertex:  1    2    3    4
    Count:  [2]  [3]  [3]  [2]
                                 A = [2,3 | 1,3,4 | 1,2,4 | 2,3]
@@ -328,7 +328,7 @@ aDFS(v)
 *그림 11. 방향 그래프에서 DFS의 진행과 발견 시각, 종료 시각*
 
 ```text
-Graph:                    인접 리스트:
+Graph:                    Adjacency Lists:
      2                    1: [2, 3, 4, 6]
     / \                   2: [1, 3]
    1---3                  3: [1, 2, 5]
@@ -341,21 +341,21 @@ Graph:                    인접 리스트:
 *그림 12. DFS 예제 그래프와 인접 리스트*
 
 ```text
-정점 1에서 시작하는 DFS:
-Step 1: 1 방문, 이웃 2로 이동
-Step 2: 2 방문, 이웃 3으로 이동
-Step 3: 3 방문, 이웃 5로 이동
-Step 4: 5 방문, 이웃 6으로 이동
-Step 5: 6 방문, 이웃 4로 이동
-Step 6: 4 방문, 백트래킹
+DFS starting from vertex 1:
+Step 1: Visit 1, go to neighbor 2
+Step 2: Visit 2, go to neighbor 3
+Step 3: Visit 3, go to neighbor 5
+Step 4: Visit 5, go to neighbor 6
+Step 5: Visit 6, go to neighbor 4
+Step 6: Visit 4, backtrack
 
-순회: 1 → 2 → 3 → 5 → 6 → 4
+Traversal: 1 → 2 → 3 → 5 → 6 → 4
 ```
 
 ### 2.4 DFS: 상세 추적
 
 ```text
-호출 스택 추적:
+Call stack trace:
 
 aDFS(1)                     visited: {1}
   aDFS(2)                   visited: {1,2}
@@ -398,7 +398,7 @@ BFS(G, s)
 ### 2.6 BFS: 단계별 예시
 
 ```text
-Graph:                    인접 리스트:
+Graph:                    Adjacency Lists:
      2                    1: [2, 3, 4, 6]
     / \                   2: [1, 3]
    1---3                  3: [1, 2, 5]
@@ -411,27 +411,27 @@ Graph:                    인접 리스트:
 *그림 13. BFS 예제 그래프와 인접 리스트*
 
 ```text
-정점 1에서 시작하는 BFS:
+BFS starting from vertex 1:
 
-Step 1: 1 dequeue.  이웃 방문: 2, 3, 4, 6
+Step 1: Dequeue 1.  Visit neighbors: 2, 3, 4, 6
         Queue: [2, 3, 4, 6]       Level 0: {1}
 
-Step 2: 2 dequeue.  이웃 1(방문), 3(방문) → skip
+Step 2: Dequeue 2.  Neighbor 1 (visited), 3 (visited) → skip
         Queue: [3, 4, 6]          Level 1: {2, 3, 4, 6}
 
-Step 3: 3 dequeue.  이웃 5 미방문 → enqueue
+Step 3: Dequeue 3.  Neighbor 5 not visited → enqueue
         Queue: [4, 6, 5]
 
-Step 4: 4 dequeue.  모든 이웃 방문 → skip
+Step 4: Dequeue 4.  All neighbors visited → skip
         Queue: [6, 5]
 
-Step 5: 6 dequeue.  모든 이웃 방문 → skip
+Step 5: Dequeue 6.  All neighbors visited → skip
         Queue: [5]
 
-Step 6: 5 dequeue.  모든 이웃 방문 → skip
+Step 6: Dequeue 5.  All neighbors visited → skip
         Queue: []                 Level 2: {5}
 
-순회 순서: 1 → 2 → 3 → 4 → 6 → 5
+Traversal order: 1 → 2 → 3 → 4 → 6 → 5
 ```
 
 ### 2.7 BFS는 최단 홉 수 경로를 준다
@@ -439,9 +439,9 @@ Step 6: 5 dequeue.  모든 이웃 방문 → skip
 정점 1에서 시작하면 BFS는 자연스럽게 **레벨 단위로** 정점을 발견한다:
 
 ```text
-Level 0: {1}           ← 시작점에서 0 홉
-Level 1: {2, 3, 4, 6}  ← 시작점에서 1 홉
-Level 2: {5}           ← 시작점에서 2 홉
+Level 0: {1}           ← 0 hops from source
+Level 1: {2, 3, 4, 6}  ← 1 hop from source
+Level 2: {5}           ← 2 hops from source
 ```
 
 > **핵심:** **무가중치** 그래프에서 BFS는 시작 정점에서 도달 가능한 모든 정점까지의 **최단 경로**(최소 간선 수)를 찾는다.
@@ -499,10 +499,10 @@ graph LR
 ```text
 topologicalSort1(G)
     for i ← 1 to n
-        진입 차수가 0인 정점 u 선택
+        Select a vertex u with no incoming edges (in-degree = 0)
         A[i] ← u
-        그래프에서 정점 u와 그것의 모든 나가는 간선 제거
-    // A[1..n]이 위상 순서를 담는다
+        Remove vertex u and all its outgoing edges from the graph
+    // A[1..n] now contains the topological order
 ```
 
 **동작 원리:** 진입 차수(in-degree)가 0인 정점은 그 앞에 와야 할 정점이 없으므로 다음에 배치해도 안전하다. 그 정점을 제거하면 다른 정점의 진입 차수가 줄어들 뿐이고 남은 그래프도 DAG이므로, 다음 단계에서도 진입 차수가 0인 정점이 존재한다.
@@ -510,12 +510,12 @@ topologicalSort1(G)
 **구현 팁:** `in_degree[]` 배열과 진입 차수 0인 정점들의 큐를 유지하면 알고리즘이 BFS와 비슷한 형태가 되어 **$O(V + E)$** 로 동작한다. 이 구현을 Kahn 알고리즘이라고도 부른다.
 
 ```text
-예시 (라면 레시피):
+Example (instant-ramen recipe):
 
-단계 (a): "봉지 뜯기"가 진입 차수 0 → 선택, 간선 제거
-단계 (b): "물 끓이기"가 진입 차수 0 → 선택, 간선 제거
-단계 (c): "면 넣기"가 진입 차수 0 → 선택, 간선 제거
-   …모든 정점이 배치될 때까지 반복
+Step (a): "Open packet" has in-degree 0 → select, remove its edges
+Step (b): "Boil water" has in-degree 0 → select, remove edges
+Step (c): "Add noodles" has in-degree 0 → select, remove edges
+   …continue until all vertices are placed
 ```
 
 ### 3.3 알고리즘 2: DFS 기반 방법
@@ -531,7 +531,7 @@ DFS-TS(v)
     visited[v] ← YES
     for each x in L(v)
         if visited[x] = NO then DFS-TS(x)
-    v를 연결 리스트 R의 맨 앞에 삽입    // 모든 자식 방문 후
+    Insert v at the FRONT of linked list R    // after visiting all children
 ```
 
 - DFS가 한 정점을 끝낼 때(모든 후손이 끝났을 때) 결과 리스트 $R$의 **앞쪽에** 그 정점을 추가한다.
@@ -554,15 +554,15 @@ DAG:
    v         /
    C -------
 
-A에서 DFS-TS (인접 순서 L(A) = [B, C]로 가정, 즉 B를 C보다 먼저 탐색):
-   A 방문 → B 방문 → D 방문
-     D 끝   → R = [D]
-     B 끝   → R = [B, D]
-   C 방문
-     D 이미 방문, C 끝 → R = [C, B, D]
-   A 끝       → R = [A, C, B, D]
+DFS-TS from A (assume adjacency order L(A) = [B, C], so B is explored before C):
+   Visit A → Visit B → Visit D
+     D done  → R = [D]
+     B done  → R = [B, D]
+   Visit C
+     D already visited, C done → R = [C, B, D]
+   A done    → R = [A, C, B, D]
 
-결과: A → C → B → D ✓
+Result: A → C → B → D ✓
 ```
 
 *그림 16. DAG에 대한 DFS 기반 위상 정렬 추적*
@@ -616,10 +616,10 @@ graph TD
 ```text
 Prim(G, r)
     S ← empty set
-    정점 r 방문 표시; S에 r 추가
+    Mark vertex r as visited; add r to S
     while S ≠ V
-        S와 V - S를 잇는 최소 가중치 간선 (x, y) 찾기 (x ∈ S, y ∈ V - S)
-        y 방문 표시; S에 y 추가
+        Find the minimum-weight edge (x, y) connecting S to V - S   (x ∈ S, y ∈ V - S)
+        Mark y as visited; add y to S
 ```
 
 - 매 단계에서 **컷 $(S, V \setminus S)$을 건너는 가장 싼 간선**을 고른다. 이것이 전형적인 그리디 선택이다.
@@ -629,18 +629,18 @@ Prim(G, r)
 ### 4.3 Prim 알고리즘: 상세 의사코드
 
 ```text
-Prim(G, r)                            // G = (V, E), r = 시작 정점
+Prim(G, r)                            // G = (V, E), r = start vertex
     S ← empty
     for each u in V
-        d[u] ← ∞                      // (1) 거리 초기화
-    d[r] ← 0                          // (2) 시작 정점 거리 = 0
-    while S ≠ V                       // (3) |V|번 반복
-        u ← extractMin(V - S, d)      // (4) 가장 가까운 fringe 정점
-        S ← S ∪ {u}                   // (5) MST 집합에 추가
-        for each v in L(u)            // (6) 이웃 relax
+        d[u] ← ∞                      // (1) initialize distances
+    d[r] ← 0                          // (2) start vertex has distance 0
+    while S ≠ V                       // (3) iterate |V| times
+        u ← extractMin(V - S, d)      // (4) closest fringe vertex
+        S ← S ∪ {u}                   // (5) add to MST set
+        for each v in L(u)            // (6) relax neighbors
             if v in V - S and w(u, v) < d[v] then
-                d[v] ← w(u, v)        // (7) 더 싼 연결로 갱신
-                tree[v] ← u           // MST의 부모 기록
+                d[v] ← w(u, v)        // (7) update best connection
+                tree[v] ← u           // remember parent in MST
 ```
 
 - **fringe 정점**은 *아직 트리에 속하지 않지만* ($`v \in V - S`$) $S$에 이미 들어간 어떤 정점과 인접한 정점이다. 즉 자라나는 MST의 경계에 놓인 후보로, $d[v]$가 유한하다.
@@ -670,24 +670,24 @@ graph TD
 
 ```text
 Step 0: S={A}     d: A=0, B=∞, C=∞, D=∞, E=∞
-        A에서 relax: d[B]=8, d[C]=3, d[D]=5
+        Relax from A: d[B]=8, d[C]=3, d[D]=5
 
 Step 1: extractMin → C (d=3).  S={A, C}
-        C에서 relax: d[D] = min(5,2) = 2,  d[E] = 4
-        MST 간선: A-C  (가중치 3)
+        Relax from C: d[D] = min(5,2) = 2,  d[E] = 4
+        MST edge: A-C  (weight 3)
 
 Step 2: extractMin → D (d=2).  S={A, C, D}
-        D에서 relax: d[B] = min(8,9) = 8 (변경 없음),  d[E] = min(4,6) = 4 (변경 없음)
-        MST 간선: C-D  (가중치 2)
+        Relax from D: d[B] = min(8,9) = 8 (no change),  d[E] = min(4,6) = 4 (no change)
+        MST edge: C-D  (weight 2)
 
 Step 3: extractMin → E (d=4).  S={A, C, D, E}
-        E에서 relax: d[B] = min(8,7) = 7
-        MST 간선: C-E  (가중치 4)
+        Relax from E: d[B] = min(8,7) = 7
+        MST edge: C-E  (weight 4)
 
 Step 4: extractMin → B (d=7).  S={A, C, D, E, B}
-        MST 간선: E-B  (가중치 7)
+        MST edge: E-B  (weight 7)
 
-MST 가중치 총합: 3 + 2 + 4 + 7 = 16
+MST total weight: 3 + 2 + 4 + 7 = 16
 ```
 
 **결과 MST:**
@@ -708,13 +708,13 @@ graph TD
 
 ```text
 Kruskal(G)
-    T ← empty set                       // MST 간선
-    n개의 singleton 집합 생성 (정점당 하나)
-    모든 간선 Q를 가중치 오름차순으로 정렬
+    T ← empty set                       // MST edges
+    Create n singleton sets (one per vertex)
+    Sort all edges Q by weight (ascending)
     while |T| < n - 1
-        Q에서 최소 가중치 간선 (u, v) 추출
-        if u와 v가 서로 다른 집합에 있으면
-            두 집합 Union
+        Remove minimum-weight edge (u, v) from Q
+        if u and v are in DIFFERENT sets then
+            Union the two sets
             T ← T ∪ {(u, v)}
 ```
 
@@ -730,31 +730,31 @@ Kruskal(G)
 ### 4.6 Kruskal 알고리즘: 풀이 예시
 
 ```text
-가중치 순 정렬된 간선:
+Edges sorted by weight:
    (C,D,2), (A,C,3), (C,E,4), (A,D,5), (D,E,6), (B,E,7), (A,B,8), (B,D,9)
 
-초기 집합: {A}, {B}, {C}, {D}, {E}
+Initial sets: {A}, {B}, {C}, {D}, {E}
 ```
 
 ```text
-Step 1: 간선 (C,D,2), C와 D가 다른 집합 → ADD
-        집합: {A}, {B}, {C,D}, {E}        T = {(C,D)}
+Step 1: Edge (C,D,2), C and D in different sets → ADD
+        Sets: {A}, {B}, {C,D}, {E}        T = {(C,D)}
 
-Step 2: 간선 (A,C,3), A와 C가 다른 집합 → ADD
-        집합: {A,C,D}, {B}, {E}           T = {(C,D),(A,C)}
+Step 2: Edge (A,C,3), A and C in different sets → ADD
+        Sets: {A,C,D}, {B}, {E}           T = {(C,D),(A,C)}
 
-Step 3: 간선 (C,E,4), C와 E가 다른 집합 → ADD
-        집합: {A,C,D,E}, {B}              T = {(C,D),(A,C),(C,E)}
+Step 3: Edge (C,E,4), C and E in different sets → ADD
+        Sets: {A,C,D,E}, {B}              T = {(C,D),(A,C),(C,E)}
 
-Step 4: 간선 (A,D,5), A와 D가 같은 집합 → SKIP (사이클 형성)
+Step 4: Edge (A,D,5), A and D in SAME set → SKIP (would form a cycle)
 
-Step 5: 간선 (D,E,6), D와 E가 같은 집합 → SKIP
+Step 5: Edge (D,E,6), D and E in SAME set → SKIP
 
-Step 6: 간선 (B,E,7), B와 E가 다른 집합 → ADD
-        집합: {A,B,C,D,E}                 T = {(C,D),(A,C),(C,E),(B,E)}
-        |T| = 4 = n-1 → 종료
+Step 6: Edge (B,E,7), B and E in different sets → ADD
+        Sets: {A,B,C,D,E}                 T = {(C,D),(A,C),(C,E),(B,E)}
+        |T| = 4 = n-1 → DONE
 
-MST 가중치 총합: 2 + 3 + 4 + 7 = 16
+MST total weight: 2 + 3 + 4 + 7 = 16
 ```
 
 ```mermaid

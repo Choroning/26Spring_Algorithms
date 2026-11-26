@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Review.md) | [한국어](Review.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 
 ---
 
@@ -144,7 +144,7 @@ Assign jar `k` the binary ID of `k`. Servant `i` drinks from every jar whose bit
 ### 2.4 Complexity Hierarchy
 
 ```text
-O(1) ⊂ O(log n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2ⁿ) ⊂ O(n!)
+O(1) ⊂ O(log n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2^n) ⊂ O(n!)
 ```
 
 | Class | Name | Example | Feel (n=10⁶) |
@@ -169,7 +169,7 @@ Example: `T(n) = 2T(n/2) + n` with `T(1) = 1`. Assume `n = 2ᵏ`:
 ```text
 T(n) = 2T(n/2) + n
      = 4T(n/4) + 2n
-     = 2ᵏ·T(n/2ᵏ) + k·n
+     = 2^k·T(n/2^k) + k·n
      = n·T(1) + n·log₂ n
      = Θ(n log n)
 ```
@@ -299,8 +299,8 @@ Sort from LSD to MSD using a **stable** sort (usually counting sort) per digit. 
 DivideAndConquer(P):
     if P is small enough: solve directly    (base case)
     else:
-        DIVIDE     P into subproblems P₁,...,Pₖ
-        CONQUER    each Pᵢ recursively
+        DIVIDE     P into subproblems P₁,...,P_k
+        CONQUER    each P_i recursively
         COMBINE    the sub-solutions into a solution to P
 ```
 

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 4, 33
 
@@ -65,20 +65,20 @@
 
 ```text
 Coursework/HW03_Divide-and-Conquer-Algorithms/
-├── Assignment-Explanation.md       # 과제 해설 (영어)
-├── Assignment-Explanation.ko.md    # 과제 해설 (한국어, 이 문서)
-├── Code-Walkthrough.md             # 코드 총정리 (영어)
-├── Code-Walkthrough.ko.md          # 코드 총정리 (한국어)
+├── Assignment-Explanation.md       # Assignment explanation (English, this document)
+├── Assignment-Explanation.ko.md    # Assignment explanation (Korean)
+├── Code-Walkthrough.md             # Code walkthrough (English)
+├── Code-Walkthrough.ko.md          # Code walkthrough (Korean)
 ├── Original/
-│   ├── Assignment.md               # 과제 안내문 (영어)
-│   └── Assignment.ko.md            # 과제 안내문 (한국어)
+│   ├── Assignment.md               # Assignment handout (English)
+│   └── Assignment.ko.md            # Assignment handout (Korean)
 └── Solution/
-    ├── app.py                      # Flask 백엔드: 두 알고리즘과 API 경로
-    ├── requirements.txt            # 의존 패키지 (flask>=3.0)
+    ├── app.py                      # Flask backend: both algorithms and the API routes
+    ├── requirements.txt            # Dependencies (flask>=3.0)
     └── static/
-        ├── index.html              # 화면 구조
-        ├── style.css               # 화면 스타일
-        └── app.js                  # 캔버스 그리기와 API 호출
+        ├── index.html              # Page structure
+        ├── style.css               # Page style
+        └── app.js                  # Canvas drawing and API calls
 ```
 
 *그림 1. HW3 과제의 디렉토리 구성*
@@ -86,13 +86,13 @@ Coursework/HW03_Divide-and-Conquer-Algorithms/
 ### 1.3 설치와 실행
 
 ```bash
-# 레포지토리 루트에서 풀이 디렉토리로 이동
+# Move from the repository root to the solution directory
 cd Coursework/HW03_Divide-and-Conquer-Algorithms/Solution
 
-# 의존 패키지 설치 (Flask 3.0 이상)
+# Install the dependencies (Flask 3.0 or later)
 pip install -r requirements.txt
 
-# 개발 서버 실행 (http://127.0.0.1:5000)
+# Start the development server (http://127.0.0.1:5000)
 python app.py
 ```
 
@@ -402,9 +402,9 @@ from app import closest_pair_bruteforce, closest_pair_dc
 random.seed(1)
 for trial in range(3000):
     n = random.choice([2, 3, 4, 5, 6, 7, 8, 10, 17, 50, 200])
-    if trial % 3 == 0:  # 정수 좌표: 같은 점이 자주 생긴다
+    if trial % 3 == 0:  # integer coordinates: identical points occur often
         pts = [(random.randint(0, 20), random.randint(0, 20)) for _ in range(n)]
-    else:  # /generate와 같은 범위의 실수 좌표
+    else:  # real coordinates in the same range as /generate
         pts = [(round(random.uniform(10, 790), 2), round(random.uniform(10, 590), 2)) for _ in range(n)]
     assert abs(closest_pair_bruteforce(pts)[0] - closest_pair_dc(pts)[0]) < 1e-9
 print("all passed")

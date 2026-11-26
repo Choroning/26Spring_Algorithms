@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Review-Detailed.md) | [한국어](Review-Detailed.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -47,7 +47,7 @@
 학기 전체를 관통하는 지적 흐름:
 
 ```text
-문제 해결  ↔  분할 정복  ↔  재귀적 사고  ↔  점화식
+Problem Solving  ↔  Divide & Conquer  ↔  Recursive Thinking  ↔  Recurrence Relations
 ```
 
 *그림 1. 문제 해결, 분할 정복, 재귀적 사고, 점화식의 연결 관계*
@@ -210,7 +210,7 @@ def find_max(cards):
 
 **접근 C 추적 `n = 1024`:**
 ```text
-1024 → 512 → 256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1  (10회 측정)
+1024 → 512 → 256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1  (10 weighings)
 ```
 
 매 측정이 후보를 반으로 줄임 → `log₂ n`번 측정. 이 범위에서 처음 나오는 분할 정복 분석.
@@ -315,7 +315,7 @@ A 사망, B 생존 → 이진 `10` → 항아리 2.
 ### 2.5 복잡도 계층
 
 ```text
-O(1) ⊂ O(log n) ⊂ O(√n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2ⁿ) ⊂ O(n!)
+O(1) ⊂ O(log n) ⊂ O(√n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2^n) ⊂ O(n!)
 ```
 
 | 클래스 | 이름 | 예시 | PC에서 `n = 10⁶` |
@@ -362,8 +362,8 @@ T(n)   = 2T(n/2) + n
        = 2·[2T(n/4) + n/2] + n      = 4T(n/4) + 2n
        = 4·[2T(n/8) + n/4] + 2n     = 8T(n/8) + 3n
        ⋮
-       = 2ᵏ·T(n/2ᵏ) + kn
-       = n·T(1) + n·log₂ n          (2ᵏ = n ⇒ k = log₂ n이므로)
+       = 2^k·T(n/2^k) + kn
+       = n·T(1) + n·log₂ n          (since 2^k = n ⇒ k = log₂ n)
        = n + n log n
        = Θ(n log n)
 ```
@@ -396,7 +396,7 @@ T(n) = 2T(n/2) + n
      = cn log(n/2) + n
      = cn log n − cn log 2 + n
      = cn log n + (1 − c log 2)n
-     ≤ cn log n           (c · log 2 ≥ 1, 즉 c ≥ 1/log 2일 때)
+     ≤ cn log n           (when c · log 2 ≥ 1, i.e. c ≥ 1/log 2)
 ```
 
 `c ≥ max(2, 1/log 2)`를 선택하여 귀납 완료. ∎
@@ -481,7 +481,7 @@ T(n) = 2T(n/2) + n
 ```text
 selectionSort(A[1..n]):
     for last = n downto 2:
-        k = A[1..last]에서 최댓값 인덱스
+        k = index of largest element in A[1..last]
         swap A[k] ↔ A[last]
 ```
 
@@ -539,13 +539,13 @@ mergeSort(A, p, r):
 **병합 단계** (정렬된 두 반을 두 포인터로 걷기, 더 작은 앞을 복사):
 
 ```text
-[3, 8, 31, 65, 73]과 [11, 15, 20, 29, 48] 병합:
+Merging [3, 8, 31, 65, 73] and [11, 15, 20, 29, 48]:
   3 < 11 → tmp = [3];
   8 < 11 → tmp = [3, 8];
   31 > 11 → tmp = [3, 8, 11];
   31 > 15 → tmp = [3, 8, 11, 15];
   ...
-  결과: [3, 8, 11, 15, 20, 29, 31, 48, 65, 73]
+  Result: [3, 8, 11, 15, 20, 29, 31, 48, 65, 73]
 ```
 
 각 병합은 `Θ(n)` 일. 점화식은 `Θ(n log n)` (MT 경우 2, 또는 재귀 트리로).
@@ -561,7 +561,7 @@ quickSort(A, p, r):
         quickSort(A, p, q − 1)
         quickSort(A, q + 1, r)
 
-PARTITION(A, p, r):    // 마지막 원소 피벗의 Lomuto 파티션
+PARTITION(A, p, r):    // Lomuto partition with last-element pivot
     pivot = A[r]
     i = p − 1
     for j = p to r − 1:
@@ -583,15 +583,15 @@ PARTITION(A, p, r):    // 마지막 원소 피벗의 Lomuto 파티션
 **풀이 추적:** `[31, 8, 48, 73, 11, 3, 20, 29, 65, 15]`, 피벗 `15`:
 
 ```text
-j=1: A[1]=31 > 15 → 스킵
+j=1: A[1]=31 > 15 → skip
 j=2: A[2]=8 ≤ 15 → i=1, swap A[1]↔A[2]: [8, 31, 48, 73, 11, 3, 20, 29, 65, 15]
-j=3: A[3]=48 > 15 → 스킵
-j=4: A[4]=73 > 15 → 스킵
+j=3: A[3]=48 > 15 → skip
+j=4: A[4]=73 > 15 → skip
 j=5: A[5]=11 ≤ 15 → i=2, swap A[2]↔A[5]: [8, 11, 48, 73, 31, 3, 20, 29, 65, 15]
 j=6: A[6]=3 ≤ 15 → i=3, swap A[3]↔A[6]: [8, 11, 3, 73, 31, 48, 20, 29, 65, 15]
-j=7..9: 모두 > 15 → 스킵
-최종 swap A[4]↔A[10]: [8, 11, 3, 15, 31, 48, 20, 29, 65, 73]
-피벗 인덱스 4.
+j=7..9: all > 15 → skip
+Final swap A[4]↔A[10]: [8, 11, 3, 15, 31, 48, 20, 29, 65, 73]
+Pivot at index 4.
 ```
 
 **복잡도.**
@@ -632,9 +632,9 @@ buildHeap(A, n):
     for i = ⌊n/2⌋ downto 1:
         heapify(A, i, n)
 
-heapify(A, k, n):           // A[1..n] 안에서 A[k]를 아래로 내림
+heapify(A, k, n):           // sift A[k] down within A[1..n]
     left = 2k; right = 2k + 1
-    smaller = k  (min-heap; max-heap은 largest)
+    smaller = k  (for min-heap; largest for max-heap)
     if left ≤ n and A[left] < A[smaller]: smaller = left
     if right ≤ n and A[right] < A[smaller]: smaller = right
     if smaller ≠ k:
@@ -673,8 +673,8 @@ heapify(A, k, n):           // A[1..n] 안에서 A[k]를 아래로 내림
 ```text
 countingSort(A[1..n], B[1..n], k):
     for i = 1 to k: C[i] = 0
-    for j = 1 to n: C[A[j]]++            // 개수 세기
-    for i = 2 to k: C[i] += C[i − 1]      // 누적 합: C[i] = i 이하 원소 수
+    for j = 1 to n: C[A[j]]++            // count occurrences
+    for i = 2 to k: C[i] += C[i − 1]      // prefix sum: C[i] = # of elements ≤ i
     for j = n downto 1:
         B[C[A[j]]] = A[j]
         C[A[j]]--
@@ -691,7 +691,7 @@ countingSort(A[1..n], B[1..n], k):
 ```text
 radixSort(A[1..n], k):
     for i = 1 to d:
-        A를 i번째 자릿수로 안정 정렬        // 보통 계수 정렬
+        stable-sort A by digit i        // typically counting sort
 ```
 
 **LSD에서 MSD로** (최하위→최상위 자릿수) 처리. 각 패스가 안정이므로, 이후 패스가 동률일 때 이전(덜 중요한) 패스의 순서가 보존됨.
@@ -727,11 +727,11 @@ radixSort(A[1..n], k):
 
 ```text
 DivideAndConquer(P):
-    if P가 충분히 작으면: 직접 해결 (기저)
+    if P is small enough: solve P directly  (base case)
     else:
-        DIVIDE:   P를 부분 문제 P₁, ..., Pₖ로 분할
-        CONQUER:  각 Pᵢ를 재귀적으로 해결
-        COMBINE:  부분 해들을 P의 해로 결합
+        DIVIDE:   split P into subproblems P₁, ..., P_k
+        CONQUER:  recursively solve each P_i
+        COMBINE:  merge the sub-solutions into a solution to P
 ```
 
 **양보 불가 전제.** 부분 문제들이 **독립적**이어야 하며, 입력 크기의 합이 최대 원본 크기이다. 겹치면(같은 부분 문제가 여러 번 해결됨) 지수 중복 작업을 하는 것이므로 DP로 전환해야.
@@ -764,8 +764,8 @@ DivideAndConquer(P):
 ```text
 SELECT(A, p, r, i):
     if p == r: return A[p]
-    q = PARTITION(A, p, r)         // 랜덤 피벗 Lomuto 파티션
-    k = q − p + 1                   // A[p..r] 내 피벗 순위
+    q = PARTITION(A, p, r)         // Lomuto partition, random pivot
+    k = q − p + 1                   // pivot rank within A[p..r]
     if i == k: return A[q]
     else if i < k: return SELECT(A, p, q − 1, i)
     else:          return SELECT(A, q + 1, r, i − k)
@@ -790,12 +790,12 @@ T(n) ≤ T(3n/4) + Θ(n)
 
 ```text
 LINEAR-SELECT(A, p, r, i):
-    1. if |A[p..r]| ≤ 5: 정렬 후 i번째 반환
-    2. 원소를 ⌈n/5⌉ 그룹 (5개씩)으로 분할
-    3. 각 그룹 중앙값 찾기 (정렬 후 중간): O(n)
-    4. M = LINEAR-SELECT로 중앙값들의 중앙값 찾기
-    5. M 기준 A 파티션
-    6. 적절한 쪽에 재귀
+    1. if |A[p..r]| ≤ 5: sort and return the i-th
+    2. Divide elements into ⌈n/5⌉ groups of 5
+    3. Find the median of each group (sort and take middle): O(n)
+    4. M = LINEAR-SELECT on the medians, finding the median-of-medians
+    5. Partition A around M
+    6. Recurse on the appropriate side
 ```
 
 **5개씩 묶는 이유.** 4단계 후 `⌈n/5⌉` 그룹 중앙값 중 최소 절반이 `≤ M`. 각 그룹은 최소 3개 원소 `≤ M` 기여(그룹 중앙값 + 그룹 내 2개 작은 것). 따라서 최소
@@ -857,11 +857,11 @@ fibDP(n):
 
 ```text
 Greedy(C):
-    S = {}                                       // 부분 해
-    while C ≠ ∅ and S가 완전한 해가 아님:
-        x = C에서 "가장 좋아 보이는" 원소
+    S = {}                                       // partial solution
+    while C ≠ ∅ and S is not a complete solution:
+        x = the "best-looking" element in C
         C = C − {x}
-        if S ∪ {x}가 실행 가능:
+        if S ∪ {x} is feasible:
             S = S ∪ {x}
     return S
 ```
@@ -921,26 +921,26 @@ Greedy(C):
 **알고리즘.**
 ```text
 Huffman(chars, freqs):
-    Q = 리프 노드(문자당 하나) 최소 우선순위 큐
+    Q = min-priority queue of leaf nodes (one per char)
     while |Q| ≥ 2:
         A = extract-min(Q)
         B = extract-min(Q)
-        N = 새 내부 노드, left=A, right=B, freq = A.freq + B.freq
-        N을 Q에 삽입
-    return Q[루트]
+        N = new internal node with left=A, right=B, freq = A.freq + B.freq
+        insert N into Q
+    return Q[root]
 ```
 
 **풀이 예시.** 빈도 `A:450, C:270, G:120, T:90`.
 
 ```text
-1단계: Q = [T:90, G:120, C:270, A:450]
-       T(90) + G(120) 병합 → N1(210)
+Step 1: Q = [T:90, G:120, C:270, A:450]
+        Merge T(90) + G(120) → N1(210)
 
-2단계: Q = [N1:210, C:270, A:450]
-       N1(210) + C(270) 병합 → N2(480)
+Step 2: Q = [N1:210, C:270, A:450]
+        Merge N1(210) + C(270) → N2(480)
 
-3단계: Q = [A:450, N2:480]
-       A(450) + N2(480) 병합 → Root(930)
+Step 3: Q = [A:450, N2:480]
+        Merge A(450) + N2(480) → Root(930)
 ```
 
 트리:
@@ -982,10 +982,10 @@ graph TD
 
 ```text
 Kruskal(G):
-    가중치 오름차순으로 간선 정렬
+    sort edges by weight ascending
     T = {}
-    정렬 순서의 각 간선 (u, v)에 대해:
-        if Find(u) ≠ Find(v):           // u와 v가 다른 성분
+    for each edge (u, v) in sorted order:
+        if Find(u) ≠ Find(v):           // u and v in different components
             T = T ∪ {(u, v)}
             Union(u, v)
     return T
@@ -1003,14 +1003,14 @@ Kruskal(G):
 
 ```text
 Prim(G, start):
-    D[v] = ∞ 모든 v; D[start] = 0
+    D[v] = ∞ for all v; D[start] = 0
     T = ∅
     while T ≠ V:
-        u = T에 없고 D[u]가 최소인 정점
+        u = vertex ∉ T with minimum D[u]
         T = T ∪ {u}
-        T에 없는 u의 각 이웃 w에 대해:
+        for each neighbor w of u with w ∉ T:
             if weight(u, w) < D[w]: D[w] = weight(u, w)
-    return T (그리고 사용된 간선)
+    return T (and the edges used)
 ```
 
 **작동하는 이유.** 같은 컷 속성. 매 반복에서 선택된 간선은 `T`와 `V − T` 사이 컷을 가로지르며 구성상 가장 가벼움.
@@ -1030,13 +1030,13 @@ Prim(G, start):
 
 ```text
 Dijkstra(G, s):
-    D[v] = ∞ 모든 v; D[s] = 0
+    D[v] = ∞ for all v; D[s] = 0
     S = {}
     while S ≠ V:
-        u = S에 없고 D[u]가 최소인 정점
+        u = vertex ∉ S with minimum D[u]
         S = S ∪ {u}
-        S에 없는 u의 각 이웃 w에 대해:
-            if D[u] + weight(u, w) < D[w]:      // 간선 이완
+        for each neighbor w of u with w ∉ S:
+            if D[u] + weight(u, w) < D[w]:      // edge relaxation
                 D[w] = D[u] + weight(u, w)
     return D
 ```
@@ -1129,13 +1129,13 @@ Dijkstra(G, s):
 **추적 (4×4 예제):**
 
 ```text
-m = | 6  7 12  5 |            c = | 0  0  0  0  0 |  (0 행/열로 패딩)
+m = | 6  7 12  5 |            c = | 0  0  0  0  0 |  (padded with zero row/col)
     | 5  3 11 18 |                | 0  6 13 25 30 |
     | 7 17  3  3 |                | 0 11 16 36 54 |
     | 8 10 14  9 |                | 0 18 35 39 57 |
                                   | 0 26 45 59 68 |
 
-답: c[4, 4] = 68.
+Answer: c[4, 4] = 68.
 ```
 
 *그림 3. 4×4 행렬 m과 최대 합 테이블 c*
@@ -1253,16 +1253,16 @@ C[1] = C[0] + 1 = 1
 C[2] = 2
 C[3] = 3
 C[4] = 4
-C[5] = min(C[4]+1, C[0]+1) = 1      (5 사용)
+C[5] = min(C[4]+1, C[0]+1) = 1      (use a 5)
 C[6] = 2
 C[7] = 3
 C[8] = 4
 C[9] = 5
-C[10] = min(..., C[0]+1) = 1         (10 사용)
+C[10] = min(..., C[0]+1) = 1         (use a 10)
 ...
-C[16] = min(..., C[0]+1) = 1         (16 사용)
+C[16] = min(..., C[0]+1) = 1         (use a 16)
 ...
-C[20] = min(C[19]+1, C[15]+1, C[10]+1, C[4]+1) = min(4, 3, 2, 5) = 2    (10 두 개)
+C[20] = min(C[19]+1, C[15]+1, C[10]+1, C[4]+1) = min(4, 3, 2, 5) = 2    (two 10s)
 ```
 
 그리디는 `16 + 1 + 1 + 1 + 1 = 5` 선택. DP는 올바르게 `10 + 10 = 2` 발견.
@@ -1280,7 +1280,7 @@ C[20] = min(C[19]+1, C[15]+1, C[10]+1, C[4]+1) = min(4, 3, 2, 5) = 2    (10 두 
 ```text
 FloydWarshall(W, n):
     D = W
-    for k = 1 to n:            // ← 가장 바깥, 양보 불가
+    for k = 1 to n:            // ← OUTERMOST, non-negotiable
         for i = 1 to n:
             for j = 1 to n:
                 D[i, j] = min(D[i, j], D[i, k] + D[k, j])
@@ -1587,7 +1587,7 @@ D&C, 그리디, DP는 모두 **최적 부분 구조**를 활용한다. 이는 �
 ```text
 T(n) = 2T(n/2) + n
      = 4T(n/4) + 2n
-     = 2ᵏ T(n/2ᵏ) + kn
+     = 2^k T(n/2^k) + kn
 ```
 `2ᵏ = n` (`k = log₂ n`): `T(n) = n · T(1) + n log₂ n = n + n log n = Θ(n log n)`. ∎
 
@@ -1604,19 +1604,19 @@ T(n) = 2T(n/2) + n
 ```text
 Q = [A:5, B:9, C:12, D:13, E:16, F:45]
 
-A+B 병합 → N1:14
+Merge A+B → N1:14
 Q = [C:12, D:13, N1:14, E:16, F:45]
 
-C+D 병합 → N2:25
+Merge C+D → N2:25
 Q = [N1:14, E:16, N2:25, F:45]
 
-N1+E 병합 → N3:30
+Merge N1+E → N3:30
 Q = [N2:25, N3:30, F:45]
 
-N2+N3 병합 → N4:55
+Merge N2+N3 → N4:55
 Q = [F:45, N4:55]
 
-F+N4 병합 → Root:100
+Merge F+N4 → Root:100
 ```
 
 유효한 한 코드 트리 (왼쪽=0, 오른쪽=1):
@@ -1664,7 +1664,7 @@ MST 가중치: `1 + 2 + 3 = 6`. 스킵된 간선: `(A,B,4)`와 `(B,D,5)`는 사�
 ```text
 T(n) = T(n/2) + 1
      ≤ c log n − c + d + 1
-     ≤ c log n + d          (c ≥ 1일 때)
+     ≤ c log n + d          (when c ≥ 1)
 ```
 
 `c = 1, d = 1` 선택. ∎

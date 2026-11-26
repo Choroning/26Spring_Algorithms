@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 그리디 알고리즘의 성공 및 실패 조건을 실험적으로 검증할 수 있다
@@ -90,23 +90,23 @@ Type A의 코드는 표준 라이브러리만 사용하므로 외부 패키지�
 **사례 1: 그리디 성공**
 
 ```text
-동전: [500, 100, 50, 10]    금액: 1260
+Coins: [500, 100, 50, 10]    Amount: 1260
 
-그리디 전략: 항상 가장 큰 동전을 먼저 선택
+Greedy strategy: always pick the largest coin possible
   500 -> 500 -> 100 -> 100 -> 50 -> 10
-  = 6개 동전  (이것이 최적)
+  = 6 coins  (this IS optimal)
 ```
 
 **사례 2: 그리디 실패**
 
 ```text
-동전: [1, 3, 4]    금액: 6
+Coins: [1, 3, 4]    Amount: 6
 
-그리디: 가장 큰 것부터 선택
-  4 -> 1 -> 1 = 3개 동전
+Greedy: pick largest first
+  4 -> 1 -> 1 = 3 coins
 
-최적 (DP):
-  3 -> 3     = 2개 동전  <-- 더 적은 동전!
+Optimal (DP):
+  3 -> 3     = 2 coins  <-- fewer coins!
 ```
 
 **그리디가 실패하는 이유.** 이 동전 집합은 약수 관계를 이루지 않으며(4는 3의 배수가 아니다), 지역적으로 최선인 동전 4를 고르면 3 + 3이라는 전역적으로 더 나은 조합이 차단된다.
@@ -116,22 +116,22 @@ Type A의 코드는 표준 라이브러리만 사용하므로 외부 패키지�
 ```python
 def coin_change_greedy(amount, coins):
     """
-    그리디 접근법으로 거스름돈을 계산한다.
+    Calculate change using the greedy approach.
 
-    알고리즘: 가장 큰 동전을 먼저 최대한 많이 사용
-    시간 복잡도: O(k * amount/min_coin) (k = 동전 종류 수)
-    공간 복잡도: O(amount/min_coin) (결과 리스트)
+    Algorithm: Use the largest coin as much as possible first
+    Time complexity: O(k * amount/min_coin) (k = number of coin types)
+    Space complexity: O(amount/min_coin) (result list)
     """
-    # 동전을 내림차순으로 정렬 (그리디 선택의 핵심)
+    # Sort coins in descending order (key to greedy selection)
     coins_sorted = sorted(coins, reverse=True)
     result = []
     remaining = amount
-    # 각 동전에 대해 가능한 한 많이 사용
+    # For each coin, use it as many times as possible
     for coin in coins_sorted:
         while remaining >= coin:
             result.append(coin)
             remaining -= coin
-    # 나머지가 0이면 성공, 아니면 실패
+    # Success if remaining is 0, failure otherwise
     return result if remaining == 0 else None
 ```
 
@@ -140,28 +140,28 @@ def coin_change_greedy(amount, coins):
 ```python
 def coin_change_dp(amount, coins):
     """
-    DP로 최소 동전 수를 계산한다 (항상 최적해 보장).
+    Calculate minimum number of coins using DP (always guarantees optimal solution).
 
-    알고리즘: dp[i] = 금액 i를 만드는 최소 동전 수
-    점화식: dp[i] = min(dp[i - c] + 1) (모든 동전 c에 대해)
-    시간 복잡도: O(k * amount)
-    공간 복잡도: O(amount)
+    Algorithm: dp[i] = minimum number of coins to make amount i
+    Recurrence: dp[i] = min(dp[i - c] + 1) (for all coins c)
+    Time complexity: O(k * amount)
+    Space complexity: O(amount)
     """
-    # dp[i]: 금액 i를 만드는 최소 동전 수 (초기값: 무한대)
+    # dp[i]: minimum number of coins to make amount i (initial value: infinity)
     dp = [float('inf')] * (amount + 1)
-    dp[0] = 0  # 기저 사례: 금액 0은 동전 0개 필요
-    parent = [-1] * (amount + 1)  # 역추적용: 각 금액에서 마지막 사용된 동전
-    # 모든 금액에 대해 모든 동전을 시도
+    dp[0] = 0  # Base case: amount 0 requires 0 coins
+    parent = [-1] * (amount + 1)  # For backtracking: last coin used at each amount
+    # Try all coins for every amount
     for i in range(1, amount + 1):
         for c in coins:
-            # 동전 c를 사용할 수 있고 더 적은 동전이 되는 경우
+            # If coin c can be used and results in fewer coins
             if c <= i and dp[i - c] + 1 < dp[i]:
                 dp[i] = dp[i - c] + 1
-                parent[i] = c  # 역추적을 위해 사용한 동전 기록
-    # 금액을 만들 수 없는 경우
+                parent[i] = c  # Record the coin used for backtracking
+    # If the amount cannot be made
     if dp[amount] == float('inf'):
         return None
-    # 역추적: parent 배열을 따라가며 사용된 동전 복원
+    # Backtrack: recover the coins used by following the parent array
     result = []
     cur = amount
     while cur > 0:
@@ -224,22 +224,22 @@ def coin_change_dp(amount, coins):
 **문제**: 무게와 가치가 주어진 물건들을 제한된 용량의 배낭에 넣어 총 가치를 최대화하라. 물건을 **쪼갤 수 있다**.
 
 ```text
-배낭 용량: 50kg
+Knapsack capacity: 50kg
 
-물건      무게     가치   가치/kg
--------------------------------
- A      10kg     60     6.0
- B      20kg    100     5.0
- C      30kg    120     4.0
+Item    Weight   Value   Value/kg
+----------------------------------
+A        10kg      60      6.0
+B        20kg     100      5.0
+C        30kg     120      4.0
 ```
 
 **그리디 전략**: 무게 대비 가치 비율(내림차순)로 정렬한 후 그리디하게 채운다.
 
 ```text
-단계 1: A 전부 담기  (10kg, 가치 60)    남은 용량: 40kg
-단계 2: B 전부 담기  (20kg, 가치 100)   남은 용량: 20kg
-단계 3: C의 2/3 담기 (20kg, 가치 80)    남은 용량: 0kg
-                                     총 가치: 240
+Step 1: Take all of A  (10 kg, value 60)   remaining: 40 kg
+Step 2: Take all of B  (20 kg, value 100)  remaining: 20 kg
+Step 3: Take 2/3 of C  (20 kg, value 80)   remaining: 0 kg
+                                   Total value: 240
 ```
 
 #### 2.2.2 풀이
@@ -247,17 +247,17 @@ def coin_change_dp(amount, coins):
 ```python
 def fractional_knapsack(capacity, items):
     """
-    그리디 접근법으로 분할 가능 배낭 문제를 푼다.
+    Solve the fractional knapsack problem using a greedy approach.
 
     Args:
-        capacity: 배낭의 최대 무게
-        items: [(이름, 무게, 가치), ...] 리스트
+        capacity: Maximum weight of the knapsack
+        items: [(name, weight, value), ...] list
 
     Returns:
-        (최대 가치, 선택된 물건 리스트)
-        선택된 물건: [(이름, 추가 무게, 추가 가치, 비율, 분할 여부), ...]
+        (maximum value, list of selected items)
+        Selected items: [(name, weight added, value added, ratio, was_split), ...]
     """
-    # 가치/무게 비율로 내림차순 정렬
+    # Sort by value/weight ratio in descending order
     sorted_items = sorted(items, key=lambda x: x[2] / x[1], reverse=True)
     total_value = 0.0
     remaining_capacity = capacity
@@ -270,12 +270,12 @@ def fractional_knapsack(capacity, items):
         ratio = value / weight
 
         if weight <= remaining_capacity:
-            # 물건 전부 담기
+            # Can fit the entire item
             selected.append((name, weight, value, ratio, False))
             total_value += value
             remaining_capacity -= weight
         else:
-            # 물건 일부만 담기
+            # Split the item
             fraction = remaining_capacity / weight
             partial_value = value * fraction
             selected.append((name, remaining_capacity, partial_value, ratio, True))
@@ -290,9 +290,9 @@ def fractional_knapsack(capacity, items):
 용량 40kg인 5개 물건 배낭에 같은 알고리즘을 적용하면 다음과 같다.
 
 ```text
-배낭 용량: 40kg
+Knapsack capacity: 40 kg
 
- 이름        무게       가치      비율
+Name       Weight   Value    Ratio
 ------------------------------------
 Jewels      5.0kg     300    60.0/kg
 Gold       10.0kg     600    60.0/kg
@@ -316,8 +316,8 @@ Copper     30.0kg     400    13.3/kg
 ```python
 def knapsack_01_bruteforce(capacity, items):
     """
-    완전 탐색으로 0-1 배낭 문제를 해결한다(비교용).
-    시간 복잡도: O(2^n * n) - 모든 부분집합 검사
+    Solve the 0-1 knapsack problem using brute force (for comparison).
+    Time complexity: O(2^n * n) -- checks all subsets
     """
     n = len(items)
     best_value = 0
@@ -341,17 +341,17 @@ def knapsack_01_bruteforce(capacity, items):
 ```
 
 ```text
-       분할 가능                0-1 배낭
-     (쪼갤 수 있음)          (전부 아니면 포기)
+     Fractional             0-1 Knapsack
+    (can split)           (all or nothing)
 +-----------------+     +-----------------+
-| 그리디 성공!       |     | 그리디 실패        |
-| O(n log n)      |     | DP 필요: O(nW)   |
+| Greedy works!   |     | Greedy FAILS    |
+| O(n log n)      |     | Need DP: O(nW)  |
 +-----------------+     +-----------------+
-           가치: 240                가치: 220
+         value: 240              value: 220
 
-왜 차이가 나는가?
-  분할 가능: "얼마나 담을까?" -> 연속적 선택
-      0-1: "담을까 말까?"  -> 이산적 선택
+Why the difference?
+  Fractional: "How much to take?" -> continuous choice
+         0-1: "Take or skip?"     -> discrete choice
 ```
 
 *그림 1. 분할 가능 배낭과 0-1 배낭의 비교*
@@ -375,19 +375,19 @@ def knapsack_01_bruteforce(capacity, items):
 **문제**: 문자 빈도가 주어졌을 때, 최적의 이진 접두사 코드(prefix code)를 구축하라.
 
 ```text
-텍스트: "abracadabra"
+Text: "abracadabra"
 
-문자 빈도:
+Character frequencies:
   'a': 5    'b': 2    'r': 2    'c': 1    'd': 1
 ```
 
 **그리디 전략**: 가장 낮은 빈도의 두 노드를 반복적으로 병합한다.
 
 ```text
-단계 1: 'c'(1) + 'd'(1)을 병합 = [2]
-단계 2: 'b'(2) + 'r'(2)를 병합 = [4]
-단계 3: [2]   + [4]를 병합     = [6]
-단계 4: 'a'(5) + [6]를 병합    = [11]
+Step 1: Merge 'c'(1) + 'd'(1) = [2]
+Step 2: Merge 'b'(2) + 'r'(2) = [4]
+Step 3: Merge [2]   + [4]     = [6]
+Step 4: Merge 'a'(5) + [6]    = [11]
 ```
 
 **핵심 성질**: 접두사 코드이다. 어떤 코드워드도 다른 코드워드의 접두사가 아니므로, 구분자 없이도 디코딩이 명확하다.
@@ -429,7 +429,7 @@ import heapq
 from collections import Counter
 
 class HuffmanNode:
-    # 허프만 트리의 노드
+    # A node in the Huffman tree.
     def __init__(self, char=None, freq=0, left=None, right=None):
         self.char, self.freq = char, freq
         self.left, self.right = left, right
@@ -439,25 +439,25 @@ class HuffmanNode:
         return self.left is None and self.right is None
 
 def build_frequency_table(text):
-    # 텍스트의 문자 빈도를 계산한다.
+    # Calculate the character frequency of the text
     return dict(Counter(text).most_common())
 
 def build_huffman_tree(freq_table):
-    # 빈도 테이블로 허프만 트리를 구축한다.
-    # 그리디 선택: 각 단계에서 빈도가 가장 낮은 두 노드를 병합.
+    # Build a Huffman tree from the frequency table.
+    # Greedy choice: Merge the two nodes with the lowest frequency at each step.
     heap = []
     for char, freq in freq_table.items():
         heapq.heappush(heap, HuffmanNode(char=char, freq=freq))
 
-    # 고유 문자가 하나뿐인 경우 처리
+    # Handle case with only one unique character
     if len(heap) == 1:
         node = heapq.heappop(heap)
         return HuffmanNode(freq=node.freq, left=node)
 
-    # 노드가 하나 남을 때까지 가장 작은 두 노드를 병합
+    # Merge the two smallest nodes until only one remains
     while len(heap) > 1:
-        left = heapq.heappop(heap)       # 최소 빈도
-        right = heapq.heappop(heap)      # 두 번째 최소
+        left = heapq.heappop(heap)       # lowest freq
+        right = heapq.heappop(heap)      # 2nd lowest
         merged = HuffmanNode(
             freq=left.freq + right.freq,
             left=left, right=right)
@@ -466,8 +466,8 @@ def build_huffman_tree(freq_table):
     return heapq.heappop(heap)
 
 def generate_codes(root, prefix="", codes=None):
-    # 허프만 트리를 순회하여 각 문자의 코드를 생성한다.
-    # 왼쪽 간선 = '0', 오른쪽 간선 = '1'
+    # Traverse the Huffman tree to generate the code for each character.
+    # Left edge = '0', Right edge = '1'
     if codes is None:
         codes = {}
     if root is None:
@@ -486,11 +486,11 @@ def generate_codes(root, prefix="", codes=None):
 
 ```python
 def encode(text, codes):
-    # 허프만 코드를 사용하여 텍스트를 인코딩한다.
+    # Encode the text using Huffman codes.
     return "".join(codes[char] for char in text)
 
 def decode(encoded_text, root):
-    # 허프만 트리를 사용하여 인코딩된 비트 문자열을 디코딩한다.
+    # Decode an encoded bit string using the Huffman tree.
     decoded = []
     current = root
     for bit in encoded_text:
@@ -507,9 +507,9 @@ def decode(encoded_text, root):
 **인코딩 예제:**
 
 ```text
-텍스트:   "abracadabra"
-인코딩:   "01101110100010101101110"     (23비트)
-디코딩:   "abracadabra"                 (원본과 일치: PASS)
+Text:    "abracadabra"
+Encoded: "01101110100010101101110"    (23 bits)
+Decoded: "abracadabra"                (matches original: PASS)
 ```
 
 **접두사 코드 검증**: 허프만 코드는 어떤 코드도 다른 코드의 접두사가 아니며, 이 성질이 구분자 없이도 명확한 디코딩을 보장한다.
@@ -517,14 +517,14 @@ def decode(encoded_text, root):
 #### 2.3.5 압축 결과
 
 ```text
-텍스트: "abracadabra" (11글자)
+Text: "abracadabra" (11 chars)
 
-                  비트     비트/문자
+                           Bits     Bits/char
 ----------------------------------------------
-ASCII (8비트):      88       8.000
-고정 길이 (3b):      33       3.000
-허프만:              23       2.091
-이론적 하한:          22.4     2.040
+ASCII (8-bit):              88       8.000
+Fixed-length (3b):          33       3.000
+Huffman:                    23       2.091
+Theoretical lower bound:    22.4     2.040
 ```
 
 **다른 텍스트에 적용한 결과:**
@@ -560,12 +560,12 @@ ASCII (8비트):      88       8.000
 **문제**: 시작/종료 시각이 있는 회의 요청 목록이 주어졌을 때, 스케줄링할 수 있는 **겹치지 않는 최대 회의 수**를 찾아라.
 
 ```text
-회의 요청:
+Meeting requests:
   A: [1, 4)    B: [3, 5)    C: [0, 6)
   D: [5, 7)    E: [3, 9)    F: [5, 9)
   G: [6, 8)    H: [8, 11)   I: [8, 12)
 
-타임라인:
+Timeline:
   A: |===|
   B:   |==|
   C:|======|
@@ -586,22 +586,22 @@ ASCII (8비트):      88       8.000
 **그리디 전략**: **종료 시각**으로 정렬한 후, 겹치지 않는 활동을 그리디하게 선택한다.
 
 ```text
-종료 시각 기준 정렬:
+Sorted by end time:
   A: [1,4)  B: [3,5)  C: [0,6)  D: [5,7)  G: [6,8)
   E: [3,9)  F: [5,9)  H: [8,11)  I: [8,12)
 
-선택 과정:
-  A 선택 [1,4)    last_end = 4
-  B 건너뜀 [3,5)    3 < 4, 겹침
-  C 건너뜀 [0,6)    0 < 4, 겹침
-  D 선택 [5,7)    5 >= 4, OK!  last_end = 7
-  G 건너뜀 [6,8)    6 < 7, 겹침
-  E 건너뜀 [3,9)    3 < 7, 겹침
-  F 건너뜀 [5,9)    5 < 7, 겹침
-  H 선택 [8,11)   8 >= 7, OK!  last_end = 11
-  I 건너뜀 [8,12)   8 < 11, 겹침
+Selection process:
+  Pick A [1,4)    last_end = 4
+  Skip B [3,5)    3 < 4, overlaps
+  Skip C [0,6)    0 < 4, overlaps
+  Pick D [5,7)    5 >= 4, OK!  last_end = 7
+  Skip G [6,8)    6 < 7, overlaps
+  Skip E [3,9)    3 < 7, overlaps
+  Skip F [5,9)    5 < 7, overlaps
+  Pick H [8,11)   8 >= 7, OK!  last_end = 11
+  Skip I [8,12)   8 < 11, overlaps
 
-결과: {A, D, H} = 3개 회의
+Result: {A, D, H} = 3 meetings
 ```
 
 #### 3.1.3 그리디 코드
@@ -609,18 +609,18 @@ ASCII (8비트):      88       8.000
 ```python
 def greedy_schedule(meetings):
     """
-    그리디를 사용하여 최대 수의 회의를 선택한다.
+    Select the maximum number of meetings using greedy.
 
-    활동 선택: 종료 시각 오름차순으로 정렬한 후,
-    이전에 선택한 회의와 겹치지 않는 회의를 선택한다.
+    Activity Selection: Sort by end time in ascending order,
+    then select meetings that do not overlap with the previously selected one.
 
-    시간 복잡도: O(n log n) -- 정렬이 지배적
+    Time complexity: O(n log n) -- sorting dominates
 
     Args:
         meetings: [{"id": int, "name": str, "start": float, "end": float}, ...]
 
     Returns:
-        선택된 회의 id의 리스트
+        List of selected meeting ids
     """
     sorted_meetings = sorted(meetings, key=lambda m: m["end"])
     selected = []
@@ -647,13 +647,13 @@ def greedy_schedule(meetings):
 ```python
 def bruteforce_schedule(meetings):
     """
-    완전 탐색으로 최대 수의 회의를 선택한다.
-    모든 부분집합을 검사하여 겹치지 않는 최대 회의 수를 찾는다.
-    시간 복잡도: O(2^n * n) -- 모든 부분집합 검사
+    Select the maximum number of meetings using brute force.
+    Checks all subsets to find the maximum number of non-overlapping meetings.
+    Time complexity: O(2^n * n) -- checks all subsets
     """
     n = len(meetings)
     if n > 20:
-        return None  # 시간 초과 방지
+        return None  # Prevent timeout
 
     def is_compatible(subset):
         sorted_sub = sorted(subset, key=lambda m: m["start"])

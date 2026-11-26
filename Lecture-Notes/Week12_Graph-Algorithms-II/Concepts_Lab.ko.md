@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 최소 힙을 쓰는 Dijkstra 알고리즘을 구현하고 힙에서 낡은 항목을 건너뛰는 이유를 설명할 수 있다
@@ -107,14 +107,14 @@ def dijkstra(graph, start):
     dist = {node: float('inf') for node in graph}
     dist[start] = 0
     prev = {node: None for node in graph}
-    pq = [(0, start)]                       # (거리, 정점)의 최소 힙
+    pq = [(0, start)]                       # Min-heap of (distance, vertex)
 
     while pq:
         d, u = heapq.heappop(pq)
         if d > dist[u]:
-            continue                        # 이미 더 짧은 거리로 처리한 낡은 항목
+            continue                        # Outdated entry, already handled with a shorter distance
         for v, w in graph[u]:
-            if dist[u] + w < dist[v]:       # 이완
+            if dist[u] + w < dist[v]:       # Relaxation
                 dist[v] = dist[u] + w
                 prev[v] = u
                 heapq.heappush(pq, (dist[v], v))
@@ -219,13 +219,13 @@ def bellman_ford(vertices, edges, start):
     dist[start] = 0
     prev = {v: None for v in vertices}
 
-    for _ in range(len(vertices) - 1):      # 모든 간선을 |V| - 1번 이완
+    for _ in range(len(vertices) - 1):      # Relax all edges |V| - 1 times
         for u, v, w in edges:
             if dist[u] + w < dist[v]:
                 dist[v] = dist[u] + w
                 prev[v] = u
 
-    for u, v, w in edges:                   # 한 번 더 줄어들면 음수 사이클
+    for u, v, w in edges:                   # A further decrease means a negative cycle
         if dist[u] + w < dist[v]:
             raise ValueError("Graph contains a negative cycle")
 
@@ -320,13 +320,13 @@ Graph contains a negative cycle
 def dijkstra_finalized(graph, start):
     dist = {node: float('inf') for node in graph}
     dist[start] = 0
-    done = set()                            # 거리가 확정된 정점
+    done = set()                            # Vertices whose distance is final
     pq = [(0, start)]
     while pq:
         d, u = heapq.heappop(pq)
         if u in done:
             continue
-        done.add(u)                         # 꺼내는 순간 확정
+        done.add(u)                         # Finalized the moment it is removed
         for v, w in graph[u]:
             if v not in done and dist[u] + w < dist[v]:
                 dist[v] = dist[u] + w
@@ -439,7 +439,7 @@ CAMPUS_EDGES = [
     ("Stadium", "Parking", 4), ("Gym", "Science", 7),
 ]
 campus = {}
-for u, v, w in CAMPUS_EDGES:                # 무방향: 양쪽에 간선 추가
+for u, v, w in CAMPUS_EDGES:                # Undirected: add the edge on both sides
     campus.setdefault(u, []).append((v, w))
     campus.setdefault(v, []).append((u, w))
 

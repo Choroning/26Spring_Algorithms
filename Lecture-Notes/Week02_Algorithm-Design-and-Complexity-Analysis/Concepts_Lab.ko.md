@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 알고리즘 실행 시간을 측정하는 재사용 가능한 타이머 유틸리티를 만들 수 있다
@@ -86,7 +86,7 @@ flowchart TD
 import time
 
 def measure_time(func, *args, repeat=3):
-    """func(*args)를 여러 번 실행하고 평균 시간(초)을 반환."""
+    """Execute func(*args) multiple times and return average time (seconds)."""
     times = []
     for _ in range(repeat):
         start = time.perf_counter()
@@ -100,8 +100,8 @@ def measure_time(func, *args, repeat=3):
 > **주의:** func가 배열을 **제자리에서 정렬(in-place)** 하는 함수라면, 첫 실행 후 두 번째 실행에서는 이미 정렬된 배열을 받게 되어 측정이 왜곡될 수 있다. 이 경우 매 반복마다 데이터를 복사(`data[:]`)하여 새 복사본을 전달해야 정확한 벤치마크가 된다.
 
 ```python
-# 잘못된 방법: data가 변경되어 두 번째 실행 결과가 달라진다
-# 올바른 방법: data[:]로 매번 새 복사본을 만든다
+# Wrong: data gets modified, second run is different
+# Right: use data[:] to make a fresh copy each time
 data_copy = data[:]
 ```
 
@@ -111,7 +111,7 @@ data_copy = data[:]
 import random
 
 def sum_list(lst):
-    """모든 원소를 합산하는 간단한 O(n) 함수."""
+    """Simple O(n) function that sums all elements."""
     total = 0
     for x in lst:
         total += x
@@ -136,7 +136,7 @@ for n in [1_000, 10_000, 100_000, 1_000_000]:
 **두 가지 접근법:**
 
 ```text
-접근법 1: 완전 탐색 O(n²)                   접근법 2: 해시 집합 O(n)
+Approach 1: Brute Force O(n^2)            Approach 2: Hash Set O(n)
 +----------------------------+          +----------------------------+
 | for i in range(n):         |          | seen = set()               |
 |   for j in range(i+1, n):  |          | for x in arr:              |
@@ -144,7 +144,7 @@ for n in [1_000, 10_000, 100_000, 1_000_000]:
 |       return True          |          |     return True            |
 |                            |          |   seen.add(x)              |
 +----------------------------+          +----------------------------+
-  모든 쌍을 비교                             한 번 순회, O(1) 조회
+  Compare all pairs                       Single pass, O(1) lookup
 ```
 
 *그림 2. 완전 탐색과 해시 집합 접근법의 비교*
@@ -159,7 +159,7 @@ for n in [1_000, 10_000, 100_000, 1_000_000]:
 
 ```python
 def has_duplicate_bruteforce(arr):
-    """O(n²): 모든 쌍을 비교."""
+    """O(n^2): Compare all pairs."""
     n = len(arr)
     for i in range(n):
         for j in range(i + 1, n):
@@ -173,11 +173,11 @@ def has_duplicate_bruteforce(arr):
 ```text
 N = 5:   arr = [3, 1, 4, 1, 5]
 
-  i=0: 비교 (0,1) (0,2) (0,3) (0,4)      4번 비교
-  i=1: 비교 (1,2) (1,3) (1,4)            3번 비교
-  i=2: 비교 (2,3) (2,4)                  2번 비교
-  i=3: 비교 (3,4)                        1번 비교
-                                    합계: 10 = n(n-1)/2
+  i=0: compare (0,1) (0,2) (0,3) (0,4)    4 comparisons
+  i=1: compare (1,2) (1,3) (1,4)          3 comparisons
+  i=2: compare (2,3) (2,4)                2 comparisons
+  i=3: compare (3,4)                      1 comparison
+                                    Total: 10 = n(n-1)/2
 ```
 
 이 이중 루프 패턴은 자료구조와 알고리즘에서 매우 흔하다. 핵심은 $j = i+1$부터 시작한다는 것이다. 이렇게 하면 (i, j)와 (j, i)를 중복 비교하지 않는다. 비교 횟수 $\frac{n(n-1)}{2}$는 조합론에서 $\binom{n}{2}$(n개에서 2개를 뽑는 조합의 수)와 같다.
@@ -186,7 +186,7 @@ N = 5:   arr = [3, 1, 4, 1, 5]
 
 ```python
 def has_duplicate_hashset(arr):
-    """O(n): 집합 사용."""
+    """O(n): Using a set."""
     seen = set()
     for x in arr:
         if x in seen:
@@ -200,10 +200,10 @@ def has_duplicate_hashset(arr):
 ```text
 arr = [3, 1, 4, 1, 5]
 
-단계 1: x=3  seen={}        → 3 추가    seen={3}
-단계 2: x=1  seen={3}       → 1 추가    seen={3,1}
-단계 3: x=4  seen={3,1}     → 4 추가    seen={3,1,4}
-단계 4: x=1  seen={3,1,4}   → 1이 있음! True 반환
+Step 1: x=3  seen={}        → add 3    seen={3}
+Step 2: x=1  seen={3}       → add 1    seen={3,1}
+Step 3: x=4  seen={3,1}     → add 4    seen={3,1,4}
+Step 4: x=1  seen={3,1,4}   → 1 found! Return True
 ```
 
 10번 비교하는 대신 **4단계** 만에 끝난다.
@@ -217,7 +217,7 @@ arr = [3, 1, 4, 1, 5]
 두 함수의 실행 시간을 N = 100, 1000, 10000, 50000에서 측정하면 다음과 같은 결과를 얻는다.
 
 ```text
-         N |        O(n²) |         O(n) |   Speedup
+         N |        O(n^2) |         O(n) |   Speedup
 ----------------------------------------------------
        100 |     0.000150 |     0.000005 |     30.0x
      1,000 |     0.015000 |     0.000050 |    300.0x
@@ -242,9 +242,9 @@ matplotlib으로 각 복잡도 클래스의 실행 시간 증가율을 그래프
 `matplotlib`은 Python의 대표적 데이터 시각화 라이브러리이다. 설치되어 있지 않다면 `pip install matplotlib`으로 설치할 수 있다.
 
 ```text
-시간
+Time
  ^
- |                                        .  O(n²)
+ |                                        .  O(n^2)
  |                                    .
  |                                .
  |                           .

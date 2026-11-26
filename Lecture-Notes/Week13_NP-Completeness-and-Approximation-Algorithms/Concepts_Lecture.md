@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 34, 35
 
@@ -60,10 +60,10 @@ Suppose your boss gives you a problem that no efficient algorithm seems to crack
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
-│                   ALL PROBLEMS                            │
+│                   ALL PROBLEMS                           │
 │                                                          │
 │  ┌─────────────────────────────────────────────────────┐ │
-│  │  Solvable (Decidable)                                │ │
+│  │  Solvable (Decidable)                               │ │
 │  │                                                     │ │
 │  │  ┌───────────────────────────────────────────────┐  │ │
 │  │  │  Tractable: polynomial time                   │  │ │
@@ -72,7 +72,7 @@ Suppose your boss gives you a problem that no efficient algorithm seems to crack
 │  │  └───────────────────────────────────────────────┘  │ │
 │  │  ┌───────────────────────────────────────────────┐  │ │
 │  │  │  Intractable: no known polynomial algorithm   │  │ │
-│  │  │  *** NP-Complete problems live here ***        │  │ │
+│  │  │  *** NP-Complete problems live here ***       │  │ │
 │  │  │  - SAT, TSP, Vertex Cover, Clique, ...        │  │ │
 │  │  │  - Best known: O(2^n), O(n!), etc.            │  │ │
 │  │  └───────────────────────────────────────────────┘  │ │
@@ -82,8 +82,8 @@ Suppose your boss gives you a problem that no efficient algorithm seems to crack
 │  └─────────────────────────────────────────────────────┘ │
 │                                                          │
 │  ┌─────────────────────────────────────────────────────┐ │
-│  │  Unsolvable (Undecidable)                            │ │
-│  │  - Halting Problem, Hilbert's 10th Problem, ...      │ │
+│  │  Unsolvable (Undecidable)                           │ │
+│  │  - Halting Problem, Hilbert's 10th Problem, ...     │ │
 │  └─────────────────────────────────────────────────────┘ │
 └──────────────────────────────────────────────────────────┘
 ```
@@ -326,7 +326,7 @@ In words, $A$ is **at least as hard as every problem in NP**. Crucially, $A$ doe
 2. $A$ is NP-Hard.
 
 ```text
-  ┌──────────────────────────────────────────────┐
+  ┌───────────────────────────────────────────────┐
   │                  NP-Hard                      │
   │                                               │
   │       ┌───────────────────────────────┐       │
@@ -336,14 +336,14 @@ In words, $A$ is **at least as hard as every problem in NP**. Crucially, $A$ doe
   │       │    │        P          │      │       │
   │       │    └───────────────────┘      │       │
   │       │                               │       │
-  │       │          NP-Complete           │       │
-  │       │        (SAT, TSP, Clique,      │       │
-  │       │      Vertex Cover, 3-SAT, …)   │       │
+  │       │          NP-Complete          │       │
+  │       │        (SAT, TSP, Clique,     │       │
+  │       │      Vertex Cover, 3-SAT, …)  │       │
   │       └───────────────────────────────┘       │
   │                                               │
   │   NP-Hard but NOT in NP:                      │
   │   (Halting Problem, Generalized Chess, …)     │
-  └──────────────────────────────────────────────┘
+  └───────────────────────────────────────────────┘
 
   * The P subset is shown assuming P ≠ NP (widely believed).
 ```

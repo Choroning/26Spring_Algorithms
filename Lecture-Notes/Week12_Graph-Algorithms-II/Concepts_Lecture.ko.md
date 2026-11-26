@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 22, 24, 25
 
@@ -85,8 +85,8 @@
 ```text
 Source ──[5]──> Intermediate ──[3]──> Goal
          ↑                       ↑
-       여기까지의                 여기서부터의
-       최단 경로                  최단 경로
+     shortest                 shortest
+     to here                  from here
 ```
 
 *그림 1. 최단 경로의 접두 경로와 접미 경로*
@@ -156,10 +156,10 @@ Dijkstra(G, r):
         d[u] ← ∞
     d[r] ← 0
 
-    while S ≠ V:                          // n 회 반복
-        u ← extractMin(V - S, d)          // d 값이 가장 작은 정점
+    while S ≠ V:                          // n iterations
+        u ← extractMin(V - S, d)          // vertex with smallest d
         S ← S ∪ {u}
-        for each v in Adj(u):             // 이웃 이완
+        for each v in Adj(u):             // relax neighbors
             if v in (V - S) and d[u] + w(u, v) < d[v]:
                 d[v]    ← d[u] + w(u, v)
                 prev[v] ← u
@@ -234,13 +234,13 @@ BellmanFord(G, r):
         d[u] ← ∞
     d[r] ← 0
 
-    for i ← 1 to |V| - 1:                 // Phase 1: |V|-1 번 이완
+    for i ← 1 to |V| - 1:                 // Phase 1: relax |V|-1 times
         for each edge (u, v) in E:
             if d[u] + w(u, v) < d[v]:
                 d[v]    ← d[u] + w(u, v)
                 prev[v] ← u
 
-    for each edge (u, v) in E:             // Phase 2: 음수 사이클 탐지
+    for each edge (u, v) in E:             // Phase 2: detect negative cycle
         if d[u] + w(u, v) < d[v]:
             output "No solution (negative cycle)"
 ```
@@ -376,9 +376,9 @@ d_{ij}^{\,(k)} = i \text{ 에서 } j \text{ 까지, 중간 정점을 } \{v_1, v_
 ```
 
 ```text
-        i ────[{1,…,k-1} 내의 중간 정점]────> j        (선택 A: k 사용 안 함)
+        i ────[intermediates from {1,…,k-1}]────> j        (option A: don't use k)
                           OR
-        i ────> k ────> j                              (선택 B: k 를 한 번 사용)
+        i ────> k ────> j                                  (option B: use k once)
          (d_{ik}^{(k-1)})  (d_{kj}^{(k-1)})
 ```
 
@@ -403,15 +403,15 @@ d_{ij}^{\,(k)} = \min\bigl\{\, d_{ij}^{\,(k-1)},\; d_{ik}^{\,(k-1)} + d_{kj}^{\,
 
 ```text
 FloydWarshall(G):
-    // D^(0) 초기화
+    // Initialize D^(0)
     for i ← 1 to n:
         for j ← 1 to n:
             d_ij^(0) ← w_ij
 
-    // 본 계산
-    for k ← 1 to n:                       // 중간 집합 {1,…,k}
-        for i ← 1 to n:                   // 시작 정점
-            for j ← 1 to n:               // 도착 정점
+    // Main computation
+    for k ← 1 to n:                       // intermediate set {1,…,k}
+        for i ← 1 to n:                   // source vertex
+            for j ← 1 to n:               // destination vertex
                 d_ij^(k) ← min { d_ij^(k-1), d_ik^(k-1) + d_kj^(k-1) }
 ```
 
@@ -517,7 +517,7 @@ $D^{(k)}$와 나란히 **선행자 행렬** $\Pi^{(k)}$를 유지한다:
 
 ```text
 π_{ij}^(k) = π_{ij}^(k-1)        if d_{ij}^(k-1) ≤ d_{ik}^(k-1) + d_{kj}^(k-1)
-π_{ij}^(k) = π_{kj}^(k-1)        otherwise   (k 를 거쳐 경로가 개선됨)
+π_{ij}^(k) = π_{kj}^(k-1)        otherwise   (path was improved via k)
 ```
 
 $i \to j$ 경로를 복원하려면 $j$에서 시작해 선행자를 거꾸로 따라 $i$에 도달한 뒤 순서를 뒤집는다.
@@ -566,9 +566,9 @@ DAG-ShortestPath(G, r):
         d[u] ← ∞
     d[r] ← 0
 
-    G 의 정점을 위상 정렬한다
+    Topologically sort the vertices of G
 
-    for each u in V (위상 순서대로):
+    for each u in V (in topological order):
         for each v in Adj(u):
             if d[u] + w(u, v) < d[v]:
                 d[v]    ← d[u] + w(u, v)
@@ -676,16 +676,16 @@ SCC는 {1, 2, 5, 6}, {3, 4, 7, 8}, {9}, {10}이다.
 ```text
 StronglyConnectedComponents(G):
 
-1. G 에 대해 DFS 수행, 모든 정점 v 의 종료 시간 f[v] 계산.
-   (11주차 복습: f[v] 는 DFS가 v 의 탐색을 마치는 시점,
-    즉 v 의 모든 자손 처리가 끝나 v 가 검정으로 칠해지는 순간.)
+1. Run DFS on G and compute finish times f[v] for every vertex v.
+   (Recall from Week 11: f[v] is the time at which DFS finishes exploring v,
+    i.e., when v is colored black after all its descendants are done.)
 
-2. G^R 구축 (G 의 모든 간선 반전).
+2. Construct G^R (reverse every edge in G).
 
-3. G^R 에 대해 DFS 수행, 단 정점들을 f[v] 감소 순으로 처리
-   (단계 1에서 가장 늦게 종료한 정점에서 시작).
+3. Run DFS on G^R, but process vertices in DECREASING order of f[v]
+   (start from the vertex that finished LAST in step 1).
 
-4. 단계 3에서 형성된 각 DFS 트리가 하나의 SCC.
+4. Each DFS tree formed in step 3 is one strongly connected component.
 ```
 
 **시간: $\Theta(V + E)$.**

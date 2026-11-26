@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 1, 2
 
@@ -132,7 +132,7 @@ def gcd(a, b):
 ```
 
 ```text
-예시: gcd(48, 18)
+Example: gcd(48, 18)
   48, 18 -> 18, 12 -> 12, 6 -> 6, 0 -> return 6
 ```
 
@@ -164,11 +164,11 @@ def gcd(a, b):
 
 ```python
 def find_max(cards):
-    max_val = cards[0]          # 1단계: 첫 카드를 기억
+    max_val = cards[0]          # Step 1: Remember the first card
     for i in range(1, len(cards)):
-        if cards[i] > max_val:  # 2단계: 비교
-            max_val = cards[i]  # 더 크면 갱신
-    return max_val              # 4단계: 최댓값 반환
+        if cards[i] > max_val:  # Step 2: Compare
+            max_val = cards[i]  # Update if larger
+    return max_val              # Step 4: Return the maximum
 ```
 
 이처럼 카드를 순서대로 하나씩 읽는 방식이 **순차 탐색(Sequential Search)** 이다.
@@ -192,15 +192,15 @@ O(n) 표기는 알고리즘의 수행 시간이 입력 크기 n에 따라 어떻
 **이진 탐색의 핵심 아이디어:** **중간** 원소와 비교한 뒤, **절반**만 탐색한다(그림 4 [3]).
 
 ```text
-85를 찾기: [15, 20, 25, 35, 45, 55, 60, 75, 85, 90]
+Finding 85: [15, 20, 25, 35, 45, 55, 60, 75, 85, 90]
 
-1단계: 중간 = 45  ->  85 > 45  ->  오른쪽 절반 탐색
+Step 1: middle = 45  ->  85 > 45  ->  search the right half
        [55, 60, 75, 85, 90]
 
-2단계: 중간 = 75  ->  85 > 75  ->  오른쪽 절반 탐색
+Step 2: middle = 75  ->  85 > 75  ->  search the right half
        [85, 90]
 
-3단계: 중간 = 85  ->  85 == 85 ->  찾음!
+Step 3: middle = 85  ->  85 == 85 ->  found!
 ```
 
 9번 대신 **3번**의 비교로 찾는다.
@@ -216,13 +216,13 @@ def binary_search(arr, target):
     while left <= right:
         mid = (left + right) // 2
         if arr[mid] == target:
-            return mid              # 찾음!
+            return mid              # Found!
         elif arr[mid] < target:
-            left = mid + 1          # 오른쪽 절반 탐색
+            left = mid + 1          # Search the right half
         else:
-            right = mid - 1         # 왼쪽 절반 탐색
+            right = mid - 1         # Search the left half
 
-    return -1                       # 찾지 못함
+    return -1                       # Not found
 ```
 
 **비교:**
@@ -255,12 +255,12 @@ n = 1,000,000일 때 순차 탐색은 최대 1,000,000번, 이진 탐색은 약 
 *그림 6. 36센트를 그리디 방식으로 거슬러 주는 동전 선택*
 
 ```text
-남은 금액: 730
-  -> 500원 × 1  (남은 금액: 230)
-  -> 100원 × 2  (남은 금액:  30)
-  ->  10원 × 3  (남은 금액:   0)
+Remaining amount: 730
+  -> 500 won x 1  (remaining: 230)
+  -> 100 won x 2  (remaining:  30)
+  ->  10 won x 3  (remaining:   0)
 
-총 동전 수: 1 + 2 + 3 = 6개 (최소!)
+Total coins: 1 + 2 + 3 = 6 (minimum!)
 ```
 
 50원짜리 동전이 사용되지 않은 이유는, 100원짜리를 사용한 후 남은 금액(30원)이 50원보다 작기 때문이다. 알고리즘은 남은 금액보다 큰 액면가의 동전을 자연스럽게 건너뛴다.
@@ -270,7 +270,7 @@ n = 1,000,000일 때 순차 탐색은 최대 1,000,000번, 이진 탐색은 약 
 ```python
 def coin_change(amount, coins=[500, 100, 50, 10]):
     result = []
-    for coin in coins:                # 동전을 내림차순으로
+    for coin in coins:                # Coins in descending order
         count = amount // coin
         if count > 0:
             result.append((coin, count))
@@ -394,11 +394,11 @@ DFS로 사이클을 탐지하는 원리는 다음과 같다. 무방향 그래프
 하나의 동전을 왼쪽에 놓고, 나머지를 하나씩 오른쪽에 놓아 비교한다.
 
 ```text
-동전 1 vs 동전 2  ->  균형
-동전 1 vs 동전 3  ->  균형
-동전 1 vs 동전 4  ->  균형
+Coin 1 vs Coin 2  ->  balanced
+Coin 1 vs Coin 3  ->  balanced
+Coin 1 vs Coin 4  ->  balanced
   ...
-동전 1 vs 동전 k  ->  가벼움! (동전 k가 가짜)
+Coin 1 vs Coin k  ->  lighter! (Coin k is counterfeit)
 ```
 
 - **최선의 경우:** 1회 (운이 좋은 경우)
@@ -410,10 +410,10 @@ DFS로 사이클을 탐지하는 원리는 다음과 같다. 무방향 그래프
 동전을 쌍으로 묶어 각 쌍을 비교한다.
 
 ```text
-(동전 1, 동전 2)  ->  균형 (둘 다 진짜)
-(동전 3, 동전 4)  ->  균형 (둘 다 진짜)
+(Coin 1, Coin 2)  ->  balanced (both genuine)
+(Coin 3, Coin 4)  ->  balanced (both genuine)
   ...
-(동전 k, 동전 k+1) -> 불균형! (둘 중 하나가 가짜)
+(Coin k, Coin k+1) -> unbalanced! (one is counterfeit)
 ```
 
 - **최악의 경우:** n / 2회
@@ -427,13 +427,13 @@ DFS로 사이클을 탐지하는 원리는 다음과 같다. 무방향 그래프
 더미를 반으로 나누고, 두 반쪽을 저울에 올린다. 가벼운 쪽에 가짜가 있다.
 
 ```text
-n = 1024개 동전
+n = 1024 coins
 
-1단계:  512 vs 512  ->  왼쪽이 가벼움
-2단계:  256 vs 256  ->  오른쪽이 가벼움
-3단계:  128 vs 128  ->  왼쪽이 가벼움
+Step 1:   512 vs 512  ->  left is lighter
+Step 2:   256 vs 256  ->  right is lighter
+Step 3:   128 vs 128  ->  left is lighter
   ...
-10단계:   1 vs   1  ->  왼쪽이 가벼움 -> 찾음!
+Step 10:    1 vs   1  ->  left is lighter -> found!
 ```
 
 - n이 2의 거듭제곱이면 **항상** log₂(n)회 측정한다.
@@ -530,8 +530,8 @@ n = 1,024개 동전일 때:
 - 일주일 후, 사망한 하인의 이진 패턴이 독이 든 항아리의 번호이다.
 
 ```text
-n = 1000개 항아리  ->  log₂(1000) = ~10명의 하인
-n = 1,000,000     ->  log₂(1,000,000) = ~20명의 하인
+n = 1000 jars  ->  log_2(1000) = ~10 servants
+n = 1,000,000  ->  log_2(1,000,000) = ~20 servants
 ```
 
 이것이 **이진 인코딩**의 힘이며, 근본적으로 다른 사고방식이다.

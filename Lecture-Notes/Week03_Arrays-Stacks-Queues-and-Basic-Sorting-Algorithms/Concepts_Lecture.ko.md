@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 6, 7, 8, 10
 
@@ -95,7 +95,7 @@ Python에서는 연결 리스트를 클래스로 구현한다.
 class ListNode:
     def __init__(self, data, next=None):
         self.data = data
-        self.next = next  # 다음 노드를 가리키는 참조
+        self.next = next  # Reference to the next node
 ```
 C의 포인터(`*link`)가 Python에서는 객체 참조(`self.next`)에 해당한다.
 
@@ -213,11 +213,11 @@ bottom → │  A  │
 4. 원소가 하나 남을 때까지 반복한다.
 
 ```text
-[15, 11, 29, 20, 65, 3, 73, 48, 31, 8]    최솟값 찾기 (3)
-[3 | 11, 29, 20, 65, 15, 73, 48, 31, 8]   3↔15 교환, 3 제외
-[3, 8 | 29, 20, 65, 15, 73, 48, 31, 11]   최솟값(8) 찾기, 8↔11 교환, 제외
+[15, 11, 29, 20, 65, 3, 73, 48, 31, 8]    Find minimum (3)
+[3 | 11, 29, 20, 65, 15, 73, 48, 31, 8]   Swap 3↔15, exclude 3
+[3, 8 | 29, 20, 65, 15, 73, 48, 31, 11]   Find min(8), swap 8↔11, exclude
   ...
-[3, 8, 11, 15, 20, 29, 31, 48, 65, 73]    정렬 완료!
+[3, 8, 11, 15, 20, 29, 31, 48, 65, 73]    Sorting complete!
 ```
 
 *그림 5. 최솟값 방식 선택 정렬의 진행 과정*
@@ -227,19 +227,19 @@ bottom → │  A  │
 ### 2.2 선택 정렬: 의사코드
 
 ```text
-selectionSort(A[], n)          ▷ A[1...n]을 정렬
+selectionSort(A[], n)          ▷ Sort A[1...n]
 {
-    for last ← n downto 2 {                           ── ①
-        Find the largest element A[k] in A[1...last]; ── ②
-        A[k] ↔ A[last];   ▷ A[k]와 A[last]를 교환     ── ③
+    for last ← n downto 2 {                           ── (1)
+        Find the largest element A[k] in A[1...last]; ── (2)
+        A[k] ↔ A[last];   ▷ Swap A[k] and A[last]     ── (3)
     }
 }
 ```
 
 **복잡도 분석:**
-- 루프 ①은 **n - 1** 번 실행된다.
-- 최댓값 찾기 ②에는 n-1, n-2, ..., 2, 1번의 비교가 필요하다.
-- 교환 ③은 상수 시간이다.
+- 루프 (1)은 **n - 1** 번 실행된다.
+- 최댓값 찾기 (2)에는 n-1, n-2, ..., 2, 1번의 비교가 필요하다.
+- 교환 (3)은 상수 시간이다.
 
 $$T(n) = (n-1) + (n-2) + \cdots + 2 + 1 = \frac{n(n-1)}{2} = \Theta(n^2)$$
 
@@ -277,11 +277,11 @@ $$T(n) = (n-1) + (n-2) + \cdots + 2 + 1 = \frac{n(n-1)}{2} = \Theta(n^2)$$
 4. 가장 오른쪽 원소를 제외하고 반복한다.
 
 ```text
-[15, 65, 29, 20, 11, 8, 73, 48, 31, 3]    인접 쌍 비교
-[15, 29, 20, 11, 8, 65, 48, 31, 3, |73|]  73이 끝으로 올라감, 제외
-[15, 20, 11, 8, 29, 48, 31, 3, |65, 73|]  65 올라감, 제외
+[15, 65, 29, 20, 11, 8, 73, 48, 31, 3]    Compare adjacent pairs
+[15, 29, 20, 11, 8, 65, 48, 31, 3, |73|]  73 bubbles to end, excluded
+[15, 20, 11, 8, 29, 48, 31, 3, |65, 73|]  65 bubbles up, excluded
   ...
-[3, 8, 11, 15, 20, 29, 31, 48, 65, 73]    정렬 완료!
+[3, 8, 11, 15, 20, 29, 31, 48, 65, 73]    Sorting complete!
 ```
 
 *그림 6. 버블 정렬의 진행 과정*
@@ -293,18 +293,18 @@ $$T(n) = (n-1) + (n-2) + \cdots + 2 + 1 = \frac{n(n-1)}{2} = \Theta(n^2)$$
 ### 2.5 버블 정렬: 의사코드
 
 ```text
-bubbleSort(A[], n)             ▷ A[1...n]을 정렬
+bubbleSort(A[], n)             ▷ Sort A[1...n]
 {
-    for last ← n downto 2                            ── ①
-        for i ← 1 to last-1                          ── ②
-            if (A[i] > A[i+1]) then A[i] ↔ A[i+1];   ── ③
+    for last ← n downto 2                            ── (1)
+        for i ← 1 to last-1                          ── (2)
+            if (A[i] > A[i+1]) then A[i] ↔ A[i+1];   ── (3)
 }
 ```
 
 **복잡도 분석:**
-- 루프 ①은 **n - 1** 번 실행된다.
-- 루프 ②는 각각 n-1, n-2, ..., 2, 1번 실행된다.
-- 교환 ③은 상수 시간이다.
+- 루프 (1)은 **n - 1** 번 실행된다.
+- 루프 (2)는 각각 n-1, n-2, ..., 2, 1번 실행된다.
+- 교환 (3)은 상수 시간이다.
 
 $$T(n) = (n-1) + (n-2) + \cdots + 2 + 1 = \frac{n(n-1)}{2} = \Theta(n^2)$$
 
@@ -337,11 +337,11 @@ $$T(n) = (n-1) + (n-2) + \cdots + 2 + 1 = \frac{n(n-1)}{2} = \Theta(n^2)$$
 3. 올바른 위치에 원소를 **삽입** 한다.
 
 ```text
-[29]  10  14  37  13           29는 자명하게 정렬됨
-[10, 29]  14  37  13           10 삽입: 29를 밀고, 10 배치
-[10, 14, 29]  37  13           14 삽입: 29를 밀고, 14 배치
-[10, 14, 29, 37]  13           37 삽입: 이미 제자리
-[10, 13, 14, 29, 37]           13 삽입: 37,29,14를 밀고, 13 배치
+[29]  10  14  37  13           29 is trivially sorted
+[10, 29]  14  37  13           Insert 10: shift 29, place 10
+[10, 14, 29]  37  13           Insert 14: shift 29, place 14
+[10, 14, 29, 37]  13           Insert 37: already in place
+[10, 13, 14, 29, 37]           Insert 13: shift 37,29,14, place 13
 ```
 
 *그림 7. 삽입 정렬의 진행 과정*
@@ -353,16 +353,16 @@ $$T(n) = (n-1) + (n-2) + \cdots + 2 + 1 = \frac{n(n-1)}{2} = \Theta(n^2)$$
 ### 2.8 삽입 정렬: 의사코드
 
 ```text
-insertionSort(A[], n)          ▷ A[1...n]을 정렬
+insertionSort(A[], n)          ▷ Sort A[1...n]
 {
-    for i ← 2 to n                                      ── ①
-        Insert A[i] into its proper place in A[1...i];  ── ②
+    for i ← 2 to n                                      ── (1)
+        Insert A[i] into its proper place in A[1...i];  ── (2)
 }
 ```
 
 **복잡도 분석:**
-- 루프 ①은 **n - 1** 번 실행된다.
-- 삽입 ②는 최대 i - 1번의 비교가 필요하다.
+- 루프 (1)은 **n - 1** 번 실행된다.
+- 삽입 (2)는 최대 i - 1번의 비교가 필요하다.
 
 | 경우 | 비교 횟수 | 복잡도 |
 |:-----|:----------|:-------|
@@ -437,13 +437,13 @@ insertionSort(A, n) {       selectionSort(A, n) {       bubbleSort(A, n) {
 3. **결합(Combine)**: 두 정렬된 반쪽을 병합한다.
 
 ```text
-[31, 3, 65, 73, 8, 11, 20, 29, 48, 15]     원본
+[31, 3, 65, 73, 8, 11, 20, 29, 48, 15]     Original
 
-[31, 3, 65, 73, 8] | [11, 20, 29, 48, 15]  ① 분할
+[31, 3, 65, 73, 8] | [11, 20, 29, 48, 15]  (1) Divide
 
-[3, 8, 31, 65, 73] | [11, 15, 20, 29, 48]  ②③ 각 반 정렬
+[3, 8, 31, 65, 73] | [11, 15, 20, 29, 48]  (2)(3) Sort each half
 
-[3, 8, 11, 15, 20, 29, 31, 48, 65, 73]     ④ 병합
+[3, 8, 11, 15, 20, 29, 31, 48, 65, 73]     (4) Merge
 ```
 
 *그림 8. 병합 정렬의 분할, 정렬, 병합 과정*
@@ -451,19 +451,19 @@ insertionSort(A, n) {       selectionSort(A, n) {       bubbleSort(A, n) {
 ### 3.2 병합 정렬: 의사코드
 
 ```text
-mergeSort(A[], p, r)             ▷ A[p...r]을 정렬
+mergeSort(A[], p, r)             ▷ Sort A[p...r]
 {
     if (p < r) then {
-        q ← floor((p + r) / 2);  ▷ 중간점
-        mergeSort(A, p, q);      ▷ 왼쪽 반 정렬
-        mergeSort(A, q+1, r);    ▷ 오른쪽 반 정렬
-        merge(A, p, q, r);       ▷ 두 정렬된 반쪽을 병합
+        q ← floor((p + r) / 2);  ▷ Midpoint
+        mergeSort(A, p, q);      ▷ Sort left half
+        mergeSort(A, q+1, r);    ▷ Sort right half
+        merge(A, p, q, r);       ▷ Merge the two sorted halves
     }
 }
 ```
 
 ```text
-merge(A[], p, q, r)              ▷ A[p...q]와 A[q+1...r]을 병합
+merge(A[], p, q, r)              ▷ Merge A[p...q] and A[q+1...r]
 {
     i ← p; j ← q+1; t ← 1;
     while (i ≤ q and j ≤ r) {
@@ -472,8 +472,8 @@ merge(A[], p, q, r)              ▷ A[p...q]와 A[q+1...r]을 병합
         else
             tmp[t++] ← A[j++];
     }
-    Copy remaining elements to tmp[];  ▷ 남은 원소를 tmp[]에 복사
-    Copy tmp[] back to A[p...r];       ▷ tmp[]를 A[p...r]에 복사
+    Copy remaining elements to tmp[];  ▷ Copy remaining elements to tmp[]
+    Copy tmp[] back to A[p...r];       ▷ Copy tmp[] back to A[p...r]
 }
 ```
 
@@ -487,17 +487,17 @@ merge 함수의 핵심은 두 개의 **이미 정렬된** 배열을 합치는 �
  i                      j                       tmp
 [3, 8, 31, 65, 73]     [11, 15, 20, 29, 48]     []
 
-단계 1: 3 < 11  → tmp = [3],         i 오른쪽으로
-단계 2: 8 < 11  → tmp = [3, 8],      i 오른쪽으로
-단계 3: 31 > 11 → tmp = [3, 8, 11],  j 오른쪽으로
-단계 4: 31 > 15 → tmp = [3, 8, 11, 15],  j 오른쪽으로
-단계 5: 31 > 20 → tmp = [3, 8, 11, 15, 20],  j 오른쪽으로
-단계 6: 31 > 29 → tmp = [3, 8, 11, 15, 20, 29],  j 오른쪽으로
-단계 7: 31 < 48 → tmp = [3, 8, 11, 15, 20, 29, 31],  i 오른쪽으로
-단계 8: 65 > 48 → tmp = [3, 8, 11, 15, 20, 29, 31, 48],  j 오른쪽으로
-단계 9-10: 남은 [65, 73] 복사
+Step 1: 3 < 11  → tmp = [3],         advance i
+Step 2: 8 < 11  → tmp = [3, 8],      advance i
+Step 3: 31 > 11 → tmp = [3, 8, 11],  advance j
+Step 4: 31 > 15 → tmp = [3, 8, 11, 15],  advance j
+Step 5: 31 > 20 → tmp = [3, 8, 11, 15, 20],  advance j
+Step 6: 31 > 29 → tmp = [3, 8, 11, 15, 20, 29],  advance j
+Step 7: 31 < 48 → tmp = [3, 8, 11, 15, 20, 29, 31],  advance i
+Step 8: 65 > 48 → tmp = [3, 8, 11, 15, 20, 29, 31, 48],  advance j
+Step 9-10: Copy remaining [65, 73]
 
-결과: [3, 8, 11, 15, 20, 29, 31, 48, 65, 73]
+Result: [3, 8, 11, 15, 20, 29, 31, 48, 65, 73]
 ```
 
 *그림 9. 두 정렬된 배열의 병합 과정*
@@ -511,13 +511,13 @@ $$T(n) = 2T\left(\frac{n}{2}\right) + \Theta(n)$$
 **재귀 트리**: 각 레벨의 총 작업량이 Θ(n)이고, log₂(n)개의 레벨이 존재한다.
 
 ```text
-레벨 0:         n            → n 작업
-레벨 1:     n/2   n/2        → n 작업
-레벨 2:   n/4 n/4 n/4 n/4    → n 작업
+Level 0:         n            → n work
+Level 1:     n/2   n/2        → n work
+Level 2:   n/4 n/4 n/4 n/4    → n work
   ...
-레벨 h:   1  1  1  ...  1    → n 작업
+Level h:   1  1  1  ...  1    → n work
 
-h = log₂n 레벨  →  총합: n × log₂n
+h = log₂n levels  →  Total: n × log₂n
 ```
 
 *그림 10. 병합 정렬 재귀 트리의 레벨별 작업량*
@@ -537,11 +537,11 @@ $$T(n) = \Theta(n \log n)$$
 4. 왼쪽과 오른쪽 부분 배열을 재귀적으로 정렬한다.
 
 ```text
-[31, 8, 48, 73, 11, 3, 20, 29, 65, 15]    피벗 = 15
+[31, 8, 48, 73, 11, 3, 20, 29, 65, 15]    pivot = 15
 
-[8, 11, 3, |15|, 31, 48, 20, 29, 65, 73]  분할 후
+[8, 11, 3, |15|, 31, 48, 20, 29, 65, 73]  After partition
 
-[3, 8, 11, |15|, 20, 29, 31, 48, 65, 73]  왼쪽 & 오른쪽 재귀 정렬
+[3, 8, 11, |15|, 20, 29, 31, 48, 65, 73]  Left & right recursively sorted
 ```
 
 *그림 11. 피벗 15를 기준으로 한 퀵 정렬 과정*
@@ -555,12 +555,12 @@ $$T(n) = \Theta(n \log n)$$
 ### 3.6 퀵 정렬: 의사코드
 
 ```text
-quickSort(A[], p, r)             ▷ A[p...r]을 정렬
+quickSort(A[], p, r)             ▷ Sort A[p...r]
 {
     if (p < r) then {
-        q ← partition(A, p, r);  ▷ 피벗 기준으로 분할
-        quickSort(A, p, q-1);    ▷ 왼쪽 부분 배열 정렬
-        quickSort(A, q+1, r);    ▷ 오른쪽 부분 배열 정렬
+        q ← partition(A, p, r);  ▷ Partition around pivot
+        quickSort(A, p, q-1);    ▷ Sort left subarray
+        quickSort(A, q+1, r);    ▷ Sort right subarray
     }
 }
 ```
@@ -568,7 +568,7 @@ quickSort(A[], p, r)             ▷ A[p...r]을 정렬
 ```text
 partition(A[], p, r)
 {
-    pivot ← A[r];                ▷ 마지막 원소를 피벗으로 선택
+    pivot ← A[r];                ▷ Choose last element as pivot
     i ← p - 1;
     for j ← p to r-1 {
         if (A[j] ≤ pivot) {
@@ -576,7 +576,7 @@ partition(A[], p, r)
             A[i] ↔ A[j];
         }
     }
-    A[i+1] ↔ A[r];               ▷ 피벗을 최종 위치에 배치
+    A[i+1] ↔ A[r];               ▷ Place pivot in its final position
     return i + 1;
 }
 ```
@@ -601,15 +601,15 @@ partition 함수의 동작을 직관적으로 이해하는 방법은 다음과 �
 ```text
 pivot = A[10] = 15,  i = 0
 
-j=1: A[1]=31 > 15   → 건너뜀
-j=2: A[2]=8  ≤ 15   → i=1, A[1]↔A[2] 교환
-j=3: A[3]=48 > 15   → 건너뜀
-j=4: A[4]=73 > 15   → 건너뜀
-j=5: A[5]=11 ≤ 15   → i=2, A[2]↔A[5] 교환
-j=6: A[6]=3  ≤ 15   → i=3, A[3]↔A[6] 교환
-j=7~9: > 15         → 건너뜀
+j=1: A[1]=31 > 15   → skip
+j=2: A[2]=8  ≤ 15   → i=1, swap A[1]↔A[2]
+j=3: A[3]=48 > 15   → skip
+j=4: A[4]=73 > 15   → skip
+j=5: A[5]=11 ≤ 15   → i=2, swap A[2]↔A[5]
+j=6: A[6]=3  ≤ 15   → i=3, swap A[3]↔A[6]
+j=7~9: > 15         → skip
 
-최종: A[4]↔A[10] 교환
+Final: swap A[4]↔A[10]
 → [8, 11, 3, |15|, 31, 48, 20, 29, 65, 73]
 ```
 
@@ -707,12 +707,12 @@ graph TD
 ### 3.11 힙 정렬: 알고리즘
 
 ```text
-heapSort(A[], n)              ▷ A[1...n]을 정렬
+heapSort(A[], n)              ▷ Sort A[1...n]
 {
-    buildHeap(A, n);          ▷ 최소 힙(또는 최대 힙) 구축
+    buildHeap(A, n);          ▷ Build a min heap (or max heap)
     for i ← n downto 2 {
-        A[1] ↔ A[i];          ▷ 루트(최솟값/최댓값)와 마지막 원소 교환
-        heapify(A, 1, i-1);   ▷ 힙 속성 복원
+        A[1] ↔ A[i];          ▷ Swap root (min/max) with last element
+        heapify(A, 1, i-1);   ▷ Restore heap property
     }
 }
 ```
@@ -732,27 +732,27 @@ heapSort(A[], n)              ▷ A[1...n]을 정렬
 ```text
 buildHeap(A[], n)
 {
-    for i ← floor(n/2) downto 1      ▷ 마지막 내부 노드부터 시작
+    for i ← floor(n/2) downto 1      ▷ Start from the last internal node
         heapify(A, i, n);
 }
 ```
 
 ```text
-heapify(A[], k, n)                   ▷ A[k]를 루트로 하는 힙 수정
-{                                    ▷ A[k]의 서브트리들은 이미 힙
+heapify(A[], k, n)                   ▷ Fix heap rooted at A[k]
+{                                    ▷ Subtrees of A[k] are already heaps
     left ← 2k;  right ← 2k + 1;
-    if (right ≤ n) then {            ▷ 자식이 둘
+    if (right ≤ n) then {            ▷ Two children
         if (A[left] < A[right])
             smaller ← left;
         else smaller ← right;
     }
-    else if (left ≤ n) then          ▷ 왼쪽 자식만 존재
+    else if (left ≤ n) then          ▷ Only left child exists
         smaller ← left;
-    else return;                     ▷ 리프 노드
+    else return;                     ▷ Leaf node
 
-    if (A[smaller] < A[k]) then {    ▷ 힙 속성 위반
+    if (A[smaller] < A[k]) then {    ▷ Heap property violated
         A[k] ↔ A[smaller];
-        heapify(A, smaller, n);      ▷ 아래로 재귀
+        heapify(A, smaller, n);      ▷ Recurse downward
     }
 }
 ```
@@ -817,13 +817,13 @@ buildHeap은 노드를 **아래에서 위로**(floor(n/2)에서 1까지) 처리�
 buildHeap 이후, 최솟값을 반복적으로 추출한다.
 
 ```text
-(a) [3,6,4,8,9,7]  A[1]↔A[6] 교환, heapify → [4,6,7,8,9,|3]
-(b) [4,6,7,8,9,|3] A[1]↔A[5] 교환, heapify → [6,8,7,9,|4,3]
-(c) [6,8,7,9,|4,3] A[1]↔A[4] 교환, heapify → [7,8,9,|6,4,3]
-(d) [7,8,9,|6,4,3] A[1]↔A[3] 교환, heapify → [8,9,|7,6,4,3]
-(e) [8,9,|7,6,4,3] A[1]↔A[2] 교환 → 완료!
+(a) [3,6,4,8,9,7]  Swap A[1]↔A[6], heapify → [4,6,7,8,9,|3]
+(b) [4,6,7,8,9,|3] Swap A[1]↔A[5], heapify → [6,8,7,9,|4,3]
+(c) [6,8,7,9,|4,3] Swap A[1]↔A[4], heapify → [7,8,9,|6,4,3]
+(d) [7,8,9,|6,4,3] Swap A[1]↔A[3], heapify → [8,9,|7,6,4,3]
+(e) [8,9,|7,6,4,3] Swap A[1]↔A[2] → Done!
 
-결과 (내림차순): [9, 8, 7, 6, 4, 3]
+Result (descending): [9, 8, 7, 6, 4, 3]
 ```
 
 *그림 21. 최소 힙을 이용한 힙 정렬의 정렬 단계*
@@ -842,8 +842,8 @@ buildHeap 이후, 최솟값을 반복적으로 추출한다.
 ```text
 heapSort(A[], n)
 {
-    buildHeap(A, n);          → O(n)  [더 정밀한 분석] 또는 O(n log n)
-    for i ← n downto 2 {      → n - 1 반복
+    buildHeap(A, n);          → O(n)  [tighter analysis] or O(n log n)
+    for i ← n downto 2 {      → n - 1 iterations
         A[1] ↔ A[i];          → O(1)
         heapify(A, 1, i-1);   → O(log n)
     }
@@ -904,11 +904,11 @@ Stirling 근사(Stirling's approximation)에 의하면 $n! \approx (n/e)^n \cdot
 각 자릿수 위치별로, **최하위 자릿수(LSD)부터 최상위 자릿수(MSD)까지**, **안정 정렬(stable sort)** 을 사용하여 정렬한다.
 
 ```text
-radixSort(A[], n, k)           ▷ 원소가 최대 k자리
+radixSort(A[], n, k)           ▷ Elements have at most k digits
 {
     for i ← 1 to k
         Stable-sort A[1...n] on the i-th digit;
-                               ▷ i번째 자릿수에 대해 안정 정렬
+                               ▷ Stable sort on the i-th digit
 }
 ```
 
@@ -923,7 +923,7 @@ LSD(최하위 자릿수)부터 MSD(최상위 자릿수)로 처리하는 것이 �
 정렬: `[0123, 2154, 0222, 0004, 0283, 1560, 1061, 2150]`
 
 ```text
- 원본      1번째 자리   2번째 자리   3번째 자리   4번째 자리
+ Original   1st digit    2nd digit    3rd digit    4th digit
  0123         1560         0004         0004         0004
  2154         2150         0222         1061         0123
  0222         1061         0123         0123         0222
@@ -946,24 +946,24 @@ $$T(n) = k \cdot \Theta(n) = \Theta(n) \quad \text{(}k\text{가 상수일 때)}$
 원소 값이 범위 내에 있을 때 사용한다. 모든 값이 `{1, 2, ..., k}`에 속해야 한다(k = O(n)).
 
 ```text
-countingSort(A[], B[], n)        ▷ A[1...n]: 입력, B[1...n]: 출력
+countingSort(A[], B[], n)        ▷ A[1...n]: input, B[1...n]: output
 {
     for i ← 1 to k
-        C[i] ← 0;                ▷ 카운트 초기화
+        C[i] ← 0;                ▷ Initialize counts
 
     for j ← 1 to n
-        C[A[j]]++;               ▷ 발생 횟수 세기
+        C[A[j]]++;               ▷ Count occurrences
 
-    // C[i]는 이제 i와 같은 원소의 수
+    // C[i] now holds the number of elements equal to i
 
     for i ← 2 to k
-        C[i] ← C[i] + C[i-1];    ▷ 누적 합
+        C[i] ← C[i] + C[i-1];    ▷ Cumulative sum
 
-    // C[i]는 이제 i 이하인 원소의 수
+    // C[i] now holds the number of elements ≤ i
 
     for j ← n downto 1 {
-        B[C[A[j]]] ← A[j];       ▷ 원소 배치
-        C[A[j]]--;               ▷ 카운트 감소
+        B[C[A[j]]] ← A[j];       ▷ Place element
+        C[A[j]]--;               ▷ Decrement count
     }
 }
 ```
@@ -977,23 +977,23 @@ countingSort(A[], B[], n)        ▷ A[1...n]: 입력, B[1...n]: 출력
 `A = [3, 1, 2, 1, 1, 4, 2, 3, 1, 2]`를 k = 4로 정렬한다.
 
 ```text
-1단계: 발생 횟수 세기                 2단계: 누적 합
+Step 1: Count occurrences               Step 2: Cumulative sum
 C = [4, 3, 2, 1]                  C = [4, 7, 9, 10]
      1  2  3  4                        1  2  3  4
 
      ↑                                 ↑
-     1이 4번, 2가 3번,                 1 이하 원소: 4개
-     3이 2번, 4가 1번                  2 이하 원소: 7개
-                                       3 이하 원소: 9개
-                                       4 이하 원소: 10개
+     1 appears 4 times, 2 three times,    Elements ≤ 1: 4
+     3 two times, 4 one time              Elements ≤ 2: 7
+                                          Elements ≤ 3: 9
+                                          Elements ≤ 4: 10
 
-3단계: 원소 배치 (안정성을 위해 오른쪽에서 왼쪽으로)
+Step 3: Place elements (right to left for stability)
 j=10: A[10]=2, C[2]=7 → B[7]=2, C[2]=6
 j=9:  A[9]=1,  C[1]=4 → B[4]=1, C[1]=3
 j=8:  A[8]=3,  C[3]=9 → B[9]=3, C[3]=8
   ...
 
-B = [1, 1, 1, 1, 2, 2, 2, 3, 3, 4]     ← 정렬 완료!
+B = [1, 1, 1, 1, 2, 2, 2, 3, 3, 4]     ← Sorting complete!
 ```
 
 *그림 24. 계수 정렬의 단계별 진행 과정*

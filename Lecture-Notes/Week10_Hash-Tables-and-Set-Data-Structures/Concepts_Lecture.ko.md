@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 11
 
@@ -87,7 +87,7 @@
         ▼                    │ 0 │           │
    h("Alice") = 3            │ 1 │           │
         │                    │ 2 │           │
-        ▼                    │ 3 │  "Alice"  │ ◄── 여기에 저장
+        ▼                    │ 3 │  "Alice"  │ ◄── stored here
    Index = 3                 │ 4 │           │
                              │ 5 │           │
                              └───┴───────────┘
@@ -148,7 +148,7 @@ $$h(k) = \lfloor m \cdot (k \cdot A \bmod 1) \rfloor, \quad 0 < A < 1$$
 
 ```text
    Key: 25  ──►  h(25) = 5  ──┐
-                              ├──►  Index 5  (충돌!)
+                              ├──►  Index 5  (Collision!)
    Key: 55  ──►  h(55) = 5  ──┘
 ```
 
@@ -270,8 +270,8 @@ Step 1: Insert 25 → h(25)=5              Step 2: Insert 37 → h(37)=7
 Step 3: Insert 42 → h(42)=2              Step 4: Insert 55 → h(55)=5
 ┌───┬────┐                               ┌───┬────┐
 │ 2 │ 42 │                               │ 2 │ 42 │
-│ 5 │ 25 │                               │ 5 │ 25 │ ← 차있음!
-│ 7 │ 37 │                               │ 6 │ 55 │ ← 6번으로 조사
+│ 5 │ 25 │                               │ 5 │ 25 │ ← occupied!
+│ 7 │ 37 │                               │ 6 │ 55 │ ← probe to 6
 └───┴────┘                               │ 7 │ 37 │
                                          └───┴────┘
 
@@ -301,7 +301,7 @@ Step 5: Insert 73 → h(73)=3
    │ 1 │    │
    │ 2 │ 42 │ ┐
    │ 3 │ 73 │ │ cluster
-   │ 4 │ ?? │ │ (커지는 중)
+   │ 4 │ ?? │ │ (growing)
    │ 5 │ 25 │ │
    │ 6 │ 55 │ │
    │ 7 │ 37 │ ┘
@@ -463,17 +463,17 @@ $$\alpha = \frac{n}{m}.$$
 - 예: Python `dict`, Java `HashMap`, C++ `unordered_map`.
 
 ```python
-# Python Set 예시
+# Python Set example
 visited = set()
 visited.add("A")
 visited.add("B")
-visited.add("A")   # 중복!
+visited.add("A")   # duplicate!
 print(len(visited))    # 2
 print("A" in visited)  # True, O(1)
 ```
 
 ```python
-# Python Dict (Map) 예시
+# Python Dict (Map) example
 phone = {}
 phone["Alice"] = "010-1234"
 phone["Bob"]   = "010-5678"

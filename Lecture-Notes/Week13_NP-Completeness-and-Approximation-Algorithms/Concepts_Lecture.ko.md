@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 34, 35
 
@@ -60,30 +60,30 @@
 
 ```text
 ┌──────────────────────────────────────────────────────────┐
-│                   ALL PROBLEMS                            │
+│                   ALL PROBLEMS                           │
 │                                                          │
 │  ┌─────────────────────────────────────────────────────┐ │
-│  │  Solvable (결정 가능)                                │ │
+│  │  Solvable (Decidable)                               │ │
 │  │                                                     │ │
 │  │  ┌───────────────────────────────────────────────┐  │ │
-│  │  │  Tractable: 다항 시간                          │  │ │
+│  │  │  Tractable: polynomial time                   │  │ │
 │  │  │  - Shortest Path, MST, Sorting, ...           │  │ │
-│  │  │  - 시간: 어떤 상수 k 에 대해 O(n^k)             │  │ │
+│  │  │  - Time: O(n^k) for some constant k           │  │ │
 │  │  └───────────────────────────────────────────────┘  │ │
 │  │  ┌───────────────────────────────────────────────┐  │ │
-│  │  │  Intractable: 알려진 다항 알고리즘 없음        │  │ │
-│  │  │  *** NP-Complete 문제들이 여기 ***              │  │ │
+│  │  │  Intractable: no known polynomial algorithm   │  │ │
+│  │  │  *** NP-Complete problems live here ***       │  │ │
 │  │  │  - SAT, TSP, Vertex Cover, Clique, ...        │  │ │
-│  │  │  - 최선 알려진: O(2^n), O(n!) 등               │  │ │
+│  │  │  - Best known: O(2^n), O(n!), etc.            │  │ │
 │  │  └───────────────────────────────────────────────┘  │ │
 │  │  ┌───────────────────────────────────────────────┐  │ │
-│  │  │  초지수: 예 Presburger 산술                    │  │ │
+│  │  │  Super-exponential: e.g., Presburger arith.   │  │ │
 │  │  └───────────────────────────────────────────────┘  │ │
 │  └─────────────────────────────────────────────────────┘ │
 │                                                          │
 │  ┌─────────────────────────────────────────────────────┐ │
-│  │  Unsolvable (결정 불가능)                            │ │
-│  │  - 정지 문제, Hilbert 10번째 문제 등                  │ │
+│  │  Unsolvable (Undecidable)                           │ │
+│  │  - Halting Problem, Hilbert's 10th Problem, ...     │ │
 │  └─────────────────────────────────────────────────────┘ │
 └──────────────────────────────────────────────────────────┘
 ```
@@ -223,16 +223,16 @@ $$(\overline{w} \lor x) \land (w \lor y) \land (\overline{x} \lor \overline{y} \
 ### 2.3 P vs NP: 100만 달러짜리 질문
 
 ```text
-  가능성 (a): P ≠ NP                      가능성 (b): P = NP
-       (강하게 믿는 쪽)                          (충격적)
+  Possibility (a): P ≠ NP                Possibility (b): P = NP
+       (strongly believed)                    (would be shocking)
 
   ┌──────────────────────┐                ┌──────────────────────┐
   │         NP           │                │                      │
   │   ┌──────────────┐   │                │       P = NP         │
   │   │      P       │   │                │                      │
-  │   └──────────────┘   │                │  NP의 모든 문제가     │
-  │                      │                │  다항 시간에          │
-  └──────────────────────┘                │  풀림                 │
+  │   └──────────────┘   │                │  Everything in NP    │
+  │                      │                │  becomes solvable    │
+  └──────────────────────┘                │  in polynomial time  │
                                           └──────────────────────┘
 ```
 
@@ -326,7 +326,7 @@ $$\text{모든 } L \in NP \text{ 에 대해: } \quad L \leq_P A.$$
 2. $A$가 NP-난해이다.
 
 ```text
-  ┌──────────────────────────────────────────────┐
+  ┌───────────────────────────────────────────────┐
   │                  NP-Hard                      │
   │                                               │
   │       ┌───────────────────────────────┐       │
@@ -336,16 +336,16 @@ $$\text{모든 } L \in NP \text{ 에 대해: } \quad L \leq_P A.$$
   │       │    │        P          │      │       │
   │       │    └───────────────────┘      │       │
   │       │                               │       │
-  │       │          NP-Complete           │       │
-  │       │        (SAT, TSP, Clique,      │       │
-  │       │      Vertex Cover, 3-SAT, …)   │       │
+  │       │          NP-Complete          │       │
+  │       │        (SAT, TSP, Clique,     │       │
+  │       │      Vertex Cover, 3-SAT, …)  │       │
   │       └───────────────────────────────┘       │
   │                                               │
-  │   NP-Hard 이지만 NP가 아님:                    │
-  │   (정지 문제, 일반화된 체스, …)                  │
-  └──────────────────────────────────────────────┘
+  │   NP-Hard but NOT in NP:                      │
+  │   (Halting Problem, Generalized Chess, …)     │
+  └───────────────────────────────────────────────┘
 
-  * P가 부분집합으로 나타나는 것은 P ≠ NP 가정 하 (널리 믿어짐).
+  * The P subset is shown assuming P ≠ NP (widely believed).
 ```
 
 *그림 6. P, NP, NP-Complete, NP-Hard의 관계를 나타낸 개략도*

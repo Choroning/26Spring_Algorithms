@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 16
 
@@ -54,32 +54,32 @@
 
 ```text
 Coursework/HW04_Greedy-Algorithms/
-├── Assignment-Explanation.md       # 과제 해설 (영어)
-├── Assignment-Explanation.ko.md    # 과제 해설 (한국어, 이 파일)
-├── Code-Walkthrough.md             # 코드 총정리 (영어)
-├── Code-Walkthrough.ko.md          # 코드 총정리 (한국어)
+├── Assignment-Explanation.md       # Assignment explanation (English, this file)
+├── Assignment-Explanation.ko.md    # Assignment explanation (Korean)
+├── Code-Walkthrough.md             # Code walkthrough (English)
+├── Code-Walkthrough.ko.md          # Code walkthrough (Korean)
 ├── Original/
-│   ├── Assignment.md               # 과제 안내문 (영어)
-│   └── Assignment.ko.md            # 과제 안내문 (한국어)
+│   ├── Assignment.md               # Assignment handout (English)
+│   └── Assignment.ko.md            # Assignment handout (Korean)
 └── Solution/
-    ├── app.py                      # Flask 백엔드: 활동 선택, 무작위 생성, API 라우트
-    ├── requirements.txt            # 의존성 (Flask)
+    ├── app.py                      # Flask backend: activity selection, random generation, API routes
+    ├── requirements.txt            # Dependencies (Flask)
     └── static/
-        ├── index.html              # 화면 구조
-        ├── style.css               # 화면 스타일
-        └── app.js                  # 사용자 동작 처리, 타임라인과 추적표 그리기
+        ├── index.html              # Page structure
+        ├── style.css               # Page style
+        └── app.js                  # User actions, drawing the timeline and the trace table
 ```
 
 *그림 1. HW4 과제의 디렉토리 구성*
 
 ```bash
-# 레포지토리 루트에서 풀이 디렉토리로 이동
+# Move from the repository root to the solution directory
 cd Coursework/HW04_Greedy-Algorithms/Solution
 
-# 의존성 설치 (Flask)
+# Install the dependencies (Flask)
 pip install -r requirements.txt
 
-# 개발 서버 실행 후 브라우저에서 http://localhost:5000 접속
+# Start the development server, then open http://localhost:5000 in a browser
 python app.py
 ```
 

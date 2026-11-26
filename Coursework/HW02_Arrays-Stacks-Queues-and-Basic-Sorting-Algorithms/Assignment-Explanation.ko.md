@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 6, 7
 
@@ -74,20 +74,20 @@
 
 ```text
 Coursework/HW02_Arrays-Stacks-Queues-and-Basic-Sorting-Algorithms/
-├── Assignment-Explanation.md      # 과제 해설 (영어)
-├── Assignment-Explanation.ko.md   # 과제 해설 (한국어, 이 문서)
-├── Code-Walkthrough.md            # 코드 총정리 (영어)
-├── Code-Walkthrough.ko.md         # 코드 총정리 (한국어)
+├── Assignment-Explanation.md      # Assignment explanation (English, this document)
+├── Assignment-Explanation.ko.md   # Assignment explanation (Korean)
+├── Code-Walkthrough.md            # Code walkthrough (English)
+├── Code-Walkthrough.ko.md         # Code walkthrough (Korean)
 ├── Original/
-│   ├── Assignment.md              # 과제 안내문 (영어)
-│   └── Assignment.ko.md           # 과제 안내문 (한국어)
+│   ├── Assignment.md              # Assignment handout (English)
+│   └── Assignment.ko.md           # Assignment handout (Korean)
 └── Solution/
-    ├── app.py                     # Flask 백엔드 (곡 생성, 정렬, API)
-    ├── requirements.txt           # 의존 패키지 (flask)
+    ├── app.py                     # Flask backend (song generation, sorting, API)
+    ├── requirements.txt           # Dependencies (flask)
     └── static/
-        ├── index.html             # 화면 구조
-        ├── style.css              # 화면 스타일
-        └── app.js                 # API 호출과 결과 표시
+        ├── index.html             # Page structure
+        ├── style.css              # Page style
+        └── app.js                 # API calls and result display
 ```
 
 *그림 1. HW2 과제의 디렉토리 구성*
@@ -97,7 +97,7 @@ Coursework/HW02_Arrays-Stacks-Queues-and-Basic-Sorting-Algorithms/
 ### 1.3 설치와 실행
 
 ```bash
-# 레포지토리 루트에서 풀이 디렉토리로 이동
+# Move from the repository root to the solution directory
 cd Coursework/HW02_Arrays-Stacks-Queues-and-Basic-Sorting-Algorithms/Solution
 python3 -m pip install -r requirements.txt
 python3 app.py

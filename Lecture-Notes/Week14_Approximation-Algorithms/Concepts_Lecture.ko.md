@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 35
 
@@ -148,12 +148,12 @@ $$
 **Approx_MST_TSP**(입력: $n$개 도시와 쌍별 거리, 출력: 각 도시를 한 번씩 방문하고 출발지로 돌아오는 투어)
 
 ```text
-1. Kruskal 또는 Prim으로 입력 그래프의 MST 계산.
-2. 임의의 도시에서 시작해 MST를 DFS 순회하며 방문 순서 기록.
-   (각 트리 간선은 두 번 사용: 진행 한 번, 되돌아옴 한 번.)
-3. 방문 순서에서 중복 도시 제거: 각 도시의 첫 등장만 유지하고,
-   끝에 시작 도시를 추가.
-4. 결과 투어 반환.
+1. Compute the MST of the input graph (Kruskal's or Prim's).
+2. Starting from any city, perform a DFS traversal of the MST, recording
+   the visit order. (Each tree edge is used twice: once forward, once back.)
+3. Remove duplicate cities from the visit order: keep only the first
+   occurrence of each city, then append the starting city at the end.
+4. Return the resulting tour.
 ```
 
 단계 3이 **지름길(shortcut)** 단계이다. DFS가 이미 방문한 정점을 거칠 때 다음 미방문 정점으로 직접 건너뛴다. 삼각 부등식은 이 지름길이 대체되는 경로보다 길지 않음을 보장한다.
@@ -165,7 +165,7 @@ $$
 **단계 1: MST 구축.** Kruskal 또는 Prim 알고리즘을 적용해 8개 정점을 연결하는 트리 간선들을 얻는다.
 
 ```text
-원본 그래프(일부)                  MST (Kruskal/Prim 결과)
+Original graph (partial)            MST (Kruskal/Prim result)
 
 A --- B --- C                          A
 |   / |   / |                         / \
@@ -269,12 +269,12 @@ $$
 **Approx_Matching_VC**(입력: 그래프 $G = (V, E)$, 출력: 정점 덮개)
 
 ```text
-1. G의 극대 매칭 M 찾기:
+1. Find a maximal matching M in G:
    - M ← ∅
-   - 각 간선 (u, v) ∈ E 에 대해:
-       만약 u 도 v 도 M의 어떤 간선의 끝점이 아니면,
-       (u, v) 를 M에 추가.
-2. M의 모든 간선의 끝점 집합 반환.
+   - for each edge (u, v) ∈ E:
+       if neither u nor v is an endpoint of any edge already in M,
+       add (u, v) to M.
+2. Return the set of all endpoints of edges in M.
 ```
 
 **풀이 예시.**
@@ -379,13 +379,13 @@ $C = 10$이고 아이템은 도착 순서대로 $[7, 5, 6, 4, 2, 3, 7, 5]$이다
 ### 4.4 알고리즘과 복잡도
 
 ```text
-Approx_BinPacking(아이템 s_1, …, s_n, 용량 C):
+Approx_BinPacking(items s_1, …, s_n, capacity C):
     B = 0
     for i = 1 to n:
-        if 선택한 전략에 따라 충분한 공간의 빈이 존재:
-            그 빈에 아이템 i 놓음
+        if a bin with enough room exists (per the chosen strategy):
+            place item i in that bin
         else:
-            새 빈 오픈, 아이템 i 놓음, B = B + 1
+            open a new bin, place item i in it, B = B + 1
     return B
 ```
 
@@ -454,15 +454,15 @@ $$
 **알고리즘.** 다음 작업을 항상 가장 **빨리 끝나는(현재 부하가 가장 작은)** 기계에 할당한다.
 
 ```text
-Approx_JobScheduling(시간 t_1, …, t_n, m 기계):
+Approx_JobScheduling(times t_1, …, t_n, m machines):
     for j = 1 to m:
-        L[j] = 0                       // 기계 j 의 현재 완료 시간
+        L[j] = 0                       // current finishing time of machine j
     for i = 1 to n:
         min = 1
-        for j = 2 to m:                // 가장 빨리 끝나는 기계 탐색
+        for j = 2 to m:                // find the earliest-finishing machine
             if L[j] < L[min]:
                 min = j
-        작업 i 를 기계 M_min 에 할당
+        assign job i to machine M_min
         L[min] = L[min] + t_i
     return max(L[1], …, L[m])
 ```
@@ -536,14 +536,14 @@ $$
 **Farthest-First Traversal (그리디).** 중심을 하나씩 고르되, 매번 지금까지 고른 모든 중심으로부터 **가장 먼** 점을 다음 중심으로 선택한다.
 
 ```text
-Approx_k_Clusters(점 x_0, …, x_{n-1}, k > 1):
-    C[1] = x_r                            // 무작위 첫 중심
+Approx_k_Clusters(points x_0, …, x_{n-1}, k > 1):
+    C[1] = x_r                            // random first center
     for j = 2 to k:
-        각 비-중심 점 x_i 에 대해:
-            D[i] = x_i 에서 임의의 기존 중심까지의 최소 거리
-        C[j] = 가장 큰 D[i] 를 갖는 점 x_i  (단, 중심이 아닌 점)
-    각 비-중심 점을 가장 가까운 중심에 할당
-    return 중심 C 와 군집 할당
+        for each non-center point x_i:
+            D[i] = min distance from x_i to any existing center
+        C[j] = the point x_i with the largest D[i]  (x_i not already a center)
+    assign each non-center point to its nearest center
+    return centers C and cluster assignments
 ```
 
 **직관:** 중심을 멀리 펼치면 모든 군집이 작은 영역만 덮게 된다.

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 16, 21, 23, 24
 
@@ -72,15 +72,15 @@
 **일반적인 그리디 구조:**
 
 ```text
-Greedy(C):                          // C = 모든 후보의 집합
+Greedy(C):                          // C = set of all candidates
     S <- {}
-    while C != {} and S가 완전한 해가 아닌 동안:
-        x <- C에서 가장 좋아 보이는 원소
+    while C != {} and S is not a complete solution:
+        x <- the best-looking element in C
         C <- C - {x}
-        if S ∪ {x}가 가능한 해이면:
+        if S ∪ {x} is feasible:
             S <- S ∪ {x}
-    if S가 완전한 해이면: return S
-    else: return "해 없음"
+    if S is a complete solution: return S
+    else: return "no solution"
 ```
 
 > **핵심:** 그리디 알고리즘의 핵심은 미래의 결과를 고려하지 않고 현재 시점에서 가장 좋아 보이는 선택을 항상 한다는 것이다. 이 때문에 그리디 알고리즘은 단순하고 빠르지만, 문제가 적절한 구조적 성질을 가질 때만 최적해를 보장한다.
@@ -221,19 +221,19 @@ CoinChange(W):
 
 ```text
 FractionalKnapsack(items, C):
-    입력:  n개 물건 (각각 무게, 가치), 용량 C
-    출력:  배낭에 넣은 물건 목록 L, 총 가치 v
+    Input:  n items (each with weight, value), capacity C
+    Output: list L of items in knapsack, total value v
 
-    1. 각 물건의 단위당 가치를 계산
-    2. 단위당 가치 내림차순으로 정렬 -> S
+    1. Compute value-per-weight for each item
+    2. Sort items by value-per-weight in decreasing order -> S
     3. L = {}, w = 0, v = 0
-    4. S의 각 물건 x에 대해 (정렬 순서대로):
+    4. for each item x in S (in sorted order):
     5.     if w + x.weight <= C:
-    6.         x를 전부 L에 추가
+    6.         add x entirely to L
     7.         w += x.weight; v += x.value
     8.     else:
     9.         fraction = (C - w) / x.weight
-    10.        x의 fraction만큼 L에 추가
+    10.        add fraction of x to L
     11.        v += fraction * x.value
     12.        break
     13. return L, v
@@ -310,18 +310,18 @@ FractionalKnapsack(items, C):
 
 ```text
 JobScheduling(jobs):
-    입력:  n개 작업, 각각 [시작, 종료]
-    출력:  작업의 기계 배정
+    Input:  n jobs, each with [start, finish]
+    Output: assignment of jobs to machines
 
-    1. 시작 시간 기준으로 작업 정렬 -> L
-    2. while L이 비어 있지 않은 동안:
-    3.     L에서 가장 빠른 시작 시간의 작업 t를 가져옴
-    4.     if 기존 기계 중 t.start 시점에 가용한 기계가 있으면:
-    5.         t를 해당 기계에 배정
+    1. Sort jobs by start time -> L
+    2. while L is not empty:
+    3.     take job t with earliest start time from L
+    4.     if some existing machine is free at time t.start:
+    5.         assign t to that machine
     6.     else:
-    7.         새 기계를 생성하고 t를 배정
-    8.     L에서 t를 제거
-    9. return 기계 배정 결과
+    7.         create a new machine and assign t
+    8.     remove t from L
+    9. return machine assignments
 ```
 
 > **핵심:** 4가지 전략(가장 빠른 시작, 가장 빠른 종료, 가장 짧은 작업, 가장 긴 작업) 중 기계 수 최소화 변형에서는 **가장 빠른 시작 시간 우선**만이 최적해를 보장한다.
@@ -364,10 +364,10 @@ JobScheduling(jobs):
 
 ```text
 ActivitySelection(jobs):
-    종료 시간 기준으로 작업 정렬
-    selected = {첫 번째 작업}
-    last_finish = 첫 번째 작업의 종료 시간
-    for 나머지 각 작업 j에 대해:
+    Sort jobs by finish time
+    selected = {first job}
+    last_finish = first job's finish time
+    for each remaining job j:
         if j.start >= last_finish:
             selected = selected ∪ {j}
             last_finish = j.finish
@@ -445,19 +445,19 @@ ActivitySelection(jobs):
 
 ```text
 HuffmanCoding(characters, frequencies):
-    입력:  n개 문자와 각각의 빈도
-    출력:  허프만 트리
+    Input:  n characters with their frequencies
+    Output: Huffman tree
 
-    1. 각 문자에 대해 빈도를 저장하는 리프 노드 생성
-    2. 모든 노드로 최소 우선순위 큐 Q 구축 (빈도 기준)
+    1. Create a leaf node for each character, storing its frequency
+    2. Build a min-priority queue Q from all nodes (by frequency)
     3. while |Q| >= 2:
-    4.     A = extract-min(Q)      // 최소 빈도
-    5.     B = extract-min(Q)      // 두 번째로 작은 빈도
-    6.     새 노드 N 생성
+    4.     A = extract-min(Q)      // lowest frequency
+    5.     B = extract-min(Q)      // second lowest
+    6.     create new node N
     7.     N.left = A, N.right = B
     8.     N.freq = A.freq + B.freq
-    9.     N을 Q에 삽입
-    10. return Q의 루트           // 허프만 트리의 루트
+    9.     insert N into Q
+    10. return root of Q           // root of Huffman tree
 ```
 
 **시간 복잡도**: O(n log n)
@@ -476,14 +476,14 @@ HuffmanCoding(characters, frequencies):
 **단계별 트리 구축:**
 
 ```text
-단계 1: Q = [T:90, G:120, C:270, A:450]
-        T(90) + G(120) 합침 -> node(210)
+Step 1: Q = [T:90, G:120, C:270, A:450]
+        Merge T(90) + G(120) -> node(210)
 
-단계 2: Q = [210, C:270, A:450]
-        210 + C(270) 합침 -> node(480)
+Step 2: Q = [210, C:270, A:450]
+        Merge 210 + C(270) -> node(480)
 
-단계 3: Q = [A:450, 480]
-        A(450) + 480 합침 -> node(930)
+Step 3: Q = [A:450, 480]
+        Merge A(450) + 480 -> node(930)
 ```
 
 **결과 트리와 코드:**
@@ -580,17 +580,17 @@ graph TD
 
 ```text
 KruskalMST(G):
-    입력:  가중치 그래프 G = (V, E), |V| = n, |E| = m
-    출력:  MST T
+    Input:  weighted graph G = (V, E), |V| = n, |E| = m
+    Output: MST T
 
-    1. 모든 간선을 가중치 오름차순으로 정렬 -> L
+    1. Sort all edges by weight in ascending order -> L
     2. T = {}
     3. while |T| < n - 1:
-    4.     e = L에서 다음으로 작은 간선
-    5.     if e를 T에 추가해도 사이클이 생기지 않으면:
+    4.     e = next smallest edge from L
+    5.     if adding e to T does not create a cycle:
     6.         T = T ∪ {e}
     7.     else:
-    8.         e를 버림
+    8.         discard e
     9. return T
 ```
 
@@ -615,20 +615,20 @@ Union-Find(서로소 집합)는 어떤 정점들이 같은 연결 요소에 속�
 
 ```text
 PrimMST(G):
-    입력:  가중치 그래프 G = (V, E), |V| = n, |E| = m
-    출력:  MST T
+    Input:  weighted graph G = (V, E), |V| = n, |E| = m
+    Output: MST T
 
-    1. 임의의 시작 정점 p를 선택; D[p] = 0
-    2. 각 정점 v != p에 대해:
-    3.     간선 (p, v)가 존재하면: D[v] = weight(p, v)
-    4.     아니면: D[v] = infinity
+    1. Pick arbitrary start vertex p; D[p] = 0
+    2. for each vertex v != p:
+    3.     if edge (p, v) exists: D[v] = weight(p, v)
+    4.     else: D[v] = infinity
     5. T = {p}
     6. while |T| < n:
-    7.     vmin = T에 속하지 않은 정점 중 D[v]가 최소인 정점
-    8.     vmin과 간선 (u, vmin)을 T에 추가    // u는 T에 속함
-    9.     T에 속하지 않은 각 정점 w에 대해:
+    7.     vmin = vertex not in T with minimum D[v]
+    8.     add vmin and edge (u, vmin) to T    // u is in T
+    9.     for each vertex w not in T:
     10.        if weight(vmin, w) < D[w]:
-    11.            D[w] = weight(vmin, w)       // 갱신
+    11.            D[w] = weight(vmin, w)       // update
     12. return T
 ```
 
@@ -649,10 +649,10 @@ PrimMST(G):
 **크루스칼** (간선 중심, 포레스트를 합침):
 
 ```text
-단계 1:  a--b  c  d  e  f     (가장 싼 간선 추가)
-단계 2:  a--b  c--d  e  f     (다음으로 싼 간선 추가)
-단계 3:  a--b--c--d  e  f     (포레스트 합침)
-  ...    하나의 트리가 점차 형성됨
+Step 1:  a--b  c  d  e  f     (add cheapest edge)
+Step 2:  a--b  c--d  e  f     (add next cheapest)
+Step 3:  a--b--c--d  e  f     (forests merge)
+  ...    one tree gradually forms
 ```
 
 *그림 10. 크루스칼 알고리즘의 포레스트 병합 과정*
@@ -660,10 +660,10 @@ PrimMST(G):
 **프림** (정점 중심, 하나의 트리를 키움):
 
 ```text
-단계 1:  [c]                   (c에서 시작)
-단계 2:  [c--b]                (트리에 가장 가까운 정점)
-단계 3:  [c--b--f]             (트리에 가장 가까운 정점)
-  ...    트리가 바깥으로 성장
+Step 1:  [c]                   (start from c)
+Step 2:  [c--b]                (nearest vertex to tree)
+Step 3:  [c--b--f]             (nearest vertex to tree)
+  ...    tree grows outward
 ```
 
 *그림 11. 프림 알고리즘의 트리 성장 과정*
@@ -684,17 +684,17 @@ PrimMST(G):
 
 ```text
 Dijkstra(G, s):
-    입력:  가중치 그래프 G = (V, E), 출발 정점 s
-    출력:  배열 D, D[v] = s에서 v까지의 최단 거리
+    Input:  weighted graph G = (V, E), source vertex s
+    Output: array D where D[v] = shortest distance from s to v
 
-    1. 모든 v에 대해 D[v] = infinity; D[s] = 0
-    2. S = {}                       // 확정된 정점 집합
+    1. D[v] = infinity for all v; D[s] = 0
+    2. S = {}                       // set of finalized vertices
     3. while S != V:
-    4.     vmin = S에 속하지 않은 정점 중 D[v]가 최소인 정점
-    5.     vmin을 S에 추가            // vmin 확정
-    6.     S에 속하지 않은 vmin의 각 이웃 w에 대해:
+    4.     vmin = vertex not in S with minimum D[v]
+    5.     add vmin to S            // finalize vmin
+    6.     for each neighbor w of vmin not in S:
     7.         if D[vmin] + weight(vmin, w) < D[w]:
-    8.             D[w] = D[vmin] + weight(vmin, w)  // 간선 이완
+    8.             D[w] = D[vmin] + weight(vmin, w)  // edge relaxation
     9. return D
 ```
 

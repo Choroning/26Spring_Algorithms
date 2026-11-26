@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 큐를 사용하는 BFS를 구현하고 시작 정점에서 각 정점까지의 최단 간선 수를 계산할 수 있다
@@ -102,19 +102,19 @@ graph LR
 from collections import deque
 
 def bfs(graph, start):
-    visited = {start}               # 방문한 정점 (큐에 넣을 때 표시)
-    queue = deque([start])          # FIFO 큐
-    distance = {start: 0}           # 시작 정점에서의 간선 수
+    visited = {start}               # Visited vertices (marked when enqueued)
+    queue = deque([start])          # FIFO queue
+    distance = {start: 0}           # Number of edges from the start vertex
     order = []
 
     while queue:
-        node = queue.popleft()      # 맨 앞에서 꺼냄: O(1)
+        node = queue.popleft()      # Remove from the front: O(1)
         order.append(node)
         for neighbor in graph.get(node, []):
             if neighbor not in visited:
                 visited.add(neighbor)
                 queue.append(neighbor)
-                distance[neighbor] = distance[node] + 1   # 부모의 거리 + 1
+                distance[neighbor] = distance[node] + 1   # Parent's distance + 1
 
     return order, distance
 ```
@@ -161,20 +161,20 @@ F는 C를 처리할 때 처음 발견되어 거리 2를 받는다. E를 처리�
 
 ```python
 def shortest_path(graph, start, end):
-    parent = {start: None}          # 각 정점을 처음 발견한 정점
+    parent = {start: None}          # The vertex that first discovered each vertex
     queue = deque([start])
     while queue:
         node = queue.popleft()
-        if node == end:             # 목표를 꺼내면 바로 끝냄
+        if node == end:             # Stop as soon as the target is removed
             break
         for neighbor in graph.get(node, []):
             if neighbor not in parent:
                 parent[neighbor] = node
                 queue.append(neighbor)
     if end not in parent:
-        return None                 # 도달할 수 없음
+        return None                 # Unreachable
     path = []
-    while end is not None:          # 부모를 따라 거꾸로 올라감
+    while end is not None:          # Climb back along the parents
         path.append(end)
         end = parent[end]
     return path[::-1]
@@ -253,7 +253,7 @@ def topological_sort(graph):
         for neighbor in graph.get(node, []):
             if neighbor not in visited:
                 _dfs(neighbor)
-        stack.append(node)      # 후위 순서: 모든 후속 정점을 처리한 뒤 추가
+        stack.append(node)      # Postorder: append after all successors are handled
     for node in graph:
         if node not in visited:
             _dfs(node)
@@ -305,18 +305,18 @@ def kahn(graph):
     in_degree = {u: 0 for u in graph}
     for u in graph:
         for v in graph[u]:
-            in_degree[v] += 1           # 들어오는 간선 수
+            in_degree[v] += 1           # Number of incoming edges
     queue = deque(u for u in graph if in_degree[u] == 0)
     order = []
     while queue:
         u = queue.popleft()
         order.append(u)
         for v in graph[u]:
-            in_degree[v] -= 1           # u를 지우면 v의 진입 차수가 1 줄어듦
+            in_degree[v] -= 1           # Deleting u lowers v's in-degree by 1
             if in_degree[v] == 0:
                 queue.append(v)
     if len(order) < len(graph):
-        raise ValueError("Graph has a cycle")   # 남은 정점은 사이클 위에 있음
+        raise ValueError("Graph has a cycle")   # The remaining vertices lie on a cycle
     return order
 
 print(kahn(dag))
@@ -346,12 +346,12 @@ print(kahn(dag))
 
 ```python
 def has_cycle(graph):
-    WHITE, GRAY, BLACK = 0, 1, 2        # 미방문, 방문 중, 완료
+    WHITE, GRAY, BLACK = 0, 1, 2        # Unvisited, in progress, finished
     color = {u: WHITE for u in graph}
     def visit(u):
         color[u] = GRAY
         for v in graph[u]:
-            if color[v] == GRAY:        # 방문 중인 정점으로 가는 간선: 역방향 간선
+            if color[v] == GRAY:        # Edge to a vertex in progress: back edge
                 return True
             if color[v] == WHITE and visit(v):
                 return True
@@ -359,7 +359,7 @@ def has_cycle(graph):
         return False
     return any(color[u] == WHITE and visit(u) for u in graph)
 
-cyclic = dict(dag, CS401=['CS201'])     # CS401 -> CS201을 추가
+cyclic = dict(dag, CS401=['CS201'])     # Add CS401 -> CS201
 print(has_cycle(dag), has_cycle(cyclic))
 try:
     kahn(cyclic)
@@ -420,7 +420,7 @@ Graph has a cycle
 
 ```python
 def suggest_friends(graph, user):
-    """2단계 연결(친구의 친구)을 찾는다."""
+    """Find second-degree connections (friends of friends)."""
     friends = set(graph[user])
     suggestions = set()
     for friend in friends:

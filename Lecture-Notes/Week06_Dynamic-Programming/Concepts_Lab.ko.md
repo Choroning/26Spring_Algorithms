@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 피보나치 문제를 통해 단순 재귀, 메모이제이션, 테이블화을 비교할 수 있다
@@ -83,11 +83,11 @@ Type A의 코드는 표준 라이브러리만 사용하므로 외부 패키지�
 **목표:** 같은 피보나치 수를 세 방식으로 계산하고 측정한 실행 시간을 비교한다.
 
 ```text
-피보나치 수열: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ...
+Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ...
 
 F(0) = 0
 F(1) = 1
-F(n) = F(n-1) + F(n-2)   n >= 2일 때
+F(n) = F(n-1) + F(n-2)   for n >= 2
 ```
 
 **단순 재귀가 느린 이유**
@@ -115,13 +115,13 @@ graph TD
 #### 2.1.2 세 가지 접근법
 
 ```python
-# 1. 단순 재귀: O(2^n) — 지수적으로 느림
+# 1. Naive recursion: O(2^n) — exponentially slow
 def fib_naive(n):
     if n <= 1:
         return n
     return fib_naive(n - 1) + fib_naive(n - 2)
 
-# 2. 메모이제이션 (하향식): O(n) — 결과를 캐시
+# 2. Memoization (top-down): O(n) — cache results
 def fib_memo(n, memo=None):
     if memo is None: memo = {}
     if n in memo: return memo[n]
@@ -129,7 +129,7 @@ def fib_memo(n, memo=None):
     memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
     return memo[n]
 
-# 3. 테이블화 (상향식): O(n) — 테이블을 반복적으로 채움
+# 3. Tabulation (bottom-up): O(n) — fill table iteratively
 def fib_tab(n):
     if n <= 1: return n
     dp = [0] * (n + 1)
@@ -182,8 +182,8 @@ def fib_tab(n):
 X = "ABCBDAB"
 Y = "BDCAB"
 
-공통 부분 수열: "B", "AB", "BD", "BCB", "BCAB", ...
-최장: "BCAB" (길이 4)
+Common subsequences: "B", "AB", "BD", "BCB", "BCAB", ...
+Longest: "BCAB" (length 4)
 
 X: A B C B D A B
      ^ ^     ^ ^
@@ -196,8 +196,8 @@ Y: B D C A B
 **점화식:**
 
 ```text
-X[i] == Y[j]일 때:   dp[i][j] = dp[i-1][j-1] + 1   (일치!)
-X[i] != Y[j]일 때:   dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+If X[i] == Y[j]:   dp[i][j] = dp[i-1][j-1] + 1   (match!)
+If X[i] != Y[j]:   dp[i][j] = max(dp[i-1][j], dp[i][j-1])
 ```
 
 **시간:** O(m × n), **공간:** O(m × n)
@@ -219,8 +219,8 @@ X = "ABCBDAB",  Y = "BDCAB"
   A 6 |   0    1    2    2   [3]   3
   B 7 |   0    1    2    2    3   [4]
 
-  [n] = 일치 (대각선 이동, LCS에 포함)
-  (n) = 역추적 경로
+  [n] = match (diagonal move, included in LCS)
+  (n) = traceback path
 ```
 
 *그림 3. X = ABCBDAB, Y = BDCAB의 LCS DP 테이블*
@@ -232,11 +232,11 @@ X = "ABCBDAB",  Y = "BDCAB"
 ```python
 def build_lcs_table(x, y):
     """
-    LCS DP 테이블을 구축한다.
+    Build the LCS DP table.
 
-    dp[i][j] = X[0..i-1]과 Y[0..j-1]의 LCS 길이
-    시간 복잡도: O(m * n)
-    공간 복잡도: O(m * n)
+    dp[i][j] = length of LCS of X[0..i-1] and Y[0..j-1]
+    Time complexity: O(m * n)
+    Space complexity: O(m * n)
     """
     m, n = len(x), len(y)
     dp = [[0] * (n + 1) for _ in range(m + 1)]
@@ -250,36 +250,36 @@ def build_lcs_table(x, y):
 
 def backtrack_lcs(dp, x, y):
     """
-    DP 테이블을 역추적하여 실제 LCS 문자열을 복원한다.
-    dp[m][n]에서 시작하여 dp[0][0]까지 추적한다.
+    Recover the actual LCS string by backtracking through the DP table.
+    Start at dp[m][n] and trace back to dp[0][0].
     """
     lcs = []
     i, j = len(x), len(y)
     while i > 0 and j > 0:
         if x[i - 1] == y[j - 1]:
             lcs.append(x[i - 1])
-            i -= 1; j -= 1          # 대각선
+            i -= 1; j -= 1          # diagonal
         elif dp[i - 1][j] >= dp[i][j - 1]:
-            i -= 1                   # 위
+            i -= 1                   # up
         else:
-            j -= 1                   # 왼쪽
+            j -= 1                   # left
     return "".join(reversed(lcs))
 ```
 
 #### 2.2.4 역추적 시각화
 
 ```text
-dp[7][5] = 4에서 시작, dp[0][0]까지 추적:
+Start at dp[7][5] = 4, trace back to dp[0][0]:
 
-  (7,5): X[7]='B' == Y[5]='B' -> 대각선 (일치: 'B')
-  (6,4): X[6]='A' == Y[4]='A' -> 대각선 (일치: 'A')
-  (5,3): X[5]='D' != Y[3]='C' -> 위  (dp[4][3]=2 >= dp[5][2]=2)
-  (4,3): X[4]='B' != Y[3]='C' -> 위  (dp[3][3]=2 >= dp[4][2]=1)
-  (3,3): X[3]='C' == Y[3]='C' -> 대각선 (일치: 'C')
-  (2,2): X[2]='B' != Y[2]='D' -> 왼쪽 (dp[1][2]=0 < dp[2][1]=1)
-  (2,1): X[2]='B' == Y[1]='B' -> 대각선 (일치: 'B')
+  (7,5): X[7]='B' == Y[5]='B' -> diagonal (MATCH: 'B')
+  (6,4): X[6]='A' == Y[4]='A' -> diagonal (MATCH: 'A')
+  (5,3): X[5]='D' != Y[3]='C' -> up  (dp[4][3]=2 >= dp[5][2]=2)
+  (4,3): X[4]='B' != Y[3]='C' -> up  (dp[3][3]=2 >= dp[4][2]=1)
+  (3,3): X[3]='C' == Y[3]='C' -> diagonal (MATCH: 'C')
+  (2,2): X[2]='B' != Y[2]='D' -> left (dp[1][2]=0 < dp[2][1]=1)
+  (2,1): X[2]='B' == Y[1]='B' -> diagonal (MATCH: 'B')
 
-수집 (역순): B -> C -> A -> B = "BCAB"
+Collected (reversed): B -> C -> A -> B = "BCAB"
 ```
 
 **LCS의 응용:**
@@ -299,9 +299,9 @@ dp[7][5] = 4에서 시작, dp[0][0]까지 추적:
 **문제:** 용량을 초과하지 않으면서 가치를 최대화하도록 물건을 선택하라. 물건은 **쪼갤 수 없으므로** 통째로 담거나 남겨야 한다.
 
 ```text
-용량: 50
+Capacity: 50
 
-물건       가치    무게
+Item       Value   Weight
 --------------------------
 Laptop      60      10
 Camera     100      20
@@ -312,13 +312,13 @@ Book        40       5
 **점화식:**
 
 ```text
-dp[i][j] = 처음 i개 물건으로 용량 j에서의 최대 가치
+dp[i][j] = maximum value using first i items with capacity j
 
-weight_i > j일 때:   dp[i][j] = dp[i-1][j]          (물건 i를 담을 수 없음)
-그 외:               dp[i][j] = max(
-                         dp[i-1][j],                  (물건 i 건너뛰기)
-                         dp[i-1][j - weight_i] + v_i  (물건 i 담기)
-                     )
+If weight_i > j:   dp[i][j] = dp[i-1][j]          (can't take item i)
+Otherwise:         dp[i][j] = max(
+                       dp[i-1][j],                  (skip item i)
+                       dp[i-1][j - weight_i] + v_i  (take item i)
+                   )
 ```
 
 어떤 물건을 골라야 하는가?
@@ -326,23 +326,23 @@ weight_i > j일 때:   dp[i][j] = dp[i-1][j]          (물건 i를 담을 수 �
 #### 2.3.2 DP 테이블과 역추적
 
 ```text
-          용량 ->      0   5  10  15  20  25  30  35  40  45  50
+          Capacity ->  0   5  10  15  20  25  30  35  40  45  50
           ---------------------------------------------------------
-(없음)  0 |            0   0   0   0   0   0   0   0   0   0   0
+(none)  0 |            0   0   0   0   0   0   0   0   0   0   0
 Laptop  1 |            0   0  60  60  60  60  60  60  60  60  60
 Camera  2 |            0   0  60  60 100 100 160 160 160 160 160
 Paint.  3 |            0   0  60  60 100 100 160 160 180 180 220
 Book    4 |            0  40  60 100 100 140 160 200 200 220 220
 
-정답: dp[4][50] = 220
+Answer: dp[4][50] = 220
 
-dp[4][50]부터 역추적:
-  dp[4][50]=220 == dp[3][50]=220 -> Book 건너뛰기
-  dp[3][50]=220 != dp[2][50]=160 -> Painting 담기 (j: 50->20)
-  dp[2][20]=100 != dp[1][20]=60  -> Camera 담기   (j: 20->0)
-  dp[1][0]=0 == dp[0][0]=0      -> Laptop 건너뛰기
+Trace back from dp[4][50]:
+  dp[4][50]=220 == dp[3][50]=220 -> skip Book
+  dp[3][50]=220 != dp[2][50]=160 -> TAKE Painting (j: 50->20)
+  dp[2][20]=100 != dp[1][20]=60  -> TAKE Camera   (j: 20->0)
+  dp[1][0]=0 == dp[0][0]=0      -> skip Laptop
 
-선택: Camera (100, 20kg) + Painting (120, 30kg) = 220
+Selected: Camera (100, 20kg) + Painting (120, 30kg) = 220
 ```
 
 *그림 4. 용량 50인 0-1 배낭 예제의 DP 테이블과 역추적*
@@ -354,13 +354,13 @@ dp[4][50]부터 역추적:
 ```python
 def knapsack_01(capacity, items):
     """
-    DP로 0-1 배낭 문제를 해결한다.
+    Solve the 0-1 knapsack problem using DP.
 
-    items: (가치, 무게, 이름)의 리스트
-    Returns: 최대 가치, 선택된 물건 리스트
+    items: list of (value, weight, name)
+    Returns: max value, selected items.
 
-    시간 복잡도: O(n * W)
-    공간 복잡도: O(n * W)   (W = 용량)
+    Time complexity: O(n * W)
+    Space complexity: O(n * W)   (W = capacity)
     """
     n = len(items)
     dp = [[0] * (capacity + 1) for _ in range(n + 1)]
@@ -368,17 +368,17 @@ def knapsack_01(capacity, items):
     for i in range(1, n + 1):
         v, w, _ = items[i - 1]
         for j in range(capacity + 1):
-            dp[i][j] = dp[i - 1][j]           # 건너뛰기
+            dp[i][j] = dp[i - 1][j]           # skip
             if w <= j and dp[i - 1][j - w] + v > dp[i][j]:
-                dp[i][j] = dp[i - 1][j - w] + v  # 담기
+                dp[i][j] = dp[i - 1][j - w] + v  # take
 
-    # 역추적으로 선택된 물건 찾기
+    # Backtrack to find selected items
     selected = []
     j = capacity
     for i in range(n, 0, -1):
         if dp[i][j] != dp[i - 1][j]:
             selected.append(items[i - 1])
-            j -= items[i - 1][1]               # 무게 차감
+            j -= items[i - 1][1]               # subtract weight
 
     return dp[n][capacity], list(reversed(selected))
 ```
@@ -400,10 +400,10 @@ def knapsack_01(capacity, items):
 두 텍스트를 입력하면 **LCS**를 기반으로 차이점을 강조 표시한다.
 
 ```text
-  텍스트 A: "The quick brown fox"
-  텍스트 B: "The slow brown dog"
+  Text A: "The quick brown fox"
+  Text B: "The slow brown dog"
 
-  Diff 출력:
+  Diff output:
     "The "
     [-quick-] [+slow+]
     " brown "
@@ -415,24 +415,24 @@ def knapsack_01(capacity, items):
 #### 3.1.2 Diff 동작 원리
 
 ```text
-1. 텍스트를 토큰(단어 또는 줄)으로 분할
-2. 두 토큰 시퀀스의 LCS를 계산
-3. LCS에 있는 토큰     -> 변경 없음 (흰색)
-   A에만 있는 토큰     -> 삭제됨   (빨강)
-   B에만 있는 토큰     -> 삽입됨   (초록)
+1. Split texts into tokens (words or lines)
+2. Compute LCS of the two token sequences
+3. Tokens in LCS      -> unchanged (white)
+   Tokens only in A   -> deleted   (red)
+   Tokens only in B   -> inserted  (green)
 
-  텍스트 A 토큰: [The, quick, brown, fox]
-  텍스트 B 토큰: [The, slow,  brown, dog]
+  Text A tokens: [The, quick, brown, fox]
+  Text B tokens: [The, slow,  brown, dog]
 
   LCS: [The, brown]
 
-  정렬:
-    The    The      <- 동일 (LCS)
-    quick  ---      <- 삭제됨
-    ---    slow     <- 삽입됨
-    brown  brown    <- 동일 (LCS)
-    fox    ---      <- 삭제됨
-    ---    dog      <- 삽입됨
+  Alignment:
+    The    The      <- same (LCS)
+    quick  ---      <- deleted
+    ---    slow     <- inserted
+    brown  brown    <- same (LCS)
+    fox    ---      <- deleted
+    ---    dog      <- inserted
 ```
 
 *그림 5. LCS 기반 diff의 처리 단계와 토큰 정렬*
@@ -452,11 +452,11 @@ def knapsack_01(capacity, items):
 DP 알고리즘은 다음 다섯 단계로 설계한다.
 
 ```text
-1. 부분 문제 정의   — dp[i][j]가 무엇을 나타내는가?
-2. 점화식 작성      — dp[i][j]가 더 작은 부분 문제와 어떻게 관련되는가?
-3. 기저 사례 식별   — dp[0][...] = ?, dp[...][0] = ?
-4. 채움 순서 결정   — 보통 왼쪽에서 오른쪽, 위에서 아래로
-5. 필요시 역추적    — 값뿐 아니라 실제 해를 복원
+1. Define the subproblem   — what does dp[i][j] represent?
+2. Write the recurrence    — how does dp[i][j] relate to smaller subproblems?
+3. Identify base cases     — dp[0][...] = ?, dp[...][0] = ?
+4. Determine fill order    — usually left-to-right, top-to-bottom
+5. Trace back if needed    — recover the actual solution, not just the value
 ```
 
 ---

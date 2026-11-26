@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Total-Review.md) | [한국어](Total-Review.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 ---
 
@@ -268,7 +268,7 @@ def gcd(a, b):
 ```python
 def binary_search(arr, target):
     left, right = 0, len(arr) - 1
-    while left <= right:                # [주의] 등호 필수!
+    while left <= right:                # [Caution] equality is required!
         mid = (left + right) // 2
         if arr[mid] == target:
             return mid
@@ -616,7 +616,7 @@ dequeue ←── [ A | B | C | D ] ←── enqueue
 ```text
 selectionSort(A[], n):
     for last = n downto 2:
-        k = A[1..last] 에서 최댓값 인덱스
+        k = index of the maximum in A[1..last]
         swap A[k] ↔ A[last]
 ```
 
@@ -648,9 +648,9 @@ insertionSort(A[], n):
         key = A[i]
         j = i - 1
         while j ≥ 1 and A[j] > key:
-            A[j+1] = A[j]       # 오른쪽으로 밀기
+            A[j+1] = A[j]       # shift right
             j = j - 1
-        A[j+1] = key            # 올바른 위치에 삽입
+        A[j+1] = key            # insert at the correct position
 ```
 
 **예시:** `[29, 10, 14, 37, 13]`에 대해 다음과 같이 진행된다.
@@ -693,11 +693,11 @@ mergeSort(A, p, r):
 **예시:** 배열 `[31, 3, 65, 73, 8, 11, 20, 29, 48, 15]`에 대해 다음과 같이 진행된다.
 
 ```text
-분할:
+Divide:
 [31, 3, 65, 73, 8]    [11, 20, 29, 48, 15]
-   ↓ 재귀              ↓ 재귀
+   ↓ recurse          ↓ recurse
 [3, 8, 31, 65, 73]    [11, 15, 20, 29, 48]
-        ↓ 병합
+        ↓ merge
 [3, 8, 11, 15, 20, 29, 31, 48, 65, 73]
 ```
 
@@ -716,7 +716,7 @@ quickSort(A, p, r):
         quickSort(A, p, q-1)
         quickSort(A, q+1, r)
 
-partition(A, p, r):         # Lomuto 분할
+partition(A, p, r):         # Lomuto partition
     pivot = A[r]
     i = p - 1
     for j = p to r-1:
@@ -807,9 +807,9 @@ heapSort(A, n):
 ```text
 countingSort(A, n, k):
     C[0..k] = 0
-    for j = 1 to n: C[A[j]] += 1      # 발생 횟수
-    for i = 1 to k: C[i] += C[i-1]    # 누적합
-    for j = n downto 1:               # 역순 순회 (안정성)
+    for j = 1 to n: C[A[j]] += 1      # occurrence count
+    for i = 1 to k: C[i] += C[i-1]    # prefix sum
+    for j = n downto 1:               # reverse traversal (stability)
         B[C[A[j]]] = A[j]
         C[A[j]] -= 1
 ```
@@ -878,7 +878,7 @@ LSD 순서로 진행해야 이전 자리의 정렬 순서가 안정 정렬 덕�
 ```text
 select(A, p, r, i):
     if p == r: return A[p]
-    q = partition(A, p, r)           # 퀵 정렬의 파티션
+    q = partition(A, p, r)           # partition from quick sort
     k = q - p + 1
     if i == k: return A[q]
     elif i < k: return select(A, p, q-1, i)
@@ -969,10 +969,10 @@ def fib(n):
 ```text
 Greedy(C):
     S = {}
-    while C 가 비지 않고 S 가 미완성:
-        x = C 에서 가장 좋아 보이는 원소
+    while C is not empty and S is incomplete:
+        x = the most promising element of C
         C = C - {x}
-        if S ∪ {x} 가 실행 가능:
+        if S ∪ {x} is feasible:
             S = S ∪ {x}
     return S
 ```
@@ -1015,11 +1015,11 @@ Greedy(C):
 
 ```text
 FractionalKnapsack(items, C):
-    각 물건의 v/w 계산, 내림차순 정렬
-    남은 용량 w = C
-    for 각 물건 x (정렬 순):
-        if w ≥ x.weight: 전부 가져감
-        else: 남은 용량만큼 분수 가져감
+    compute v/w of each item, sort in descending order
+    remaining capacity w = C
+    for each item x (in sorted order):
+        if w ≥ x.weight: take all of it
+        else: take the fraction that fits the remaining capacity
 ```
 
 **예시:** 용량이 40이고 물건이 백금(10kg, \$60), 금(15kg, \$75), 은(25kg, \$10), 주석(20kg, \$2)일 때, 비율은 6, 5, 0.4, 0.1이다.
@@ -1044,10 +1044,10 @@ FractionalKnapsack(items, C):
 
 ```text
 ActivitySelection(jobs):
-    종료 시간 오름차순 정렬
-    selected = {첫 활동}
-    last_finish = 첫 활동 종료
-    for 나머지 j:
+    sort by finish time in ascending order
+    selected = {first activity}
+    last_finish = finish time of the first activity
+    for each remaining j:
         if j.start ≥ last_finish:
             selected += {j}
             last_finish = j.finish
@@ -1085,14 +1085,14 @@ ActivitySelection(jobs):
 
 ```text
 Huffman(C):
-    Q = 빈도 기반 최소 힙 (리프 = 각 문자)
+    Q = min-heap keyed by frequency (leaf = each character)
     while |Q| ≥ 2:
         A = extract-min(Q)
         B = extract-min(Q)
         N = new node with freq = A.freq + B.freq
         N.left = A, N.right = B
         insert(Q, N)
-    return Q의 루트
+    return the root of Q
 ```
 
 **설명:** 각 문자를 리프 노드로 하는 최소 힙에서 **가장 빈도가 낮은 두 노드**를 꺼내, 합쳐진 빈도를 가진 새 내부 노드로 만들어 다시 힙에 넣는다. 먼저 합쳐지는(빈도가 낮은) 노드는 트리에서 깊게 배치되어 긴 코드를 갖고, 나머지는 짧은 코드를 갖는다. $n-1$번 반복하면 단일 루트의 이진 트리가 완성된다. 루트→리프 경로의 0/1 나열이 각 문자의 **접두 코드**이다. 복잡도는 힙 연산 $O(\log n)$을 $n$번 수행하므로 $O(n \log n)$이다.
@@ -1123,11 +1123,11 @@ Huffman(C):
 
 ```text
 KruskalMST(G):
-    sort 간선 by 가중치 오름차순
+    sort edges by weight in ascending order
     T = {}
-    Union-Find 초기화
-    for 각 간선 (u, v) (오름차순):
-        if find(u) ≠ find(v):          # 사이클 없음
+    initialize Union-Find
+    for each edge (u, v) (ascending):
+        if find(u) ≠ find(v):          # no cycle
             T += {(u, v)}
             union(u, v)
     return T
@@ -1148,13 +1148,13 @@ PrimMST(G, s):
     D[v] = ∞ for all v; D[s] = 0
     T = {s}
     while |T| < n:
-        u = T 밖에서 D[u] 최소 정점
+        u = vertex outside T with the minimum D[u]
         T += {u}
-        for u 의 이웃 v (v ∉ T):
+        for each neighbor v of u (v ∉ T):
             if weight(u,v) < D[v]:
                 D[v] = weight(u,v)
                 parent[v] = u
-    return MST 간선들
+    return the MST edges
 ```
 
 **설명:** 정점 중심 접근이다. 시작 정점 $s$에서 출발해 **하나의 트리를 키워 가는** 방식이다. 각 정점 $v$에 대해 $D[v]$, 즉 현재 트리에서 $v$까지의 최소 연결 간선 가중치를 유지한다. 매 반복에서 트리에 아직 속하지 않은 정점 중 $D$가 최소인 $u$를 트리에 편입하고, $u$의 이웃들에 대해 $D$ 값을 더 작게 갱신한다. 모든 정점이 트리에 포함될 때까지 반복한다.
@@ -1186,9 +1186,9 @@ PrimMST(G, s):
 Dijkstra(G, s):
     D[v] = ∞; D[s] = 0; S = {}
     while S ≠ V:
-        u = S 밖에서 D[u] 최소 정점
+        u = vertex outside S with the minimum D[u]
         S += {u}
-        for u 의 이웃 v (v ∉ S):        # 간선 이완 (Relax)
+        for each neighbor v of u (v ∉ S):        # edge relaxation (Relax)
             if D[u] + w(u,v) < D[v]:
                 D[v] = D[u] + w(u,v)
                 parent[v] = u
@@ -1482,8 +1482,8 @@ K[i-1, w] & w_i > w \\
 **구현** (공간 절약을 위해 3차원 배열 없이):
 ```text
 FloydWarshall(W, n):
-    D = W                            # 인접 행렬 복사
-    for k = 1 to n:                  # [주의] k 가 가장 바깥!
+    D = W                            # copy the adjacency matrix
+    for k = 1 to n:                  # [Caution] k must be outermost!
         for i = 1 to n:
             for j = 1 to n:
                 D[i,j] = min(D[i,j], D[i,k] + D[k,j])
@@ -1747,11 +1747,11 @@ Big-O, 점화식, 마스터 정리(2주차)는 3주차부터 7주차까지 모�
 #### 다섯 가지 시험 팁
 
 ```text
-1. 복잡도:  i *= 2 (log n) vs i += 1 (n) 패턴을 알아차려라
-2. 정렬:    각 정렬의 시간, 공간 복잡도 AND 안정성을 외워라
-3. D&C:     점화식을 먼저 쓰고 → 마스터 정리 적용
-4. 그리디:  그리디 선택 성질이 "왜" 성립하는지 설명하라
-5. DP:      부분 문제 정의 → 점화식 → 기저 → 채우는 순서
+1. Complexity: notice the i *= 2 (log n) vs i += 1 (n) pattern
+2. Sorting:    memorize each sort's time/space complexity AND stability
+3. D&C:        write the recurrence first → apply the Master Theorem
+4. Greedy:     explain "why" the greedy-choice property holds
+5. DP:         subproblem definition → recurrence → base case → fill order
 ```
 
 ### 9.1 자주 하는 실수
@@ -1870,10 +1870,10 @@ $$ T(n) = 4T(n/2) + n $$
 
 **문제 4:**
 ```text
-동전 {1, 5, 7, 10}, 금액 14
+Coins {1, 5, 7, 10}, amount 14
 
-그리디: 10 + 1 + 1 + 1 + 1 = 5 개
-DP:     7 + 7             = 2 개  ← 최적!
+Greedy: 10 + 1 + 1 + 1 + 1 = 5 coins
+DP:     7 + 7             = 2 coins  ← optimal!
 ```
 
 </details>
@@ -1933,12 +1933,12 @@ flowchart TD
 def mystery(n):
     count = 0
     i = 1
-    while i < n:        # 바깥 루프
+    while i < n:        # outer loop
         j = 0
-        while j < n:    # 안쪽 루프
+        while j < n:    # inner loop
             count += 1
             j += 1
-        i *= 2           # 핵심: i 가 2 배씩 증가
+        i *= 2           # key: i doubles each time
     return count
 ```
 
@@ -1947,20 +1947,20 @@ def mystery(n):
 
 **풀이:**
 ```text
-바깥 루프: i = 1, 2, 4, 8, ..., i ≥ n 까지
-           i 가 2 배 증가 → O(log n) 회
-안쪽 루프: j = 0, 1, ..., n-1
-           O(n) 회 per 바깥 반복
-합계: O(n) × O(log n) = O(n log n)
+Outer loop: i = 1, 2, 4, 8, ..., until i ≥ n
+            i doubles → O(log n) iterations
+Inner loop: j = 0, 1, ..., n-1
+            O(n) iterations per outer iteration
+Total: O(n) × O(log n) = O(n log n)
 ```
 
 **`mystery(16)` 추적:**
 ```text
-i = 1:   j 가 0..15  → 16 회
-i = 2:   j 가 0..15  → 16 회
-i = 4:   j 가 0..15  → 16 회
-i = 8:   j 가 0..15  → 16 회
-i = 16:  while 조건 실패, 종료
+i = 1:   j over 0..15  → 16 times
+i = 2:   j over 0..15  → 16 times
+i = 4:   j over 0..15  → 16 times
+i = 8:   j over 0..15  → 16 times
+i = 16:  while condition fails, exit
 
 count = 16 × 4 = 64
 ```
@@ -1980,7 +1980,7 @@ count = 16 × 4 = 64
 
 ```python
 def merge_sort(arr):
-    """(정렬된 배열, 병합 횟수) 반환."""
+    """Return (sorted array, merge count)."""
     if len(arr) <= 1:
         return arr[:], 0
 
@@ -1991,7 +1991,7 @@ def merge_sort(arr):
     merged = []
     i = j = 0
     while i < len(left) and j < len(right):
-        if left[i] <= right[j]:      # <= (안정성)
+        if left[i] <= right[j]:      # <= (stability)
             merged.append(left[i]); i += 1
         else:
             merged.append(right[j]); j += 1
@@ -2016,7 +2016,7 @@ def merge_sort(arr):
 
 ```python
 def find_max_dc(arr):
-    """(최댓값, 비교 횟수) 반환."""
+    """Return (maximum, comparison count)."""
     comparisons = [0]
 
     def helper(a, lo, hi):
@@ -2050,9 +2050,9 @@ def find_max_dc(arr):
 
 ```python
 def activity_selection(lectures):
-    """(개수, 선택된 인덱스 리스트) 반환."""
+    """Return (count, list of selected indices)."""
     indexed = [(end, start, i) for i, (start, end) in enumerate(lectures)]
-    indexed.sort()                  # 종료 시간 기준 정렬 (EFT)
+    indexed.sort()                  # sort by finish time (EFT)
 
     selected = []
     last_end = -1
@@ -2091,7 +2091,7 @@ def min_cost_climbing(cost):
         current = cost[i] + min(prev1, prev2)
         prev2, prev1 = prev1, current
 
-    return min(prev1, prev2)    # 마지막 또는 마지막 직전에서 꼭대기로
+    return min(prev1, prev2)    # to the top from the last or second-to-last stair
 ```
 
 **설명:** $dp[i]$는 계단 $i$에 도착하기까지의 누적 최소 비용이다. 점화식은 $dp[i] = \text{cost}[i] + \min(dp[i-1], dp[i-2])$이며, 한 칸 전과 두 칸 전 중 저렴한 쪽에서 올라온 것으로 선택한다. 꼭대기는 마지막 계단 $n-1$ 또는 그 직전 $n-2$에서 한 걸음 더 가면 도달하므로 마지막에 $\min(dp[n-1], dp[n-2])$를 구한다. **공간 $O(1)$ 최적화:** 점화식이 바로 이전 두 값만 필요하므로 배열 대신 두 변수(`prev1`, `prev2`)만 유지한다.
@@ -2257,11 +2257,11 @@ while S ≠ V:
 
 #### 답안 작성 6요소 템플릿
 ```text
-[정의 1 문장] + [왜 필요한가 1 문장]
-+ [메커니즘 2~4 문장]
-+ [구체 예시/의사코드/테이블]
-+ [한계, 트레이드오프]
-+ [다른 개념과 연결]
+[Definition, 1 sentence] + [Why it is needed, 1 sentence]
++ [Mechanism, 2-4 sentences]
++ [Concrete example/pseudocode/table]
++ [Limitations/trade-offs]
++ [Connections to other concepts]
 ```
 
 #### 체크 포인트: 자주 놓치는 것

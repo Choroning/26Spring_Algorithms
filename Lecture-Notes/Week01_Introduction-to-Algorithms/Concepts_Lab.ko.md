@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. AI 코딩 에이전트(Gemini CLI, Claude Code, Codex CLI, GitHub Copilot CLI 중 하나 이상)를 설치하고 실행할 수 있다
@@ -106,8 +106,8 @@ flowchart LR
 공식 문서를 참고하여 최소 하나의 코딩 에이전트를 설치한다. Gemini CLI와 Claude Code는 Node.js의 패키지 관리자 `npm`으로 시스템 전역(`-g`, global)에 설치하므로, 먼저 https://nodejs.org 에서 Node.js의 LTS 버전을 설치해 두어야 한다.
 
 ```bash
-npm install -g @google/gemini-cli          # Gemini CLI (무료)
-npm install -g @anthropic-ai/claude-code    # Claude Code (유료)
+npm install -g @google/gemini-cli          # Gemini CLI (Free)
+npm install -g @anthropic-ai/claude-code    # Claude Code (Paid)
 ```
 
 설치한 뒤에는 `gemini --version`이나 `claude --version`으로 CLI가 오류 없이 실행되는지, 계정 인증(Gemini는 Google 계정, Claude는 Anthropic 계정)이 되는지, `"What is 2 + 2?"` 같은 간단한 프롬프트에 응답하는지 확인한다.
@@ -123,8 +123,8 @@ npm install -g @anthropic-ai/claude-code    # Claude Code (유료)
 **프롬프트 예시:**
 
 ```text
-"~/Downloads 폴더의 파일을 파일 유형별로 하위 폴더(images, documents, code 등)에 정리해줘.
- 실행하기 전에 계획을 먼저 보여줘."
+"Organize the files in my ~/Downloads folder into subfolders by file type
+ (images, documents, code, etc.). Show me the plan before executing."
 ```
 
 **관찰할 점:**
@@ -136,14 +136,14 @@ npm install -g @anthropic-ai/claude-code    # Claude Code (유료)
 **예상 출력:**
 
 ```text
-~/Downloads 폴더를 정리하겠습니다. 계획은 다음과 같습니다:
+I'll organize your ~/Downloads folder. Here's my plan:
 
-  images/    → .jpg, .png, .gif (12개 파일)
-  documents/ → .pdf, .docx, .txt (8개 파일)
-  code/      → .py, .js, .html (5개 파일)
-  other/     → 확장자가 없는 파일 (2개 파일)
+  images/    → .jpg, .png, .gif (12 files)
+  documents/ → .pdf, .docx, .txt (8 files)
+  code/      → .py, .js, .html (5 files)
+  other/     → files with no extension (2 files)
 
-진행할까요?
+Shall I proceed?
 ```
 
 **토론:**
@@ -167,8 +167,8 @@ npm install -g @anthropic-ai/claude-code    # Claude Code (유료)
 **프롬프트 예시:**
 
 ```text
-"이 코드베이스를 읽고 아키텍처 개요, 설정 방법, 사용 예시가 포함된
- 종합적인 README.md를 생성해줘."
+"Read this codebase and generate a comprehensive README.md that includes
+ an architecture overview, setup instructions, and usage examples."
 ```
 
 **결과물 평가:**
@@ -205,7 +205,7 @@ npm install -g @anthropic-ai/claude-code    # Claude Code (유료)
 > **참고:** **기본 bash 스크립트.** Ralph 루프의 기본 형태는 다음과 같다.
 > ```bash
 > while true; do
->   gemini "PROGRESS.md를 읽고, 미완성 항목을 하나 골라 구현해"
+>   gemini "Read PROGRESS.md, pick one incomplete item, and implement it"
 >   git add -A && git commit -m "auto: progress update"
 > done
 > ```
@@ -251,16 +251,16 @@ Ralph 기법을 사용하여 작업 3의 README를 **반복적으로 개선**한
 **워크플로우 예시:**
 
 ```text
-나:      "고품질 오픈소스 README 평가를 위한 루브릭을 만들어줘."
-에이전트:  8개 기준 반환 (설명, 설치, 사용법, 아키텍처, ...)
+You:    "Create a rubric for evaluating high-quality open-source READMEs."
+Agent:  Returns 8 criteria (description, installation, usage, architecture, ...)
 
-나:      "네가 작성한 README를 이 루브릭으로 평가해봐. 각 기준별 점수를 매겨."
-에이전트:  6/8 점수, 미흡: 아키텍처 다이어그램, 기여 가이드
+You:    "Evaluate the README you wrote against this rubric. Score each criterion."
+Agent:  Score 6/8, deficient: architecture diagram, contribution guide
 
-나:      "실패한 기준을 모두 수정해. 모든 기준이 충족될 때까지 계속해."
-에이전트:  자율적으로 반복: README 업데이트, 재평가, 다시 수정...
+You:    "Fix all failing criteria. Keep going until all criteria are met."
+Agent:  Iterates autonomously: updates README, re-evaluates, fixes again...
 
-결과:    8/8, 모든 기준 충족.
+Result: 8/8, all criteria met.
 ```
 
 **핵심 통찰: 이 과정이 바로 Ralph 루프이다.**
@@ -281,9 +281,9 @@ Ralph 기법을 사용하여 작업 3의 README를 **반복적으로 개선**한
 **프롬프트 예시:**
 
 ```text
-"버블 정렬, 병합 정렬, Python 내장 정렬을 비교하는 Python 정렬 벤치마크를 만들어줘.
- 타이밍 유틸리티와 결과 테이블을 포함하고,
- 코드를 별도 모듈로 구성해줘."
+"Create a Python sorting benchmark comparing bubble sort, merge sort,
+ and Python's built-in sort. Include timing utilities and a results table,
+ and organize the code into separate modules."
 ```
 
 **예상 결과물:**

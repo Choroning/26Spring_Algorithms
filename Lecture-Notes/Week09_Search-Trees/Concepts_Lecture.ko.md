@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 12, 13, 18
 
@@ -175,7 +175,7 @@ TREE-INSERT(T, z):
         if z.key < x.key: x = x.left
         else:             x = x.right
     z.parent = y
-    if y = NIL:               T.root = z     // 트리가 비어 있었음
+    if y = NIL:               T.root = z     // tree was empty
     else if z.key < y.key:    y.left  = z
     else:                     y.right = z
 ```
@@ -612,11 +612,11 @@ graph TD
 데이터가 너무 커서 메인 메모리에 다 들어가지 못하면 **디스크**에 저장되며, 디스크 접근이 실행 시간을 지배한다.
 
 ```text
-접근 시간 (대략):
-  CPU 레지스터     ~0.3 ns
-  메인 메모리       ~100 ns
-  SSD            ~50 us   (메모리보다 ~500배 느림)
-  HDD            ~5 ms    (메모리보다 ~50,000배 느림)
+Access times (typical):
+  CPU register     ~0.3 ns
+  Main memory      ~100 ns
+  SSD              ~50 us   (~500x slower than memory)
+  HDD              ~5 ms    (~50,000x slower than memory)
 ```
 
 $n = 10^9$개의 노드를 가진 RBT의 높이는 적어도 약 30($`\log_2 10^9 \approx 30`$)이다. HDD에서는 연산마다 $`30 \times 5\,\text{ms} = 150\,\text{ms}`$가 걸려 데이터베이스로 쓰기에 너무 느리다. 병목은 비교 횟수가 아니라 **디스크 읽기**이다.
@@ -630,14 +630,14 @@ $n = 10^9$개의 노드를 가진 RBT의 높이는 적어도 약 30($`\log_2 10^
 각 노드가 **많은 키**를 담도록 만들어 트리를 **넓고 얕게** 한다.
 
 ```text
-BST (높음, 좁음):         B-Tree (낮음, 넓음):
+BST (tall, narrow):     B-Tree (short, wide):
 
      [50]                  [20|40|60|80]
     /    \                / |  |  |  \
   [25]  [75]            [..][..][..][..][..]
   / \    / \
-......                  10^9개 노드에 높이 약 3
-높이 약 30
+......                  Height ~3 for 10^9 nodes
+Height ~30
 ```
 
 *그림 19. 높고 좁은 BST와 낮고 넓은 B-Tree*
@@ -664,18 +664,18 @@ B-TREE-SEARCH(x, k):
 ```
 
 ```text
-B-Tree(차수 5)에서 키 42 탐색:
+Search for key 42 in a B-Tree (order 5):
 
-  루트: [20 | 40 | 60 | 80]
+  Root: [20 | 40 | 60 | 80]
          |    |    |    |
          v    v    v    v
         ...  ...  ...  ...
 
-  42 > 40, 42 < 60 -> 40과 60 사이 포인터 따라감
+  42 > 40 and 42 < 60 -> follow pointer between 40 and 60
 
-  자식: [41 | 42 | 45 | 50]
-             ^
-             발견 (루트 1회 + 자식 1회 = 총 2회 디스크 읽기)
+  Child: [41 | 42 | 45 | 50]
+                ^
+                found (1 disk read for root + 1 for child = 2 total)
 ```
 
 *그림 20. 차수 5인 B-Tree에서 키 42를 탐색하는 경로*
@@ -687,15 +687,15 @@ B-Tree(차수 5)에서 키 42 탐색:
 **경우 1: 대상 잎에 여유가 있음.** 정렬된 위치에 삽입하면 끝난다.
 
 ```text
-25 삽입 (노드당 최대 4개 키):
+Insert 25 (max 4 keys per node):
 
-  루트: [10 | 20 | 40 | 60]
-             |
-             v
-  잎: [21 | 30 | 35]        <- 여유 있음 (3개 키, 최대 4)
+  Root: [10 | 20 | 40 | 60]
+              |
+              v
+  Leaf: [21 | 30 | 35]        <- has room (3 keys, max 4)
 
-  삽입 후:
-  잎: [21 | 25 | 30 | 35]   <- 25를 정렬 위치에 배치
+  After insert:
+  Leaf: [21 | 25 | 30 | 35]   <- place 25 in sorted position
 ```
 
 *그림 21. 여유가 있는 잎에 키 25를 삽입하는 과정*
@@ -707,25 +707,25 @@ B-Tree(차수 5)에서 키 42 탐색:
 **경우 2: 대상 잎이 가득 참.** 중앙값을 기준으로 **분할(split)** 하고 중앙값을 부모로 **승격(promote)** 한다.
 
 ```text
-28 삽입 (노드당 최대 4개 키):
+Insert 28 (max 4 keys per node):
 
-  부모: [... | 20 | 40 | ...]
-               |
-               v
-  잎:  [21 | 25 | 30 | 35]    <- 가득 참
+  Parent: [... | 20 | 40 | ...]
+                  |
+                  v
+  Leaf:   [21 | 25 | 30 | 35]    <- FULL
 
-1단계: 28 삽입, 일시적 오버플로
-  임시: [21 | 25 | 28 | 30 | 35]
+Step 1: insert 28, creating temporary overflow
+  Temp: [21 | 25 | 28 | 30 | 35]
 
-2단계: 중앙값 28을 기준으로 분할
-  왼쪽: [21 | 25]
-  오른쪽: [30 | 35]
+Step 2: split at median 28
+  Left:  [21 | 25]
+  Right: [30 | 35]
 
-3단계: 중앙값 28을 부모로 승격
-  부모: [... | 20 | 28 | 40 | ...]
-              |     |
-              v     v
-        [21 | 25] [30 | 35]
+Step 3: promote median 28 to parent
+  Parent: [... | 20 | 28 | 40 | ...]
+                 |     |
+                 v     v
+           [21 | 25] [30 | 35]
 ```
 
 *그림 22. 가득 찬 잎에 키 28을 삽입할 때의 분할과 승격*
@@ -755,7 +755,7 @@ B-Tree(차수 5)에서 키 42 탐색:
 **경우 1.1: 단순 제거(여유 키 있음).**
 
 ```text
-30 삭제:  [10 | 20 | 30 | 40]  =>  [10 | 20 | 40]   OK
+Delete 30:  [10 | 20 | 30 | 40]  =>  [10 | 20 | 40]   ok
 ```
 
 *그림 23. 여유 키가 있는 잎에서 30을 삭제하는 과정*
@@ -763,12 +763,12 @@ B-Tree(차수 5)에서 키 42 탐색:
 **경우 1.2: 형제에서 빌리기(부모를 거친 회전).**
 
 ```text
-20 삭제:
-  부모: [... | 25 | ...]          부모: [... | 30 | ...]
-         |    |                         |    |
-       [20] [30 | 40]      =>         [25] [40]
+Delete 20:
+  Parent: [... | 25 | ...]      Parent: [... | 30 | ...]
+            |    |                        |    |
+          [20] [30 | 40]    =>          [25] [40]
 
-오른쪽 형제에서 30을 빌림; 25는 아래로, 30은 위로 회전.
+Borrow 30 from right sibling; 25 rotates down, 30 rotates up.
 ```
 
 *그림 24. 오른쪽 형제에서 키를 빌리는 삭제*
@@ -776,12 +776,12 @@ B-Tree(차수 5)에서 키 42 탐색:
 **경우 1.3: 형제와 병합.**
 
 ```text
-20 삭제:
-  부모: [... | 25 | ...]          부모: [... | ...]
-         |    |                         |
-       [20] [30]           =>     [25 | 30]
+Delete 20:
+  Parent: [... | 25 | ...]      Parent: [... | ...]
+            |    |                        |
+          [20] [30]         =>      [25 | 30]
 
-25를 끌어내려 형제와 합침.
+Pull 25 down, combine with sibling.
 ```
 
 *그림 25. 형제와 병합하는 삭제*
