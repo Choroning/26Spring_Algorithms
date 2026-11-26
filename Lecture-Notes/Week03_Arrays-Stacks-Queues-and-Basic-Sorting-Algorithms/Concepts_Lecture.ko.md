@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-26
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 6, 7, 8, 10
 
@@ -527,7 +527,7 @@ $$T(n) = \Theta(n \log n)$$
 > **핵심:** 병합 정렬은 **항상** Θ(n log n)이며, 최악, 평균, 최선이 모두 동일하다.
 > 그 대가로 임시 배열을 위한 **O(n) 추가 공간**이 필요하다.
 
-2주차에서 다룬 마스터 정리를 이 점화식에 적용하면 a=2, b=2, f(n)=n이므로 $n^{\log_2 2} = n$이고, $f(n) = \Theta(n^{\log_b a})$이므로 **Case 2**에 해당한다. 따라서 $T(n) = \Theta(n \log n)$이다. 반복 대입법으로 풀든 마스터 정리로 풀든 같은 결과이다.
+2주차에서 다룬 마스터 정리를 이 점화식에 적용하면 a=2, b=2, f(n)=n이므로 $n^{\log_2 2} = n$이고, $f(n) = \Theta(n^{\log_b a})$이므로 **경우 2**에 해당한다. 따라서 $T(n) = \Theta(n \log n)$이다. 반복 대입법으로 풀든 마스터 정리로 풀든 같은 결과이다.
 
 ### 3.5 퀵 정렬: 아이디어
 
