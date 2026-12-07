@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -86,13 +86,6 @@
 | W14 | 6/2, 6/4 | Final Exam (Term Project) | W14_LEC_Approximation-Algorithms |
 | W15 | 6/9, 6/11 | Final Exam (Written) | - |
 | W16 | 6/16, 6/18 | Study Week | - |
-
-- The planned topics follow the weekly plan in the syllabus.
-- The theory decks (`W##_LEC_`) are covered in the lecture note of the `Week##` unit with the same number, and the lab decks of weeks 1-6 and 10-12 (`W##_LAB_`) in the lab note of the same unit. The units are listed in the [`Lecture-Notes` index](Lecture-Notes/README.md).
-- In Week 10, 5/5 was Children's Day (a public holiday) and the university's foundation day.
-- The week 7 decks have no unit of their own, and the midterm exam preparation materials are in the [`Coursework` index](Coursework/README.md).
-- The lab decks of weeks 9-13 support the team-based term project carried out in the lab sessions. The exercises of the week 10-12 decks (hash tables, graph traversal, shortest paths) and the algorithms of their reference web applications are covered in the lab note of each unit, and no lab notes were written for the week 9 and 13 decks, which deal only with the progress of the term project (the Claude Code tutorial and team formation, final polishing and presentations).
-- HW1 to HW5 are the homework assignments given once a week in weeks 2-6, and their handouts, explanations, and solution code are in the `Coursework` index.
 
 ---
 
