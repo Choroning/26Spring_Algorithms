@@ -19,7 +19,7 @@
 
 ## 1. Instructor and Research Lab
 
-- **Instructor:** Prof. Unggi Lee, Department of Computer Science and Software Engineering
+- **Instructor:** Prof. Unggi Lee
 - **Research Lab:** [LEAP Lab](https://codingchild2424.github.io/lab-website/), focusing on generative AI in education, pedagogical alignment, large language models, and knowledge tracing.
 
 ---
@@ -28,10 +28,14 @@
 
 ## 2. Schedule and Class Format
 
-- **Credits:** 3
+- **Course Description:** The course covers the design, analysis, and implementation of algorithms, which form the foundation of computer science and data-driven problem solving. Students study fundamental algorithmic paradigms such as divide and conquer, greedy methods, dynamic programming, and graph algorithms together with the data structures that support them, and the course addresses algorithm correctness, asymptotic time and space complexity, and trade-offs among algorithmic strategies.
+- **Course Type:** Major required
+- **Department:** Department of Computer Science and Software Engineering
+- **Prerequisites:** Completing Data Structures beforehand is strongly recommended, and programming experience in at least one high-level language such as Python, C, or C++ is expected.
+- **Credits:** 3 credits (3 hours per week)
 - **Class Times:** Tuesday periods 8-9, Thursday period 7
 - **Classroom:** Science and Technology Building 2, Room 310
-- **Weekly Format:** A quiz and the lecture (part 1) in the 1st period, the lecture (part 2) in the 2nd period, and a lab in the 3rd period.
+- **Class Format:** Lectures are given in English, with a quiz and the lecture (part 1) in the 1st period, the lecture (part 2) in the 2nd period, and a lab in the 3rd period.
 
 ---
 
@@ -45,12 +49,14 @@
 | Midterm exam (written) | 30% |
 | Final exam (term project) | 30% |
 | Final exam (written) | 30% |
-| Attendance | 0% |
 
-- Quizzes are held at the start of the first period in weeks 3-7 and 9-13, cover the previous week's material, and may appear on written exams.
-- There are five homework assignments in weeks 2-6, each building a web application that applies the algorithms learned that week.
-- Written exams are handwritten and last one hour.
-- The term project part of the final exam is a team-based term project carried out in weeks 9-13. Teams of 3-4 build a web application that applies all algorithms covered in class and submit the working application, a report, and a presentation as deliverables.
+- **Assignments:** There are five homework assignments in weeks 2-6, each building a web application that applies the algorithms learned that week. Explanations of the assignments are in the [`Coursework` index](Coursework/README.md).
+- **Quizzes:** Quizzes are held at the start of the first period in weeks 3-7 and 9-13, cover the previous week's material, and may appear on written exams.
+- **Term Project:** A team-based term project carried out in weeks 9-13, in which teams of 3-4 build a web application that applies all algorithms covered in class and submit the working application, a report, and a presentation as deliverables.
+- **Midterm Exam:** Held in week 8 as a one-hour handwritten exam, with no digital devices allowed.
+- **Midterm Exam Scope:** from the `W01_LEC_Introduction-to-Algorithms` deck through the `W06_LAB_Dynamic-Programming` deck, that is, Weeks 1-6.
+- **Final Exam:** Assessed in two parts, the term project and a written exam in week 15, and the written exam was a one-hour handwritten exam.
+- **Final Exam Scope:** for the written exam, from the `W09_LEC_Search-Trees` deck through the `W14_LEC_Approximation-Algorithms` deck, that is, Weeks 9-14.
 
 ---
 
@@ -58,9 +64,8 @@
 
 ## 4. Course Policies
 
-- Generative AI is prohibited during quizzes.
-- Generative AI tools such as coding agents are permitted and actively encouraged in labs, assignments, and the term project, and in assignments students must clearly explain their own reasoning and design choices.
-- A grade is not awarded if a student misses more than one third of the total class hours.
+- **Attendance:** There is no attendance score, but students absent for more than one third of the total class hours receive no grade.
+- **Use of Generative AI:** Generative AI is not allowed in quizzes. In labs, assignments, and the term project, generative AI tools such as coding agents may be used and active use is encouraged, and in assignments students must clearly explain their own reasoning and design choices.
 
 ---
 
