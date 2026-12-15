@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 3, 4
 
@@ -42,6 +42,7 @@
   - [4.4 방법 3: 마스터 정리](#44-방법-3-마스터-정리)
 - [요약](#요약)
 - [점검 문제](#점검-문제)
+- [참고 문헌](#참고-문헌)
 
 ---
 
@@ -219,6 +220,8 @@ flowchart TD
 *그림 4. 최댓값 찾기의 순서도*
 
 순서도는 단순한 알고리즘에는 직관적이지만, 대규모 프로그램에서는 복잡해지므로 현대 교과서에서는 의사코드가 주로 사용된다.
+
+> **참고:** **순서도의 표준과 효용.** 순서도의 기호와 그리는 규약은 국제 표준 ISO 5807:1985가 정하며, 이 표준은 2019년의 검토에서 그대로 유지되었다 [1]. 순서도가 프로그램의 작성, 이해, 디버깅, 수정을 돕는지를 통제 실험으로 조사한 1977년의 연구는 순서도를 쓴 집단과 쓰지 않은 집단 사이에서 통계적으로 유의한 차이를 찾지 못했다 [2]. 실험의 중심은 프로그램의 세부 단계까지 그린 상세 순서도(detailed flowchart)였고, 더 높은 수준의 순서도를 함께 준 두 실험에서도 유의한 차이는 없었다.
 
 ### 1.5 알고리즘 분류
 
@@ -958,3 +961,12 @@ $$T(n) = aT(n/b) + f(n)$$
    PC는 초당 `10⁸`번, 슈퍼컴퓨터는 초당 `10¹²`번 연산한다고 가정한다. 하드웨어 격차는 **10,000배**이다. PC가 이기는 조건은 `n log n / 10⁸ < n² / 10¹²`, 즉 `log n / n < 10⁻⁴`이다. 대략 `n > 200,000` 정도에서 PC가 앞서기 시작한다. 입력이 수십만 개를 넘으면 PC의 **더 좋은 알고리즘 차수**가 슈퍼컴퓨터의 원시 속도를 이긴다. 핵심 메시지는 **더 좋은 알고리즘이 더 좋은 기계를 이긴다**는 것이다. 하드웨어는 상수 배율 개선만 주지만, 알고리즘의 차수는 증가 클래스 자체를 바꾸기 때문이다.
 
    </details>
+
+---
+
+<br>
+
+## 참고 문헌
+
+1. ISO 5807:1985, *Information processing - Documentation symbols and conventions for data, program and system flowcharts, program network charts and system resources charts*, International Organization for Standardization, 1985. https://www.iso.org/standard/11955.html
+2. B. Shneiderman, R. Mayer, D. McKay, and P. Heller, "Experimental investigations of the utility of detailed flowcharts in programming," *Communications of the ACM*, vol. 20, no. 6, pp. 373-381, Jun. 1977. https://doi.org/10.1145/359605.359610

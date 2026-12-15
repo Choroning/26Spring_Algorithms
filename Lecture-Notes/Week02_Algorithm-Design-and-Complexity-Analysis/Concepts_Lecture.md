@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-16
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 3, 4
 
@@ -42,6 +42,7 @@
   - [4.4 Method 3: Master Theorem](#44-method-3-master-theorem)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
+- [References](#references)
 
 ---
 
@@ -219,6 +220,8 @@ flowchart TD
 *Figure 4. Flowchart for finding the maximum*
 
 Flowcharts are intuitive for simple algorithms but become complex for large programs, so pseudocode is predominantly used in modern textbooks.
+
+> **Note:** **Standard and usefulness of flowcharts.** The symbols and drawing conventions of flowcharts are defined by the international standard ISO 5807:1985, which was kept unchanged at its review in 2019 [1]. A 1977 study ran controlled experiments on whether flowcharts help in composing, comprehending, debugging, and modifying programs, and found no statistically significant difference between the groups that used flowcharts and the groups that did not [2]. The experiments centered on the detailed flowchart, drawn down to the individual steps of a program, and the two experiments that also gave groups higher-level flowcharts found no significant difference either.
 
 ### 1.5 Algorithm Classification
 
@@ -958,3 +961,12 @@ The regularity condition ensures that $f(n)$ is well-behaved; specifically, that
    Assume the PC does `10⁸` ops/sec and the supercomputer does `10¹²` ops/sec, a **10,000×** hardware gap. The PC wins when `n log n / 10⁸ < n² / 10¹²`, i.e., when `log n / n < 10⁻⁴`, roughly `n > 200,000`. Beyond a few hundred thousand inputs, the PC's better **algorithmic order** beats the supercomputer's raw speed. This illustrates the central message that **a better algorithm beats a better machine**: hardware gives a constant-factor improvement, while algorithmic order changes the growth class itself.
 
    </details>
+
+---
+
+<br>
+
+## References
+
+1. ISO 5807:1985, *Information processing - Documentation symbols and conventions for data, program and system flowcharts, program network charts and system resources charts*, International Organization for Standardization, 1985. https://www.iso.org/standard/11955.html
+2. B. Shneiderman, R. Mayer, D. McKay, and P. Heller, "Experimental investigations of the utility of detailed flowcharts in programming," *Communications of the ACM*, vol. 20, no. 6, pp. 373-381, Jun. 1977. https://doi.org/10.1145/359605.359610
