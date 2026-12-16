@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 4, 33
 
@@ -42,8 +42,6 @@
 - [6. Analysis Questions of the Report](#6-analysis-questions-of-the-report)
   - [6.1 Time Complexity of Divide and Conquer](#61-time-complexity-of-divide-and-conquer)
   - [6.2 Justification for Checking Only the Strip](#62-justification-for-checking-only-the-strip)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -528,71 +526,3 @@ y       +-----------+-----------+-----------+-----------+
 Only points of the left half are counted in the L cells and only points of the right half in the R cells. Two points in one cell are at most the diagonal d/√2 < d apart, but two points of the same half are at least d apart (because d is the smaller of the closest distances of the two halves). Hence each cell holds at most one point, and the rectangle holds at most eight points, including `strip[i]` itself. Therefore at most seven points are compared with `strip[i]`, and the `while` loop in line 59 runs at most seven times per point. The strip has at most n points, so the strip check of one call finishes with O(n) comparisons, and the cost of the combine step is dominated by the O(n log n) sort in line 55.
 
 Seven is an upper bound that holds even for the worst arrangement, and on random points the actual comparisons are far fewer. In 20 runs with 2,000 random points, the inner loop ran at most twice per point. This geometric bound makes the strip check both correct and efficient.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Closest pair problem | The problem of finding the two points with the smallest Euclidean distance among n points, which form n(n-1)/2 possible pairs. |
-| Brute force | An O(n²) method that compares every pair once, also used as the base case of divide and conquer (n ≤ 3). |
-| Divide and conquer | Sort the points by x-coordinate once, use the x-coordinate of the middle point as the dividing line, solve both halves recursively, and let d be the smaller distance. |
-| Strip check | Sort only the points at a distance less than d from the dividing line by y-coordinate, and compare each point only with the following points whose y difference is less than d. |
-| Bound on comparisons | Dividing the rectangle of width 2d and height d into eight cells with side d/2 leaves at most one point per cell, so each point is compared with at most seven points. |
-| Time complexity | Since the strip is sorted in every call, T(n) = 2T(n/2) + O(n log n), and summing the recursion tree gives O(n log² n). |
-| Interpreting the measurements | At n = 5,000 divide and conquer is about 283 times faster, and the single measurements at small n contain fixed costs and noise, so the growth factors come out smaller than the theoretical values. |
-| Structure of the web app | The browser holds the point set, the stateless server generates points and computes and times both algorithms, and the results are drawn on the canvas and in a table. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Number of distance computations:** How many distances does brute force compute for 8 points? How many does the base case of `_closest_dc` compute for 3 points?
-
-   <details>
-   <summary>Answer</summary>
-
-   For 8 points it computes 8 × 7 ÷ 2 = 28 distances, and for 3 points 3 × 2 ÷ 2 = 3.
-
-   </details>
-
-2. **Size of the base case:** What is gained by letting `_closest_dc` use n ≤ 3 instead of n ≤ 1 as its base case?
-
-   <details>
-   <summary>Answer</summary>
-
-   With four or more points, both `mid = n // 2` in line 45 and `n - mid` are at least 2, so each half receives at least two points. No one-point subproblem without a pair arises, and every recursive result holds a real pair. Also, with three or fewer points brute force needs at most three comparisons, so solving directly is simpler than dividing further.
-
-   </details>
-
-3. **Condition of the strip:** If `abs(p[0] - mid_x) < d` in line 54 is changed to `abs(p[0] - mid_x) <= d`, does the returned minimum distance change?
-
-   <details>
-   <summary>Answer</summary>
-
-   It does not change. A point exactly d away from the dividing line has an x difference of at least d from every point on the other side, so its distance to them is also at least d (the inequality of Section 6.2). Such a point cannot reduce d; only a few more points enter the strip.
-
-   </details>
-
-4. **Improved recurrence:** If the y order is maintained during the recursion instead of sorting the strip in every call, so that the combine step takes O(n), what are the recurrence and the time complexity?
-
-   <details>
-   <summary>Answer</summary>
-
-   T(n) = 2T(n/2) + O(n). With a = 2 and b = 2, $`n^{\log_b a} = n`$ and f(n) = Θ(n), so case 2 of the master theorem applies and T(n) = O(n log n).
-
-   </details>
-
-5. **Last digit of the speedup ratio:** In the n = 1,000 row of Table 5, 124.1273 ÷ 1.3770 is about 90.14. Why is the displayed speedup ratio 90.15?
-
-   <details>
-   <summary>Answer</summary>
-
-   Line 105 computes the ratio from the unrounded times in seconds, whereas the two displayed times are rounded to four decimal places in milliseconds in lines 111 and 116. The rounding error changes the last digit of the ratio.
-
-   </details>

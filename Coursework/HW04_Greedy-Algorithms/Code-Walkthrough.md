@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 16
 
@@ -43,8 +43,6 @@
 - [6. requirements.txt](#6-requirementstxt)
 - [7. Tracing the Request Flow](#7-tracing-the-request-flow)
 - [8. Complexity](#8-complexity)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -624,62 +622,3 @@ With $n$ reservations and $k$ selected reservations, the complexity of each part
 *Table 5. Time and space complexity of each part*
 
 Activity selection on the server is $`O(n \log n)`$, dominated by sorting. `refreshTimeline` on the page scans the array of selected names from the beginning for every bar, so it can grow to $`O(n^2)`$ when $k$ is proportional to $n$. The difference does not show in this app, which generates at most 100 reservations, but putting the names in a `Set` would reduce each check to an $O(1)$ lookup.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Layout of app.py | It consists of the activity selection function, the random generation function, the three routes `/`, `/generate`, and `/schedule`, and the part that runs the development server. |
-| activity_selection | It stably sorts by finish time, selects each reservation with `start >= last_end`, and records the decision and the comparison of every step in `trace`. |
-| Initial value -1 | It lets the first reservation through only when every start time is -1 or larger, and the input form and random generation of the page satisfy this assumption. |
-| generate_activities | It creates reservations with start times 9-20, durations of 1-3 hours, and a finish time cap of 22, and the route limits the count to 1-100. |
-| Stateless server | The server stores no reservations, and the browser sends the whole `activities` list every time. |
-| refreshTimeline | It places bars as percentages on the range 8-24 and colors them by name, and the tick numbers are rounded values of positions that divide the range into 12 parts. |
-| Trace table | It creates one row per trace entry and shows intervals in the half-open notation `[s, e)` and decisions in capitals. |
-| Complexity | Activity selection on the server is $`O(n \log n)`$, and coloring the bars on the page is $`O(n \log n + nk)`$ because of the search through the name array. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Stability of the sort:** If the reservations P = [3, 5), Q = [1, 5), and R = [5, 7) are sent to `/schedule` in this order, which reservations are selected? How does the result change if they are sent in the order Q, P, R?
-
-   <details>
-   <summary>Answer</summary>
-
-   P and Q have the same finish time 5, and `sorted` is a stable sort, so their input order is kept. In the order P, Q, R, P is examined first and selected (`last_end` = 5), Q is rejected with `start=1 < last_end=5`, and R is selected with `start=5 >= last_end=5`, giving {P, R}. In the order Q, P, R, the same reasoning gives {Q, R}. Either way two are selected; only which reservations are selected differs.
-
-   </details>
-
-2. **The reason string of the trace:** How does the fact that the f-string on line 30 runs before line 32 show up in the trace table?
-
-   <details>
-   <summary>Answer</summary>
-
-   `reason` is built before `last_end` changes, so it holds the value compared at the moment of the decision. For example, the reason of the first step is `start=9 >= last_end=-1`, and the finish time 11 of the reservation selected in that step appears in the reason of the next step, `start=10 < last_end=11`. If the order were reversed, the reason of the first step would be recorded as `last_end=11`, which would not match the decision.
-
-   </details>
-
-3. **Time axis ticks:** If line 47 is changed to `const steps = range;`, how are the ticks of the time axis displayed?
-
-   <details>
-   <summary>Answer</summary>
-
-   `steps` becomes 16, so 17 ticks are created, and the value of each tick is $`8 + 16i/16 = 8 + i`$, an integer, so 8, 9, 10, ..., 24 are displayed at one-hour intervals without rounding. The current code limits the ticks to 12 intervals, so 10, 14, 18, and 22 are missing and the other numbers are off from their actual positions by up to 20 minutes.
-
-   </details>
-
-4. **Where input is checked:** The Add button on the page blocks reservations whose finish time is not greater than the start time. What happens if the same reservation is sent directly to `/schedule`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The server does not check the values, so the reservation goes into activity selection as it is. For example, [5, 5) has length 0 but is selected if it satisfies `start >= last_end`, and a reservation such as [-3, -2), whose start time is less than -1, is rejected because of the initial value -1. The input check (lines 66-69) exists only in the frontend, so guaranteeing correct behavior even when the server is called directly would require checking the start and finish times on the server as well.
-
-   </details>

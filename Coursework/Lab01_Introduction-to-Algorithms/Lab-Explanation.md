@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Trace, together with the program output, how the iterative and recursive binary searches narrow the search range
@@ -22,8 +22,6 @@
 - [3. Greedy Coin Change](#3-greedy-coin-change)
   - [3.1 File Header and coin_change_greedy](#31-file-header-and-coin_change_greedy)
   - [3.2 Main Block and Results](#32-main-block-and-results)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -309,50 +307,3 @@ The first case uses 500 twice, then 100 twice for the remaining 260, then 50 and
 > **Key Point:** Greedy only makes the locally optimal choice at each step, so whether those choices add up to a global optimum must be shown separately for each problem. Greedy is optimal for the won system but not for the 1, 3, 4 system. The conditions under which greedy is optimal (the greedy choice property and optimal substructure) are covered in the Week 5 Lecture, and the dynamic programming solution that finds the minimum number of coins for any coin system in the Week 6 Lecture.
 
 > **Note:** The comment on line 42 gives, as the reason greedy is optimal for the won system, the property that each denomination is a multiple of the smaller denominations. This property is a sufficient condition for greedy to be optimal but not a necessary one. With coins 1, 2, and 5, greedy always picks the minimum number of coins even though 5 is not a multiple of 2. Conversely, making change for 30 with coins 1, 10, and 25, where 25 is not a multiple of 10, greedy picks 25 and five 1s for 6 coins while the optimum is three 10s.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:---------|
-| Binary search | Compares the target with the middle element of a sorted array and discards the half where the target cannot be, making at most ⌊log₂ n⌋ + 1 comparisons for n elements. |
-| Iterative implementation | Updates `left` and `right` and loops while `left <= right`, so the time complexity is O(log n) and the extra space is O(1). |
-| Recursive implementation | Calls itself with the narrowed range as arguments and returns -1 when the range is empty, using O(log n) extra space for the call stack. |
-| Greedy coin change | Sorts the coins in descending order, uses each coin as many times as possible, and returns `None` if an amount remains. |
-| Optimality of greedy | It is optimal for the won system 500, 100, 50, 10, but making 6 with the 1, 3, 4 system it picks 3 coins, more than the optimal 2, so optimality must be shown for each coin system. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Trace:** When `binary_search_iterative` searches for 19 in the array `[1, 3, 5, 7, 9, 11, 13, 15, 17, 19]`, write `left`, `right`, and `mid` at each step and the number of comparisons.
-
-   <details>
-   <summary>Answer</summary>
-
-   Step 1 has the range [0, 9] and `mid = 4`; the value 9 < 19, so `left = 5`. Step 2 has the range [5, 9] and `mid = 7`; the value 15 < 19, so `left = 8`. Step 3 has the range [8, 9] and `mid = 8`; the value 17 < 19, so `left = 9`. Step 4 has the range [9, 9] and `mid = 9`; the value 19 matches, so index 9 is returned. There are 4 comparisons, equal to the maximum ⌊log₂ 10⌋ + 1 = 4 for 10 elements.
-
-   </details>
-
-2. **Space complexity:** Why do the two binary search implementations have the same time complexity but different extra space?
-
-   <details>
-   <summary>Answer</summary>
-
-   Both implementations halve the range at each step, so they make the same number of comparisons and the time complexity is O(log n). The iterative version only reuses the variables `left`, `right`, and `mid`, so its extra space is O(1). The recursive version pushes a stack frame for each new call as the range shrinks, and Python does not optimize tail calls, so it uses O(log n) space, the depth of the calls.
-
-   </details>
-
-3. **Greedy results:** What do `coin_change_greedy(6, [4, 3])` and `coin_change_greedy(6, [1, 3, 4])` return? What do the two results show about greedy?
-
-   <details>
-   <summary>Answer</summary>
-
-   The first call picks 4 and then cannot make the remaining 2 with either 4 or 3, so it returns `None`. Since 3 + 3 makes change, greedy can fail to find an answer even when one exists. The second call returns `[4, 1, 1]`, using 3 coins, while the optimum is `[3, 3]` with 2 coins, so even when greedy finds an answer it may not be optimal. Both happen because the first choice of the largest coin 4 is never undone.
-
-   </details>

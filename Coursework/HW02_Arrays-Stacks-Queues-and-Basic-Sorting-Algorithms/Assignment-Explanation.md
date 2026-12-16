@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 6, 7
 
@@ -54,8 +54,6 @@
   - [7.1 The Fastest Algorithm and Why](#71-the-fastest-algorithm-and-why)
   - [7.2 Growth with Input Size](#72-growth-with-input-size)
   - [7.3 When Quadratic Sorts Remain Acceptable](#73-when-quadratic-sorts-remain-acceptable)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 - [References](#references)
 
 ---
@@ -792,75 +790,6 @@ O(n²) sorts are still acceptable in the following cases.
 - **Memory constraints:** Selection sort and insertion sort need O(1) extra space, while merge sort needs O(n). On embedded systems with little memory this difference matters.
 - **Storage with expensive writes:** Selection sort makes at most n−1 swaps. As Table 10 shows with selection sort having the fewest swaps at every size, this property is an advantage where moving an element costs far more than comparing.
 - **As part of hybrid sorts:** Timsort, used by Python's `sorted` and `list.sort`, extends short runs to a minimum length minrun (32-64) with binary insertion sort and then merges them like merge sort. A list of fewer than 64 elements is handled entirely by binary insertion sort [1]. It gains the low overhead of insertion sort on small runs and the scalability of merging on large inputs.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Key function | The function a sort uses to extract the value to compare from a song, and `get_key_function` turns the four criteria into key functions. |
-| Comparisons | Increase at every key comparison, and selection sort makes exactly n(n−1)/2 regardless of the input. |
-| Swaps/moves | Count a different operation in each algorithm, and always equal the comparisons in merge sort. |
-| Inversion | A pair whose earlier element has a greater key than the later one, and the moves of insertion sort and the swaps of bubble sort both equal the number of inversions. |
-| Lomuto partition | Splits a range into elements at most and greater than the last element as the pivot, and reaches the worst case Θ(n²) and recursion depth n on sorted input. |
-| Fair comparison | `/compare` gives each algorithm a fresh copy of the same playlist and times only the sorting part. |
-| Stability | Insertion, merge, and bubble sort keep the original order of equal keys, while selection, quick, and heap sort do not. |
-| Cause of time differences | Within the same complexity, the number of key function calls per comparison largely determines the execution time in CPython. |
-| Growth rate | When the input grows 50 times, O(n²) comparisons grow about 2,500 times and O(n log n) comparisons about 100 times. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Inversions and counters:** Sorting the same playlist with insertion sort and with bubble sort always gives the same "swaps / moves". Explain why.
-
-   <details>
-   <summary>Answer</summary>
-
-   Both values equal the number of inversions of the initial playlist. One swap of bubble sort removes only the inversion formed by two neighbors, and one move of insertion sort removes only the inversion formed by the moved element and the element being inserted. Both sorts end when the inversions reach 0, so the swap count and the move count both equal the number of inversions.
-
-   </details>
-
-2. **Selection sort counters:** Find the number of comparisons and the range of the number of swaps when selection sort sorts 1,000 songs.
-
-   <details>
-   <summary>Answer</summary>
-
-   The comparisons are 1000 × 999 / 2 = 499,500 regardless of the input. A swap happens only when the minimum is not already in place, so the swaps range from 0 to 999. The 991 of Table 10 lies in this range.
-
-   </details>
-
-3. **Merge sort's move counter:** Explain why merge sort's "swaps / moves" always equals its comparisons, and name the work this counter does not count.
-
-   <details>
-   <summary>Answer</summary>
-
-   The first loop of `_merge` appends one element per comparison and increments the move counter only then (lines 124 and 131). The moves on lines 132-137 that append leftover elements after one side runs out, and the slice copies on lines 115-116, are not counted. The number of elements actually moved is therefore larger than this counter.
-
-   </details>
-
-4. **Quick sort's worst case:** What happens when 2,000 songs already sorted by title are sent to `/sort` with quick sort and the title criterion? Explain why.
-
-   <details>
-   <summary>Answer</summary>
-
-   The server raises `RecursionError` and returns a 500 error. The last element is the pivot, so on sorted input the pivot is always the maximum of its range, one side is empty, and the other side shrinks by only one. The recursion depth reaches about 2,000 and exceeds CPython's default recursion limit of 1,000. The comparison count is also the worst case, n(n−1)/2.
-
-   </details>
-
-5. **Stability:** After sorting by artist, which algorithm must the second sort by title use so that the artist order is kept within each title?
-
-   <details>
-   <summary>Answer</summary>
-
-   It must be one of the stable sorts: insertion sort, merge sort, or bubble sort. These three never reorder elements with equal keys (insertion and bubble compare with `>`, merge with `<=`). Selection, quick, and heap sort swap distant elements and can break the order. The page's "Sort" always sorts from the originally generated order, however, so this chained sort can only be tried by calling the API directly.
-
-   </details>
 
 ---
 

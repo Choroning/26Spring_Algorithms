@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 3, 11
 
@@ -43,8 +43,6 @@
 - [15. requirements.txt](#15-requirementstxt)
 - [16. Tracing a Request](#16-tracing-a-request)
 - [17. Complexity](#17-complexity)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -815,62 +813,3 @@ Let n be the number of products, L the maximum length of a product name, and r t
 *Table 5. Time complexity of each part*
 
 Data generation and dictionary building run only once at server startup, so the cost of one request is determined by the complexity of the three search functions. In space, the product list and the dictionary take O(n), and the `seen_ids` set and the result list of duplicate detection also take at most O(n).
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Data ingredients | The order of `CATEGORIES`, 96 base names, and 15 adjectives produce 1,440 candidates, and because of the order the last two categories are cut off. |
-| `generate_products()` | It consists of five steps: fixing seed 42, creating unique products, trimming to 1,000, adding 50 duplicates from the first half, and shuffling and reassigning IDs 1-1,050. |
-| Data structures at startup | Two module-level lines run once when the server imports the module and build a list and an ID dictionary that refer to the same product objects. |
-| FastAPI routes | Decorators connect paths to functions, and `Query(...)` checks the presence and type of required query parameters, responding with 422 on failure. |
-| The three search functions | They measure only the algorithm between the `perf_counter()` calls and are O(1), O(n), and Θ(n²) through one dictionary lookup, one loop, and a double loop. |
-| Static files and execution | The `/static` mount serves the CSS and JS, and `python app.py` starts uvicorn in auto-reload mode from the `Solution` directory. |
-| `app.js` | It branches on the input with a regular expression, handles requests and errors through the single function `fetchAndDisplay()`, and puts names into cards safely with `escapeHtml()`. |
-| `locustfile.py` | It defines `ShopUser`, which repeats three equally weighted `@task` methods without any wait. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Range of IDs:** What values do the product IDs take when `generate_products()` finishes, and how do they differ from the IDs at the end of Section 4.2?
-
-   <details>
-   <summary>Answer</summary>
-
-   They are the gapless integers from 1 to 1,050. At the end of Section 4.2, IDs 1-1,440 were attached in category order, but Section 4.3 cuts off everything from 1,001 on, the duplicates of Section 4.4 receive 1,441-1,490, and Section 4.5 renumbers everything from 1 in the shuffled order.
-
-   </details>
-
-2. **Role of `seen_ids`:** If both products were added to the result without checking `seen_ids` whenever the condition on line 196 is true, how many times would the 3 `"Premium Hoodie"` products enter the result?
-
-   <details>
-   <summary>Answer</summary>
-
-   6 times. The 3 products form 3 pairs, and each pair adds both of its products, so each product enters twice. With `seen_ids`, each product enters once, 3 times in total.
-
-   </details>
-
-3. **422 response:** What appears on the page if `abc` is entered in the input box and the "Search by ID" button is pressed?
-
-   <details>
-   <summary>Answer</summary>
-
-   `searchById()` requests `/search/id?id=abc` because the input is not empty. FastAPI cannot convert `abc` to an integer and responds with 422, and line 52 of `fetchAndDisplay()` throws an exception, so "Error: Server error: 422" appears in place of the empty state message.
-
-   </details>
-
-4. **Escaping:** If `createProductCard()` inserted `${product.category}` directly without `escapeHtml()`, how would `Home & Kitchen` be handled, and what risk would arise?
-
-   <details>
-   <summary>Answer</summary>
-
-   In this case the `&` is followed by a space, so most browsers show it as it is, but if the `&` were followed by a string such as `amp;`, it would be interpreted as a character reference and the text would change. The greater risk is that a name containing `<script>` or a tag with an event attribute would be interpreted as HTML and could be executed. `escapeHtml()` turns such characters into character references so that they appear as literal text.
-
-   </details>

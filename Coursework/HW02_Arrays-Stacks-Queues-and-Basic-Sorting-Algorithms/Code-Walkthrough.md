@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 6, 7
 
@@ -56,8 +56,6 @@
   - [15.4 Trace of Quick Sort](#154-trace-of-quick-sort)
   - [15.5 Trace of Heap Sort](#155-trace-of-heap-sort)
 - [16. Complexity](#16-complexity)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -1176,70 +1174,3 @@ n is the number of songs in the playlist. A key comparison is treated as constan
 *Table 9. Time complexity and extra space of the functions and requests*
 
 The three quadratic sorts dominate the time of `/compare`. At 10,000 songs, the largest size selectable on the page, selection sort and bubble sort each make about 50 million comparisons, so the response can take tens of seconds, during which the loading overlay stays on screen.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Sort function contract | All six functions take `(arr, key, stats)` and return the sorted list, and the counters are passed as a dict so they remain visible to the caller. |
-| Counter locations | Comparisons and swaps/moves are counted only where a statement increments `stats`, and the leftover elements of merge sort and the last assignment of insertion sort are not counted. |
-| Swaps in place in quick sort | Line 175 counts even a swap where `i` equals `j` and nothing changes. |
-| Stateless server | The playlist exists only in the browser's `currentPlaylist`, and every request sends the whole list. |
-| Displaying sort results | "Sort" only draws the sorted list and does not change `currentPlaylist`, so the next sort also starts from the original order. |
-| Comparison table highlight | `app.js` computes the minimum of each column and adds the `best` class, and `style.css` shows those cells in bold green. |
-| Safeguards of the page | The table draws at most 500 rows, `escapeHtml` escapes strings, and the buttons are disabled during requests. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Sort results and state:** After generating 100 songs, pressing "Sort" with quick sort and then pressing "Sort" with insertion sort, is the move count of insertion sort 0? Explain why.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is not 0. `sortPlaylist` only draws the sorted list `data.sorted` in the table (line 217) and does not store it in `currentPlaylist`, so the second request also sends the originally generated random order. The move count of insertion sort equals the number of inversions of that random order, roughly around 2,500 for 100 songs.
-
-   </details>
-
-2. **Swaps in place:** In the quick sort trace (Table 7), which partition counted two swaps even though the list did not change, and which lines counted them?
-
-   <details>
-   <summary>Answer</summary>
-
-   The fourth partition, range (4, 5). 5 is at most the pivot 6, so `i` becomes 4 and equals `j`, line 175 swaps `arr[4]` with itself, and line 176 counts it. After the loop, line 177 swaps the pivot `arr[5]` with `arr[i + 1]`, that is, with its own position, and line 178 counts it.
-
-   </details>
-
-3. **Number of table rows:** When 2,000 songs are generated, how many rows does the playlist table draw and what does the info line show?
-
-   <details>
-   <summary>Answer</summary>
-
-   Line 49 limits the number of rows to 500, so it draws 500 rows. Lines 63-67 write "2,000 songs (showing first 500)" to the info line. The thousands separator in the song count comes from `toLocaleString()` in `formatNumber`, and the symbol can differ with the browser's locale.
-
-   </details>
-
-4. **Ties in the comparison table:** In the "Compare All" table, how is it shown when two algorithms share the minimum of a column? Answer based on the code.
-
-   <details>
-   <summary>Answer</summary>
-
-   Both are highlighted. Lines 138-140 only check whether a cell's value equals the column minimum (`===`) before adding the `best` class, so every cell with the same minimum becomes bold green.
-
-   </details>
-
-5. **Merge sort's return value:** If `/sort` put `arr` from line 273 into the response instead of the return value of `sort_func` on line 277, which algorithm's result would be wrong?
-
-   <details>
-   <summary>Answer</summary>
-
-   Merge sort. `merge_sort` does not change `arr` and returns a new list built from slices and `_merge`, so `arr` stays in its unsorted order. The other five sorts sort `arr` in place and return the same object, so either choice gives the same result.
-
-   </details>
