@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 3, 11
 
@@ -49,8 +49,6 @@
   - [7.1 Workload of Each Algorithm](#71-workload-of-each-algorithm)
   - [7.2 When Concurrent Requests Pile Up](#72-when-concurrent-requests-pile-up)
   - [7.3 Directions for Improvement](#73-directions-for-improvement)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -561,70 +559,3 @@ def find_duplicates_linear(products):
 On the same 1,050 products, this function finds the same 129 products in about 0.10 ms. That is about 340 times faster than the roughly 35 ms of the nested loops and on the same level as name search. A set (`set`) that checks whether each name has already been seen is enough to find the second and later occurrences in a single pass, but grouping by name as above is convenient for including the first occurrence in the result as well. The same idea appears in Section 2.2 (finding duplicates, from O(n²) to O(n)) of the [Week 2 Lab](../../Lecture-Notes/Week02_Algorithm-Design-and-Complexity-Analysis/Concepts_Lab.md).
 
 Besides reducing the computation, a duplicate list that rarely changes can be computed once at server startup or recomputed only when the products change. Whatever the method, the starting point is the choice of algorithm. Algorithm selection is a critical engineering decision that directly affects service quality as the scale grows.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Data generation | From 1,440 candidates with the seed fixed at 42, 1,000 are kept and 50 products with duplicate names are added to make 1,050, and only 6 categories actually remain. |
-| Choice of data structure | Name search and duplicate detection scan the list, and ID lookup uses a hash table keyed by ID to find the product in O(1) on average. |
-| Name search | A single loop checks all n products, which is O(n) when the name length is treated as a constant. |
-| Duplicate detection | The double loop in which j starts at i + 1 makes n(n − 1)/2 comparisons, 550,725 for n = 1,050, and is always Θ(n²). |
-| Execution time and response time | `elapsed_ms` measures only the algorithm time inside the server, while the Locust response time includes the network, waiting, and serialization. |
-| Load and throughput | In a closed system of N users with no wait time, R = N / X holds, so when the CPU-bound duplicate detection caps the throughput, the response time of every request grows in proportion to the number of users. |
-| Improvement | Grouping by name with a hash table makes duplicate detection O(n), about 340 times faster on the same data. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Number of comparisons:** If there were 2,000 products, what would `comparisons` of `find_duplicates()` be, and about how many times the value for 1,050 products is it?
-
-   <details>
-   <summary>Answer</summary>
-
-   It would be 2,000 × 1,999 / 2 = 1,999,000. This is about 3.63 times the 550,725 for 1,050 products, almost the square of the ratio of product counts, 2,000 / 1,050 ≈ 1.90.
-
-   </details>
-
-2. **Number of categories:** `CATEGORIES` lists 8 categories, so why do only 6 appear in the actual product list?
-
-   <details>
-   <summary>Answer</summary>
-
-   The 1,440 candidates are created in category order, and only the first 1,000 are kept. Each category has 180 products, so the 900 products of the first five categories and 100 of Food & Beverages remain, and Toys and Office Supplies are cut off entirely.
-
-   </details>
-
-3. **Empty keyword:** How many results does an empty keyword give, as in `/search/name?q=`? Why?
-
-   <details>
-   <summary>Answer</summary>
-
-   All 1,050. In Python the empty string is a substring of every string, so `"" in name` is always true. On the screen this case does not occur, because `app.js` sends no request when the input is empty.
-
-   </details>
-
-4. **Predicting response time:** On the server of Section 6.4, whose throughput is capped at about 88 requests per second, what average response time would you expect if 100 users with no wait time send requests?
-
-   <details>
-   <summary>Answer</summary>
-
-   R = N / X ≈ 100 / 88 ≈ 1.14 s. Since the throughput does not grow, adding users only lengthens the queue, and the average response time grows in proportion to the number of users.
-
-   </details>
-
-5. **Latency of O(1):** Measured on its own, the ID lookup algorithm takes about 0.0004 ms, so why does it take hundreds of milliseconds in the load test?
-
-   <details>
-   <summary>Answer</summary>
-
-   The Locust response time includes the time spent waiting for a turn in the server. Duplicate detection occupies the CPU for about 35 ms with pure Python computation, and because of the GIL the computation of other threads effectively cannot proceed in the meantime. ID lookup requests also wait in the same queue for the earlier computation to finish, so their response time is determined by the waiting time, not by the time of the algorithm.
-
-   </details>

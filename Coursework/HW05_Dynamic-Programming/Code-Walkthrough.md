@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 15
 
@@ -31,8 +31,6 @@
   - [11.1 Request Processing Flow](#111-request-processing-flow)
   - [11.2 Execution Trace for ABCB and BDCAB](#112-execution-trace-for-abcb-and-bdcab)
 - [12. Complexity](#12-complexity)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -570,60 +568,3 @@ With text lengths m and n and LCS length L, the cost of each part is as follows.
 *Table 8. Time and space complexity of each part*
 
 The number of iterations of `generate_diff` is $m + n - L$, the sum of L matches, $m - L$ removals, and $n - L$ additions. In the example of Section 11.2 it is $4 + 5 - 3 = 6$. The DP table uses the most memory, and as the two texts grow, this table reaches the limit first. The cost for long inputs is discussed in [Section 6.1 of the Assignment Explanation](Assignment-Explanation.md#61-time-and-space-complexity-of-lcs).
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:---------|
-| `lcs` | Fills an $(m+1) \times (n+1)$ table with a new list per row from top to bottom and left to right, and returns the length together with the table. |
-| `backtrack_lcs` | Moves diagonally, up, or left until one prefix is empty, collecting matched characters, and goes up on ties. |
-| `similarity_score` | Returns 100 if both texts are empty, 0 if only one is, and otherwise the percentage of the LCS length over the longer length. |
-| `generate_diff` | Walks to $(0, 0)$ recording every character as `match`, `added`, or `removed`, and goes left (addition) on ties. |
-| `/check` | Reads the two texts from the JSON body, builds the table once, and returns the results of the four functions as JSON. |
-| The page | `app.js` fills the three metric cards and creates a `<span>` with a status class for each diff character, and `style.css` applies the colors and the strike-through. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Building the table:** What problem arises if line 18 is changed to `dp = [[0] * (n + 1)] * (m + 1)`?
-
-   <details>
-   <summary>Answer</summary>
-
-   All m+1 elements of the outer list would point to the same inner list object. Changing a cell of one row on line 22 or line 24 would change the same column in every row, so the cell above and the diagonal cell would effectively hold values of the same row, the recurrence would break, and the LCS length and the backtracking result would be wrong. The list comprehension in the original code avoids this by creating a new list for each row.
-
-   </details>
-
-2. **Boundary condition:** What can happen if the `i == 0` check is removed from line 65 of `generate_diff`, leaving only `dp[i][j - 1] >= dp[i - 1][j]`?
-
-   <details>
-   <summary>Answer</summary>
-
-   When A is used up so that i is 0 while B still has characters, `dp[i - 1][j]` becomes `dp[-1][j]`. Python's negative indices count from the end, so it reads the last row of the table without an error. If that value is larger than the cell to the left, the walk goes to the else branch, records `text_a[-1]`, the last character of A, as `removed` again, and makes i equal to -1. For example, the correct diff of A = `A` and B = `AA` is `A` added, `A` matched, but without the check it becomes `A` added, `A` removed, `A` matched, with an extra removal that is not in A. Checking `i == 0` first records all the remaining characters of B as `added`.
-
-   </details>
-
-3. **Display:** When the LCS Length card shows `91 / 110`, what is 110, and how does it relate to the similarity score?
-
-   <details>
-   <summary>Answer</summary>
-
-   110 is `Math.max(data.len_a, data.len_b)`, the number of characters in the longer of the two texts (line 38). The denominator of the similarity score is the same value, so the ratio 91 / 110 multiplied by 100, 82.73%, is the value in the Similarity card.
-
-   </details>
-
-4. **Number of iterations:** For two texts of length 1,000 whose LCS length is 600, find the number of cells `lcs` fills and the number of iterations of `generate_diff`.
-
-   <details>
-   <summary>Answer</summary>
-
-   `lcs` builds a table of $1{,}001 \times 1{,}001 = 1{,}002{,}001$ cells including row 0 and column 0, and computes 1,000,000 of them on lines 19-24. `generate_diff` iterates $1{,}000 + 1{,}000 - 600 = 1{,}400$ times, with 600 matches, 400 removals, and 400 additions.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 16
 
@@ -39,8 +39,6 @@
 - [6. Analysis Questions of the Report](#6-analysis-questions-of-the-report)
   - [6.1 Optimality of Sorting by Finish Time](#61-optimality-of-sorting-by-finish-time)
   - [6.2 Examining Other Sorting Criteria](#62-examining-other-sorting-criteria)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -546,72 +544,3 @@ A short activity in the middle can overlap two mutually non-overlapping activiti
 The reason both criteria fail can be found in the exchange argument of Section 6.1. For the exchange to hold, the activity chosen by the greedy algorithm must not finish later than the first activity of the optimal solution ($`f_1 \le f_k`$). Neither the activity that starts first nor the shortest activity guarantees this inequality, so putting it in place of the first activity of an optimal solution can create an overlap with the next activity.
 
 > **Note:** Even with start times, reversing the direction gives an optimal solution. The strategy that selects the activity that starts last and accepts only activities that end before the selected activity starts is the same as the finish-time greedy algorithm on a reversed time axis, so it gives an optimal solution (Exercise 16.1-2 of the textbook). Exercise 16.1-3 of the textbook asks for counter-examples showing that, in addition to the duration and start-time criteria, the criterion of selecting the activity that overlaps the fewest remaining activities does not guarantee an optimal solution either.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Half-open interval | A reservation [s, f) includes its start time and excludes its finish time, so the next reservation may start at the moment the previous one ends without overlap. |
-| Activity-selection problem | It asks for a largest subset consisting only of mutually compatible activities, and a brute force search must examine $2^n$ subsets. |
-| Finish-time greedy algorithm | It sorts by finish time in ascending order and selects each reservation with `start >= last_end`, and its time complexity is $`O(n \log n)`$, dominated by sorting. |
-| Comparing only with last_end | Since reservations are selected in finish-time order, comparing with the single finish time of the most recently selected reservation decides the overlap exactly. |
-| Initial value -1 | It means "no reservation selected yet" only under the assumption that every start time is -1 or larger, and it wrongly rejects a negative start time. |
-| Step-by-step trace | Each iteration records the decision, the reservation, and the comparison, so the position in `trace` is the step number. |
-| Proof of optimality | It is proved by the exchange argument that puts the earliest-finishing activity in place of the first activity of an optimal solution (greedy-choice property) and by the optimal substructure that the remaining problem has the same form. |
-| Other sorting criteria | Ascending start time and ascending duration have counter-examples and do not guarantee an optimal solution, while the strategy that selects the activity that starts last first is optimal. |
-| Timeline display | Bars are placed in exact proportion on the range 8-24, but the tick numbers are rounded approximations of positions that divide 16 hours into 12 parts. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Compatibility:** Are the reservations [1, 4) and [4, 6) compatible? Answer with reference to the selection condition `act["start"] >= last_end` of this app.
-
-   <details>
-   <summary>Answer</summary>
-
-   Yes. The half-open interval [1, 4) does not include 4, so it shares no moment with [4, 6). The compatibility condition $`f_i \le s_j`$ holds as 4 ≤ 4, and the condition of the app is also true as `4 >= 4`, so both reservations are selected. Writing the condition with `>` would treat touching reservations as overlapping.
-
-   </details>
-
-2. **Trace:** Apply the finish-time greedy algorithm to the reservations A = [2, 5), B = [1, 3), C = [4, 7), D = [6, 8), and E = [3, 9). Write the order of examination, the decision at each step, and the selected reservations.
-
-   <details>
-   <summary>Answer</summary>
-
-   The finish-time order is B (3), A (5), C (7), D (8), E (9). B is selected with `start=1 >= last_end=-1`, and `last_end` becomes 3. A is rejected with `start=2 < last_end=3`. C is selected with `start=4 >= last_end=3`, and `last_end` becomes 7. D is rejected with `start=6 < last_end=7`, and E with `start=3 < last_end=7`. The selected reservations are B and C, two in total, and no larger selection is possible.
-
-   </details>
-
-3. **Number of comparisons:** Explain why it is enough to compare a new reservation only with `last_end` rather than with every reservation selected so far.
-
-   <details>
-   <summary>Answer</summary>
-
-   Since reservations are selected in finish-time order, every reservation already selected ends by `last_end`. If the start time of the new reservation is at least `last_end`, it is compatible with all selected reservations. If its start time is less than `last_end`, the new reservation ends at or after `last_end` because of the sorted order, so it overlaps the most recently selected reservation. Therefore one comparison decides exactly, and the loop takes $O(n)$ time.
-
-   </details>
-
-4. **Changing the condition:** If the condition on line 25 is changed to `act["start"] > last_end` and applied to the 15 samples of Section 5.2, how many reservations are selected? Does this result mean the original selection is not optimal?
-
-   <details>
-   <summary>Answer</summary>
-
-   Five are selected: Event_10 [9, 11), Event_11 [12, 13), Event_8 [14, 16), Event_6 [17, 18), and Event_15 [19, 21). The reason is that reservations whose end and start touch are also treated as overlapping. This solves a different problem in which intervals are closed intervals [s, f], and in that problem five is optimal. In the problem of this assignment, which uses half-open intervals, the maximum is six, so `>=` is correct.
-
-   </details>
-
-5. **Counter-example:** Give an example in which the greedy algorithm that selects the shortest activity first misses the optimal solution, and explain why the exchange argument of Section 6.1 does not hold for this criterion.
-
-   <details>
-   <summary>Answer</summary>
-
-   For [0, 4), [3, 6), and [5, 9), the duration greedy algorithm first selects [3, 6), of duration 3, which blocks the two activities on either side, so it selects only one, while the optimal solution is {[0, 4), [5, 9)}, with two. The exchange argument relies on the inequality $`f_1 \le f_k`$, which says that the activity chosen by the greedy algorithm finishes no later than the first activity of the optimal solution, but the shortest activity [3, 6) finishes later than the first activity [0, 4) of the optimal solution, so putting it in that place makes it overlap the next activity [5, 9).
-
-   </details>

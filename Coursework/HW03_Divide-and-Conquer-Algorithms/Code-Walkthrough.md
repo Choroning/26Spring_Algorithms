@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 4, 33
 
@@ -41,8 +41,6 @@
   - [10.1 From a Button Click to the Screen Update](#101-from-a-button-click-to-the-screen-update)
   - [10.2 Recursion Trace on Eight Points](#102-recursion-trace-on-eight-points)
 - [11. Complexity](#11-complexity)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -641,61 +639,3 @@ Running brute force on the same input yields the same pair at distance 3.162. Br
 *Table 4. Time complexity of each part of the code*
 
 The recursion depth of `_closest_dc` is about log₂ n, so even at the upper limit of 50,000 points the depth is around 16 and stays far below the recursion limit of Python. The space is O(n). The slices of line 48 shrink along the recursion path to sizes n/2, n/4, ..., which sum to O(n), and a strip is created only after both recursive calls finish, so it is alive in only one call at a time. Brute force dominates the time of one request, so the response slows down with more points not because of divide and conquer but because of brute force, which runs alongside it for comparison.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Roles of the files | `app.py` holds both algorithms and the three routes, and `index.html`, `app.js`, and `style.css` take care of the structure, behavior, and appearance of the page. |
-| Brute force function | The double loop in lines 20-31 computes the distance of every pair with i < j and keeps the first minimum pair through the strict inequality. |
-| Divide and conquer function | After a single sort in line 36, `_closest_dc` solves at most three points by brute force and otherwise splits in the middle and recurses. |
-| Strip check code | Lines 54-55 collect the points less than d from the dividing line in y order, and lines 57-64 compare only while the y difference is less than d, reducing d along the way. |
-| Timing and response | Each function is timed with `perf_counter`, the ratio is computed from the unrounded times, and the distances, pairs, times in milliseconds, and ratio are returned as JSON. |
-| Frontend flow | The browser holds the point set, disables the buttons during the computation, and redraws the canvas and fills the result table when the response arrives. |
-| Complexity | Divide and conquer is O(n log² n), brute force and the whole request are O(n²), the recursion depth is about log₂ n, and the space is O(n). |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Static file path:** How is `/static/style.css`, requested in line 7 of `index.html`, served even though `app.py` has no function for that path?
-
-   <details>
-   <summary>Answer</summary>
-
-   `Flask(__name__, static_folder="static")` in line 9 designates the `static/` folder as the folder of static files, and the URL path of the static files follows the folder name and becomes `/static`. Flask automatically answers requests for `/static/<file name>` with the files in that folder.
-
-   </details>
-
-2. **Pair at the same distance:** In the right call of Section 10.2, the distance 4.472 of (12,2) and (8,4) equals the d of that moment. Why does `best` not change after this comparison?
-
-   <details>
-   <summary>Answer</summary>
-
-   The condition `dd < d` in line 61 is a strict inequality, so lines 62-63 do not run when the distance equals d. Only a pair strictly closer than d changes the result.
-
-   </details>
-
-3. **Placeholder characters:** The result table in `index.html` contains placeholder characters instead of values. Why does the user never see them?
-
-   <details>
-   <summary>Answer</summary>
-
-   The result area in line 21 starts with the class `hidden`, and `.results.hidden` in lines 77-79 of `style.css` hides it with `display: none`. `app.js` removes `hidden` in line 87 only after it has filled the cells with real values in lines 82-86.
-
-   </details>
-
-4. **Request with one point:** What happens if a request with only one point is sent directly to `/closest-pair`? Why does this case not arise on the page?
-
-   <details>
-   <summary>Answer</summary>
-
-   Brute force returns `(inf, None)`, so `bf_pair[0]` in line 110 raises a `TypeError` and the server returns 500. On the page it does not arise, because `/generate` creates at least two points in line 82 and line 64 of `app.js` sends no request when there are fewer than two points.
-
-   </details>

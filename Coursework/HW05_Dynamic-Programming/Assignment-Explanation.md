@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 15
 
@@ -39,8 +39,6 @@
 - [6. The Report's Analysis Questions](#6-the-reports-analysis-questions)
   - [6.1 Time and Space Complexity of LCS](#61-time-and-space-complexity-of-lcs)
   - [6.2 Relation to git diff and Plagiarism Detection Services](#62-relation-to-git-diff-and-plagiarism-detection-services)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 - [References](#references)
 
 ---
@@ -486,64 +484,6 @@ The quadratic cost becomes the bottleneck for long inputs. Comparing two 100,000
 A plagiarism detection service such as Turnitin must compare one submission against billions of documents, so it cannot run a full DP against every document. The internals of commercial services are not public, but a widely known method for such large-scale plagiarism detection hashes the k-grams (k consecutive tokens) of a document into **fingerprints** and uses winnowing to select only some of them for storage in an index. The fingerprints of a new document are looked up in the index to shortlist the candidates that share many fingerprints, and detailed alignment runs only on those candidates. The plagiarism detection system MOSS uses winnowing [4]. The checker of this assignment corresponds to the final step, the detailed alignment, and the real cost of such services lies in the indexing step before it.
 
 > **Key Point:** LCS is the common principle behind diff and plagiarism detection. Real tools avoid the $\Theta(mn)$ cost by changing the unit of comparison to lines or tokens (git diff), by exploiting the similarity of the two inputs (Myers), or by narrowing down the candidates in advance (fingerprints and winnowing).
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:---------|
-| LCS | The longest among the sequences that are subsequences of both sequences, and it need not be unique. |
-| The LCS recurrence | If the last characters are equal, add 1 to the diagonal value; otherwise take the larger of the values above and to the left. |
-| Bottom-up DP | Fills an $(m+1) \times (n+1)$ table from the smallest prefixes, with both time and space $\Theta(mn)$. |
-| Backtracking | Starts from the bottom-right cell and moves diagonally on a match and otherwise to the larger neighbor, and the LCS recovered can depend on the rule used for ties. |
-| Character-level diff | A diagonal move is a match, an upward move a removal, and a leftward move an addition, and using an LCS as the matches gives the shortest diff. |
-| Similarity score | The percentage of the LCS length over the length of the longer text, which is 100 only when the two texts are identical. |
-| Real tools | git diff solves a line-level LCS with Myers' algorithm, and large-scale plagiarism detection narrows down candidates with fingerprints and winnowing before a detailed comparison. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Backtracking rule:** For A = `CA` and B = `AC`, find the LCS string that `backtrack_lcs` returns and the character that `generate_diff` marks as matched.
-
-   <details>
-   <summary>Answer</summary>
-
-   The bottom-right value of the DP table is 1; at that cell the two characters A and C differ, and the cells above and to the left are both 1. `backtrack_lcs` goes up on ties, so it drops A's `A`, moves to cell (1, 2), finds that `C` and `C` match, and returns the LCS `C`. `generate_diff` goes left on ties, so it records B's `C` as added, moves to cell (2, 1), records `A` and `A` as a match, and finally records A's `C` as removed. The diff is therefore `C` removed, `A` matched, `C` added, and the matched character is `A`. The two results are different LCSs of the same length.
-
-   </details>
-
-2. **Similarity:** With A = `abcd`, find the similarity score for B = `abxd` and for B = `ab`. What problem arises if the length of the shorter side is used as the denominator?
-
-   <details>
-   <summary>Answer</summary>
-
-   The LCS of `abcd` and `abxd` is `abd` with length 3, so the score is 3 / 4 × 100 = 75%. The LCS of `abcd` and `ab` is `ab` with length 2, so the score is 2 / 4 × 100 = 50%. With the shorter length as the denominator, `ab` would score 2 / 2 × 100 = 100%, and a short document that only equals the beginning of a long document would be judged identical to it.
-
-   </details>
-
-3. **Space optimization:** When only the LCS length is needed, keeping only two rows reduces the space to $\Theta(\min(m, n))$. Why can this solution not use that method as it stands?
-
-   <details>
-   <summary>Answer</summary>
-
-   Because `backtrack_lcs` and `generate_diff` walk the table backward from the bottom-right cell toward the top-left, comparing the values above and to the left of each cell. If only two rows are kept, backtracking needs values from rows already discarded and cannot be done. Recovering the LCS itself in linear space requires adding divide and conquer, as in Hirschberg's algorithm.
-
-   </details>
-
-4. **Length of the diff:** Using the LCS, find the length of the shortest edit script (insertions and deletions only) that turns ALGORITHM into ALTRUISTIC.
-
-   <details>
-   <summary>Answer</summary>
-
-   The LCS length is 5, so it is $9 + 10 - 2 \times 5 = 9$. Delete the 4 characters G, O, H, M of A that are not in the LCS and insert the 5 characters T, U, S, I, C of B that are not in the LCS. The diff in Section 5.2 consists of exactly these 4 removals and 5 additions.
-
-   </details>
 
 ---
 
