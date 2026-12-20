@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 22, 24, 25
 
@@ -423,17 +423,7 @@ In practice the two matrices $D^{(k-1)}$ and $D^{(k)}$ can be collapsed into a s
 
 ### 3.5 Worked Example: k = 0, 1, 2, 3
 
-**$D^{(0)} = W$** (direct edges only, no intermediate vertices):
-
-|       | 1   | 2   | 3   | 4   | 5   |
-|-------|-----|-----|-----|-----|-----|
-| **1** | 0   | 3   | 8   | ∞   | -4  |
-| **2** | ∞   | 0   | ∞   | 1   | 7   |
-| **3** | ∞   | 4   | 0   | ∞   | ∞   |
-| **4** | 2   | ∞   | -5  | 0   | ∞   |
-| **5** | ∞   | ∞   | ∞   | 6   | 0   |
-
-*Table 7. Distance matrix $`D^{(0)}`$ with no intermediate vertices*
+**$D^{(0)} = W$** is the distance matrix that uses direct edges only, with no intermediate vertices, and it equals the input matrix in Table 6.
 
 **$D^{(1)}$: allow vertex 1 as an intermediate.** $`d_{ij}^{(1)} = \min\{d_{ij}^{(0)},\, d_{i1}^{(0)} + d_{1j}^{(0)}\}`$.
 
@@ -448,36 +438,9 @@ In practice the two matrices $D^{(k-1)}$ and $D^{(k)}$ can be collapsed into a s
 | **4** | 2   | **5** | -5  | 0   | **-2** |
 | **5** | ∞   | ∞     | ∞   | 6   | 0      |
 
-*Table 8. Distance matrix $`D^{(1)}`$ with vertex 1 allowed as an intermediate*
+*Table 7. Distance matrix $`D^{(1)}`$ with vertex 1 allowed as an intermediate*
 
-**$D^{(2)}$: allow {1, 2} as intermediates.** $`d_{ij}^{(2)} = \min\{d_{ij}^{(1)},\, d_{i2}^{(1)} + d_{2j}^{(1)}\}`$.
-
-- $`d_{14}^{(2)} = \min\{\infty,\, 3 + 1\} = \mathbf{4}`$
-- $`d_{34}^{(2)} = \min\{\infty,\, 4 + 1\} = \mathbf{5}`$
-
-|       | 1   | 2   | 3   | 4     | 5      |
-|-------|-----|-----|-----|-------|--------|
-| **1** | 0   | 3   | 8   | **4** | -4     |
-| **2** | ∞   | 0   | ∞   | 1     | 7      |
-| **3** | ∞   | 4   | 0   | **5** | **11** |
-| **4** | 2   | 5   | -5  | 0     | -2     |
-| **5** | ∞   | ∞   | ∞   | 6     | 0      |
-
-*Table 9. Distance matrix $`D^{(2)}`$ with {1, 2} allowed as intermediates*
-
-**$D^{(3)}$: allow {1, 2, 3} as intermediates.** $`d_{ij}^{(3)} = \min\{d_{ij}^{(2)},\, d_{i3}^{(2)} + d_{3j}^{(2)}\}`$.
-
-- $`d_{42}^{(3)} = \min\{5,\, (-5) + 4\} = \mathbf{-1}`$
-
-|       | 1   | 2      | 3   | 4   | 5   |
-|-------|-----|--------|-----|-----|-----|
-| **1** | 0   | 3      | 8   | 4   | -4  |
-| **2** | ∞   | 0      | ∞   | 1   | 7   |
-| **3** | ∞   | 4      | 0   | 5   | 11  |
-| **4** | 2   | **-1** | -5  | 0   | -2  |
-| **5** | ∞   | ∞      | ∞   | 6   | 0   |
-
-*Table 10. Distance matrix $`D^{(3)}`$ with {1, 2, 3} allowed as intermediates*
+**$D^{(2)}$ and $D^{(3)}$ are obtained the same way.** At $k = 2$, three entries that pass through vertex 2 change, $`d_{14}^{(2)} = \min\{\infty,\, 3 + 1\} = 4`$, $`d_{34}^{(2)} = \min\{\infty,\, 4 + 1\} = 5`$, and $`d_{35}^{(2)} = \min\{\infty,\, 4 + 7\} = 11`$, and at $k = 3$ only $`d_{42}^{(3)} = \min\{5,\, (-5) + 4\} = -1`$ changes. All other entries are as in Table 7.
 
 > **Note:** **In-place computation is safe.** As noted in Section 3.4, at iteration $k$ the only entries read are $d_{ik}$ and $d_{kj}$, those in row $k$ and column $k$. But $d_{kk}^{(k)} = d_{kk}^{(k-1)} = 0$ (no negative cycle), so $d_{ik}^{(k)} = d_{ik}^{(k-1)}$ and $d_{kj}^{(k)} = d_{kj}^{(k-1)}$: row $k$ and column $k$ are *unchanged* by the $k$-th pass. Overwriting $d_{ij}$ in place therefore reads the same values whether or not it has already been updated in the same pass, so a single matrix suffices. Re-running the $D^{(0)} \to D^{(5)}$ example with one in-place array reproduces the matrix in Section 3.6 exactly.
 
@@ -493,7 +456,7 @@ After computing $D^{(4)}$ and $D^{(5)}$, the **all-pairs shortest distances** ar
 | **4** | 2   | -1  | -5  | 0   | -2  |
 | **5** | 8   | 5   | 1   | 6   | 0   |
 
-*Table 11. Final distance matrix $`D^{(5)}`$ with all-pairs shortest distances*
+*Table 8. Final distance matrix $`D^{(5)}`$ with all-pairs shortest distances*
 
 **Path reconstruction example:** reconstruct the shortest path $1 \to 2$, whose cost is 1.
 
@@ -607,7 +570,7 @@ Source $= v_0$, processed in topological order $v_0, v_1, v_4, v_2, v_3, v_5$:
 | (e)  | $v_3$   | 0        | -5       | -3       | 0        | -4       | **-1**   |
 | (f)  | $v_5$   | 0        | -5       | -3       | 0        | -4       | -1       |
 
-*Table 12. Distance estimates per step of DAG shortest paths in topological order*
+*Table 9. Distance estimates per step of DAG shortest paths in topological order*
 
 Each vertex is processed exactly once; every outgoing edge is relaxed exactly once. The bolded $d$-values mark each relaxation that improved a distance. At step (c), relaxing $v_4 \to v_2$ gives $-4 + 6 = 2 > -3$, so $d[v_2]$ does not change. Note that $d[v_5]$ is first set to $1$ via $v_2 \to v_5$ at step (d), then improved to $-1$ via $v_3 \to v_5$ at step (e); the topological order guarantees both contributors ($`v_2, v_3`$) are processed before $v_5$.
 
@@ -630,7 +593,7 @@ The next figure shows a different graph: the constraint graph the textbook uses 
 | **DAG-ShortestPath**| single-source (DAG)  | Yes          | $\Theta(V + E)$      | Topological order |
 | **Floyd-Warshall**  | all-pairs            | Yes          | $\Theta(V^3)$        | Dynamic Programming |
 
-*Table 13. Problem type, negative-weight support, time, and technique of shortest-path algorithms*
+*Table 10. Problem type, negative-weight support, time, and technique of shortest-path algorithms*
 
 **Decision flow:**
 1. **If the graph is a DAG:** Use DAG-ShortestPath (linear time, accepts negative weights).

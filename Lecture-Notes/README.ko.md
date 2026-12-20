@@ -2,7 +2,9 @@
 
 [레포지토리 안내](../README.ko.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-12-20
+
+## 강의 단원
 
 | 단원 | 주제 | 문서 |
 |:-----|:-----|:-----|
@@ -18,3 +20,11 @@
 | [12주차 그래프 알고리즘 II](Week12_Graph-Algorithms-II/) | 최단 경로의 최적 부분 구조와 이완, Dijkstra 알고리즘, Bellman-Ford 알고리즘, Floyd-Warshall 알고리즘, DAG 최단 경로, 강결합 요소와 Kosaraju 알고리즘, 힙과 지연 삭제를 쓰는 Dijkstra와 Bellman-Ford의 구현, 음수 가중치에서의 Dijkstra, 캠퍼스 지도의 경로 찾기 | [강의 노트](Week12_Graph-Algorithms-II/Concepts_Lecture.ko.md), [실습 노트](Week12_Graph-Algorithms-II/Concepts_Lab.ko.md) |
 | [13주차 NP-완비성과 근사 알고리즘](Week13_NP-Completeness-and-Approximation-Algorithms/) | 문제의 복잡도 분류, 결정 문제와 최적화 문제, 클래스 P와 NP, 다항 시간 환원, NP-난해와 NP-완비, NP-완비성 증명, NP-완비 문제의 실전 대처와 근사 알고리즘 개요 | [강의 노트](Week13_NP-Completeness-and-Approximation-Algorithms/Concepts_Lecture.ko.md) |
 | [14주차 근사 알고리즘](Week14_Approximation-Algorithms/) | 근사 비율과 간접 최적해 기법, TSP의 MST 기반 2-근사, 정점 덮개의 극대 매칭 2-근사, Bin Packing의 네 가지 그리디 휴리스틱, 작업 스케줄링의 2-근사, k-군집화의 Farthest-First 2-근사 | [강의 노트](Week14_Approximation-Algorithms/Concepts_Lecture.ko.md) |
+
+## 보충 단원
+
+수업에서 다루지 않은 주제를 보충한 단원입니다. 26장은 교재 26장의 최대 유량과 이분 매칭에 교재 4판 25.2절의 안정 매칭을 더해 다룹니다.
+
+| 단원 | 주제 | 문서 |
+|:-----|:-----|:-----|
+| [26장 최대 유량과 매칭](Ch26_Maximum-Flow-and-Matching/) | 유량 네트워크와 유량, 역평행 간선과 슈퍼소스, 슈퍼싱크, 잔여 네트워크와 증가 경로, Ford-Fulkerson 방법과 유량의 취소, 컷의 순 유량과 용량, 최대 유량 최소 컷 정리와 최소 컷 찾기, Ford-Fulkerson 방법의 실행 시간, Edmonds-Karp 알고리즘과 그 분석, push-relabel 방법과 최근의 거의 선형 시간 알고리즘, 최대 이분 매칭의 유량 환원과 정수성 정리, 안정 매칭과 차단 쌍, Gale-Shapley 알고리즘과 제안하는 쪽의 최적성, Edmonds-Karp 알고리즘, 이분 매칭, Gale-Shapley 알고리즘의 Python 구현 | [강의 노트](Ch26_Maximum-Flow-and-Matching/Concepts_Lecture.ko.md) |

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. AI 코딩 에이전트(Gemini CLI, Claude Code, Codex CLI, GitHub Copilot CLI 중 하나 이상)를 설치하고 실행할 수 있다
@@ -85,17 +85,17 @@ flowchart LR
 
 ### 2.1 사용 가능한 에이전트
 
-| 에이전트 | 가격 | 개발사 | 특징 |
-|:---------|:-----|:-------|:-----|
-| **Gemini CLI** | 무료 (1일 1,000회) | Google | 좋은 기본 선택 |
-| **Claude Code** | 유료 | Anthropic | 강력한 멀티 파일 추론 |
-| **Codex CLI** | 유료 | OpenAI | 오픈소스 CLI |
+| 에이전트 | 개발사 | 특징 |
+|:---------|:-------|:-----|
+| **Gemini CLI** | Google | Gemini 모델을 쓰는 Google의 에이전트 |
+| **Claude Code** | Anthropic | 강력한 멀티 파일 추론 |
+| **Codex CLI** | OpenAI | 오픈소스 CLI |
 
-*표 2. 주요 코딩 에이전트의 가격, 개발사, 특징*
+*표 2. 주요 코딩 에이전트의 개발사와 특징*
 
 이 밖에 **OpenCode**는 오픈소스 하네스(harness)로, 오픈소스 LLM을 포함한 여러 제공자의 모델을 사용할 수 있다.
 
-특별한 선호가 없다면 **Gemini CLI** 설치를 권장한다. 무료이며 설정이 간편하기 때문이다.
+세 도구는 모두 계정이나 API 키로 인증해야 쓸 수 있으며, 이용 조건과 가격은 자주 바뀌므로 설치 전에 각 도구의 공식 문서에서 확인한다. 2026년 12월 기준으로 Claude Code는 Pro 이상의 유료 플랜이나 Console 계정이 필요하고 [1], Codex CLI는 ChatGPT Plus 이상의 유료 플랜이나 API 키로 쓴다 [2]. Gemini CLI는 2026-06-18부터 개인의 무료 이용과 Google AI Pro, Ultra 플랜의 이용이 Antigravity CLI로 옮겨 가, Gemini Code Assist Standard, Enterprise를 쓰는 조직과 유료 API 키 사용자를 위한 도구가 되었다 [3], [4].
 
 ---
 
@@ -103,14 +103,14 @@ flowchart LR
 
 ## 3. 작업 1: 코딩 에이전트 설치
 
-공식 문서를 참고하여 최소 하나의 코딩 에이전트를 설치한다. Gemini CLI와 Claude Code는 Node.js의 패키지 관리자 `npm`으로 시스템 전역(`-g`, global)에 설치하므로, 먼저 https://nodejs.org 에서 Node.js의 LTS 버전을 설치해 두어야 한다.
+공식 문서를 참고하여 최소 하나의 코딩 에이전트를 설치한다. 설치 방법도 도구마다 다르고 자주 바뀌므로 각 공식 문서가 안내하는 현재 방법을 따른다. 2026년 12월 기준으로 Claude Code의 권장 방식은 네이티브 설치 스크립트(아래 첫 줄은 macOS, Linux, WSL용이고 Windows용 명령은 공식 문서에 있다)이며, Node.js 18 이상에서 `npm`으로 설치하는 방법은 대안이다 [1]. Gemini CLI는 Node.js의 패키지 관리자 `npm`으로 시스템 전역(`-g`, global)에 설치하거나 Homebrew로 설치한다 [3].
 
 ```bash
-npm install -g @google/gemini-cli          # Gemini CLI (Free)
-npm install -g @anthropic-ai/claude-code    # Claude Code (Paid)
+curl -fsSL https://claude.ai/install.sh | bash  # Claude Code
+npm install -g @google/gemini-cli               # Gemini CLI
 ```
 
-설치한 뒤에는 `gemini --version`이나 `claude --version`으로 CLI가 오류 없이 실행되는지, 계정 인증(Gemini는 Google 계정, Claude는 Anthropic 계정)이 되는지, `"What is 2 + 2?"` 같은 간단한 프롬프트에 응답하는지 확인한다.
+설치한 뒤에는 `gemini --version`이나 `claude --version`으로 CLI가 오류 없이 실행되는지, 계정 인증(Gemini는 Google 계정이나 API 키, Claude는 Anthropic 계정)이 되는지, `"What is 2 + 2?"` 같은 간단한 프롬프트에 응답하는지 확인한다.
 
 ---
 
@@ -162,7 +162,7 @@ Shall I proceed?
 **대상 저장소 선택:**
 
 - 본인의 프로젝트나 공개 저장소를 사용한다. 예를 들면 다음과 같다.
-  - `https://github.com/code-yeongyu/oh-my-opencode`
+  - `https://github.com/code-yeongyu/oh-my-openagent`
 
 **프롬프트 예시:**
 
@@ -205,15 +205,16 @@ Shall I proceed?
 > **참고:** **기본 bash 스크립트.** Ralph 루프의 기본 형태는 다음과 같다.
 > ```bash
 > while true; do
->   gemini "Read PROGRESS.md, pick one incomplete item, and implement it"
+>   gemini -p \
+>     "Read PROGRESS.md, pick one incomplete item, and implement it"
 >   git add -A && git commit -m "auto: progress update"
 > done
 > ```
-> 핵심은 (1) `while true`로 무한 반복하고, (2) 매 반복에서 에이전트가 파일 시스템(PROGRESS.md)을 읽어 현재 상태를 파악하며, (3) 결과를 git으로 저장하여 다음 반복에서도 이전 작업을 이어갈 수 있다는 것이다.
+> 핵심은 (1) `while true`로 무한 반복하고, (2) 매 반복에서 에이전트가 파일 시스템(PROGRESS.md)을 읽어 현재 상태를 파악하며, (3) 결과를 git으로 저장하여 다음 반복에서도 이전 작업을 이어갈 수 있다는 것이다. `-p`는 대화형 화면을 열지 않고 프롬프트 하나를 실행한 뒤 끝내는 비대화형 실행 옵션으로, 이것이 없으면 터미널에서 대화형 세션이 열려 루프가 다음 반복으로 넘어가지 않는다 [5].
 
 ### 6.2 Ralphton 해커톤 사례
 
-한국 최초의 **Ralphton** 해커톤에서는 참가자 13명이 첫날 하네스를 구성한 뒤 AI 에이전트에게 **밤새 자율적으로 코딩**을 시키고, 다음 날 아침 결과를 검토하였다 [1].
+한국 최초의 **Ralphton** 해커톤에서는 참가자 13명이 첫날 하네스를 구성한 뒤 AI 에이전트에게 **밤새 자율적으로 코딩**을 시키고, 다음 날 아침 결과를 검토하였다 [6].
 
 ![그림 3. OpenClaw 로고](../../images/Week01_OpenClaw-Lobster.png)
 
@@ -237,9 +238,9 @@ flowchart LR
 
 *그림 4. 프롬프트, 컨텍스트, 하네스 엔지니어링으로 이어지는 진화*
 
-> **참고:** 여기서 주목할 통계는 코드의 70%가 테스트 코드라는 점이다. AI 에이전트가 자율적으로 작업할 때 테스트 코드는 검증 기준의 역할을 한다. 테스트가 통과하면 올바른 코드라고 판단하고, 실패하면 수정을 반복한다. **AI가 스스로 검증할 수 있는 구조**를 만드는 것이 하네스 엔지니어링의 핵심이다.
+여기서 주목할 통계는 코드의 70%가 테스트 코드라는 점이다. AI 에이전트가 자율적으로 작업할 때 테스트 코드는 검증 기준의 역할을 한다. 테스트가 통과하면 올바른 코드라고 판단하고, 실패하면 수정을 반복한다. **AI가 스스로 검증할 수 있는 구조**를 만드는 것이 하네스 엔지니어링의 핵심이다.
 
-> **참고:** 세 단계의 차이는 다음과 같다 [1].
+> **참고:** 세 단계의 차이는 다음과 같다 [6].
 > - **프롬프트 엔지니어링:** 무엇을 말할지를 다루며, 좋은 질문과 지시를 작성하는 기술이다.
 > - **컨텍스트 엔지니어링:** 무엇을 제공할지를 다루며, 에이전트에게 적절한 파일, 문서, 예시를 제공하여 맥락을 갖추게 하는 기술이다.
 > - **하네스 엔지니어링:** 어떻게 검증할지를 다루며, 테스트나 루브릭처럼 AI가 스스로 결과를 판단할 수 있는 자동 검증 구조를 설계하는 기술이다.
@@ -297,10 +298,10 @@ Result: 8/8, all criteria met.
 
 *표 4. 정렬 벤치마크의 예상 파일 구성*
 
-> **참고:** 벤치마크가 비교하는 세 정렬 방법은 다음과 같으며, 각 알고리즘의 동작과 복잡도 분석은 3주차에서 자세히 다룬다.
-> - **버블 정렬(Bubble Sort):** 인접한 두 원소를 비교하고 교환하며 정렬한다. O(n²)이다. 구현이 가장 간단하지만 세 방법 중 가장 느리다.
-> - **병합 정렬(Merge Sort):** 배열을 반으로 나누고, 각각 정렬한 후 합친다. O(n log n)이다. 분할 정복의 대표적 예시이다.
-> - **Python 내장 정렬:** Timsort라는 알고리즘을 사용하며, 병합 정렬과 삽입 정렬을 결합한 하이브리드이다. O(n log n)이다. 세 방법 중 실제로 가장 빠르다.
+벤치마크가 비교하는 세 정렬 방법은 다음과 같으며, 각 알고리즘의 동작과 복잡도 분석은 3주차에서 자세히 다룬다.
+- **버블 정렬(Bubble Sort):** 인접한 두 원소를 비교하고 교환하며 정렬한다. O(n²)이다. 구현이 가장 간단하지만 세 방법 중 가장 느리다.
+- **병합 정렬(Merge Sort):** 배열을 반으로 나누고, 각각 정렬한 후 합친다. O(n log n)이다. 분할 정복의 대표적 예시이다.
+- **Python 내장 정렬:** Timsort라는 알고리즘을 사용하며, 병합 정렬과 삽입 정렬을 결합한 하이브리드이다. O(n log n)이다. 세 방법 중 실제로 가장 빠르다.
 
 ### 7.1 관찰할 점
 
@@ -337,8 +338,8 @@ Result: 8/8, all criteria met.
 |:-----|:---------|
 | 코딩 에이전트 | 파일 시스템에 직접 접근하여 코드를 읽고, 실행하고, 수정하는 AI 기반 CLI 도구이다. |
 | 동작 흐름 | 읽기(Read), 계획(Plan), 실행(Act), 검증(Verify)을 반복한다. |
-| 에이전트 선택 | Gemini CLI(무료, 권장), Claude Code(유료, 멀티 파일 추론), Codex CLI(유료, 오픈소스) 중에서 고른다. |
-| 작업 1: 설치 | `npm install -g`로 설치하고 Node.js가 필요하며, 인증과 간단한 프롬프트로 동작을 확인한다. |
+| 에이전트 선택 | Gemini CLI, Claude Code(멀티 파일 추론), Codex CLI(오픈소스) 중에서 고르며, 이용 조건과 가격은 자주 바뀌므로 공식 문서에서 확인한다. |
+| 작업 1: 설치 | 공식 문서의 현재 방법(Claude Code는 네이티브 설치 스크립트, Gemini CLI는 `npm`이나 Homebrew)으로 설치하고, 인증과 간단한 프롬프트로 동작을 확인한다. |
 | 작업 2: 파일 정리 | 에이전트에게 실제 작업을 맡기되, 실행 전에 계획을 보여 달라고 요청하는 것이 핵심이다. |
 | 작업 3: 문서화 | 에이전트로 README.md를 생성한 뒤 정확성과 완전성을 직접 평가한다. |
 | 작업 4: Ralph 기법 | bash 루프로 에이전트를 반복 실행하고 파일 기반 메모리로 상태를 유지하며, 지속적 반복이 1회성 프롬프트보다 효과적이다. |
@@ -386,4 +387,9 @@ Result: 8/8, all criteria met.
 
 ## 참고 문헌
 
-1. 장동욱, "한국 최초 랄프톤 후기 : 하네스 엔지니어링 시대," *Substack*, Mar. 2026. https://briandwjang.substack.com/p/8d3
+1. Anthropic, "Advanced setup," *Claude Code Docs*, 2026. https://code.claude.com/docs/en/setup
+2. OpenAI, "Codex CLI," *GitHub*, 2026. https://github.com/openai/codex
+3. Google, "Gemini CLI," *GitHub*, 2026. https://github.com/google-gemini/gemini-cli
+4. D. Lyalin and T. Mullen, "An important update: Transitioning Gemini CLI to Antigravity CLI," *Google Developers Blog*, May 2026. https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+5. Google, "CLI reference," *Gemini CLI Documentation*, 2026. https://www.geminicli.com/docs/cli/cli-reference
+6. 장동욱, "한국 최초 랄프톤 후기 : 하네스 엔지니어링 시대," *Substack*, Mar. 2026. https://briandwjang.substack.com/p/8d3

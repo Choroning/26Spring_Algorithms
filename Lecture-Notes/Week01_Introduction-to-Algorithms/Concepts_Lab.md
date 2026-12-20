@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Install and run at least one AI coding agent (Gemini CLI, Claude Code, Codex CLI, or GitHub Copilot CLI)
@@ -85,17 +85,17 @@ flowchart LR
 
 ### 2.1 Available Agents
 
-| Agent | Price | Developer | Features |
-|:------|:------|:----------|:---------|
-| **Gemini CLI** | Free (1,000/day) | Google | Good default choice |
-| **Claude Code** | Paid | Anthropic | Powerful multi-file reasoning |
-| **Codex CLI** | Paid | OpenAI | Open-source CLI |
+| Agent | Developer | Features |
+|:------|:----------|:---------|
+| **Gemini CLI** | Google | Google's agent built on Gemini models |
+| **Claude Code** | Anthropic | Powerful multi-file reasoning |
+| **Codex CLI** | OpenAI | Open-source CLI |
 
-*Table 2. Price, developer, and features of the main coding agents*
+*Table 2. Developer and features of the main coding agents*
 
 Another option is **OpenCode**, an open-source harness that can use models from many providers, including open-source LLMs.
 
-If you have no particular preference, **Gemini CLI** is recommended because it is free and easy to set up.
+All three tools require authentication with an account or an API key, and since their terms of use and prices change often, check each tool's official documentation before installing. As of December 2026, Claude Code requires a paid plan at Pro or above or a Console account [1], and Codex CLI is used with a paid ChatGPT plan at Plus or above or an API key [2]. For Gemini CLI, free individual access and use through the Google AI Pro and Ultra plans moved to Antigravity CLI on 2026-06-18, so it has become a tool for organizations using Gemini Code Assist Standard or Enterprise and for users of paid API keys [3], [4].
 
 ---
 
@@ -103,14 +103,14 @@ If you have no particular preference, **Gemini CLI** is recommended because it i
 
 ## 3. Task 1: Install a Coding Agent
 
-Refer to the official documentation and install at least one coding agent. Gemini CLI and Claude Code are installed system-wide (`-g`, global) with `npm`, the package manager of Node.js, so the LTS version of Node.js must first be installed from https://nodejs.org.
+Refer to the official documentation and install at least one coding agent. Installation methods also differ by tool and change often, so follow the current method given in each official documentation. As of December 2026, the recommended way to install Claude Code is the native install script (the first line below is for macOS, Linux, and WSL, and the Windows command is in the official documentation), and installing with `npm` on Node.js 18 or later is an alternative [1]. Gemini CLI is installed system-wide (`-g`, global) with `npm`, the package manager of Node.js, or with Homebrew [3].
 
 ```bash
-npm install -g @google/gemini-cli          # Gemini CLI (Free)
-npm install -g @anthropic-ai/claude-code    # Claude Code (Paid)
+curl -fsSL https://claude.ai/install.sh | bash  # Claude Code
+npm install -g @google/gemini-cli               # Gemini CLI
 ```
 
-After installation, check with `gemini --version` or `claude --version` that the CLI runs without errors, that the account can be authenticated (Gemini uses a Google account, Claude uses an Anthropic account), and that it responds to a simple prompt such as `"What is 2 + 2?"`.
+After installation, check with `gemini --version` or `claude --version` that the CLI runs without errors, that the account can be authenticated (Gemini uses a Google account or an API key, Claude uses an Anthropic account), and that it responds to a simple prompt such as `"What is 2 + 2?"`.
 
 ---
 
@@ -162,7 +162,7 @@ Use the agent to **generate a README.md** for an existing codebase.
 **Choose a Target Repository:**
 
 - Use your own project or a public repository, for example:
-  - `https://github.com/code-yeongyu/oh-my-opencode`
+  - `https://github.com/code-yeongyu/oh-my-openagent`
 
 **Example Prompt:**
 
@@ -205,15 +205,16 @@ The **Ralph technique** is a **bash script loop** created by Geoffrey Huntley, n
 > **Note:** **The basic bash script.** The basic form of the Ralph loop is as follows.
 > ```bash
 > while true; do
->   gemini "Read PROGRESS.md, pick one incomplete item, and implement it"
+>   gemini -p \
+>     "Read PROGRESS.md, pick one incomplete item, and implement it"
 >   git add -A && git commit -m "auto: progress update"
 > done
 > ```
-> The key points are (1) `while true` for infinite iteration, (2) in each iteration the agent reads the file system (PROGRESS.md) to assess the current state, and (3) results are saved via git so subsequent iterations can continue from where the previous one left off.
+> The key points are (1) `while true` for infinite iteration, (2) in each iteration the agent reads the file system (PROGRESS.md) to assess the current state, and (3) results are saved via git so subsequent iterations can continue from where the previous one left off. `-p` is the non-interactive option that runs one prompt and exits without opening the interactive screen; without it, an interactive session opens in the terminal and the loop does not move on to the next iteration [5].
 
 ### 6.2 The Ralphton Hackathon
 
-At Korea's first **Ralphton** hackathon, 13 participants set up their harnesses on the first day, had AI agents **code autonomously overnight**, and reviewed the results the next morning [1].
+At Korea's first **Ralphton** hackathon, 13 participants set up their harnesses on the first day, had AI agents **code autonomously overnight**, and reviewed the results the next morning [6].
 
 ![Figure 3. OpenClaw logo](../../images/Week01_OpenClaw-Lobster.png)
 
@@ -237,9 +238,9 @@ flowchart LR
 
 *Figure 4. The evolution from prompt to context to harness engineering*
 
-> **Note:** The notable statistic here is that 70% of the code is test code. When AI agents work autonomously, test code serves as the verification criteria. If tests pass, the code is deemed correct; if they fail, the agent iterates on fixes. **Building a structure where the AI can verify its own output** is the essence of harness engineering.
+The notable statistic here is that 70% of the code is test code. When AI agents work autonomously, test code serves as the verification criteria. If tests pass, the code is deemed correct; if they fail, the agent iterates on fixes. **Building a structure where the AI can verify its own output** is the essence of harness engineering.
 
-> **Note:** The three stages differ as follows [1].
+> **Note:** The three stages differ as follows [6].
 > - **Prompt Engineering:** Deals with what to say; the art of writing good questions and instructions.
 > - **Context Engineering:** Deals with what to provide; the art of providing the agent with appropriate files, documents, and examples to establish context.
 > - **Harness Engineering:** Deals with how to verify; the art of designing automatic verification structures, such as tests and rubrics, so the AI can judge its own results.
@@ -297,10 +298,10 @@ Use the agent to create a **multi-file sorting benchmark**.
 
 *Table 4. Expected file layout of the sorting benchmark*
 
-> **Note:** The benchmark compares the following three sorting methods, and Week 3 covers how each algorithm works and analyzes its complexity in detail.
-> - **Bubble Sort:** Compares and swaps adjacent elements. O(n²). Simplest to implement but the slowest of the three.
-> - **Merge Sort:** Divides the array in half, sorts each half, then merges. O(n log n). A classic example of divide and conquer.
-> - **Python's built-in sort:** Uses the Timsort algorithm, a hybrid of merge sort and insertion sort. O(n log n). The fastest of the three in practice.
+The benchmark compares the following three sorting methods, and Week 3 covers how each algorithm works and analyzes its complexity in detail.
+- **Bubble Sort:** Compares and swaps adjacent elements. O(n²). Simplest to implement but the slowest of the three.
+- **Merge Sort:** Divides the array in half, sorts each half, then merges. O(n log n). A classic example of divide and conquer.
+- **Python's built-in sort:** Uses the Timsort algorithm, a hybrid of merge sort and insertion sort. O(n log n). The fastest of the three in practice.
 
 ### 7.1 What to Observe
 
@@ -337,8 +338,8 @@ The **Week 2 Lab** is a complexity analysis lab that compares an O(n²) solution
 |:--------|:-------------|
 | Coding Agents | They are AI-based CLI tools that directly access the file system to read, execute, and modify code. |
 | Workflow | The agent repeats Read, Plan, Act, and Verify. |
-| Agent Selection | You choose among Gemini CLI (free, recommended), Claude Code (paid, multi-file reasoning), and Codex CLI (paid, open-source). |
-| Task 1: Installation | You install with `npm install -g`, which requires Node.js, and verify with authentication and a simple prompt. |
+| Agent Selection | You choose among Gemini CLI, Claude Code (multi-file reasoning), and Codex CLI (open-source), and since terms of use and prices change often, you check the official documentation. |
+| Task 1: Installation | You install with the current method in the official documentation (the native install script for Claude Code, `npm` or Homebrew for Gemini CLI) and verify with authentication and a simple prompt. |
 | Task 2: File Organization | You delegate a real task to the agent, and requesting a plan before execution is key. |
 | Task 3: Documentation | You generate README.md with the agent, then personally evaluate it for accuracy and completeness. |
 | Task 4: Ralph Technique | It runs the agent in a bash loop and maintains state via file-based memory, and continuous iteration is more effective than a one-shot prompt. |
@@ -386,4 +387,9 @@ The **Week 2 Lab** is a complexity analysis lab that compares an O(n²) solution
 
 ## References
 
-1. 장동욱, "한국 최초 랄프톤 후기 : 하네스 엔지니어링 시대," *Substack*, Mar. 2026. https://briandwjang.substack.com/p/8d3
+1. Anthropic, "Advanced setup," *Claude Code Docs*, 2026. https://code.claude.com/docs/en/setup
+2. OpenAI, "Codex CLI," *GitHub*, 2026. https://github.com/openai/codex
+3. Google, "Gemini CLI," *GitHub*, 2026. https://github.com/google-gemini/gemini-cli
+4. D. Lyalin and T. Mullen, "An important update: Transitioning Gemini CLI to Antigravity CLI," *Google Developers Blog*, May 2026. https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+5. Google, "CLI reference," *Gemini CLI Documentation*, 2026. https://www.geminicli.com/docs/cli/cli-reference
+6. 장동욱, "한국 최초 랄프톤 후기 : 하네스 엔지니어링 시대," *Substack*, Mar. 2026. https://briandwjang.substack.com/p/8d3

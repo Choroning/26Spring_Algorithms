@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-20
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 4, 7, 9, 33
 
@@ -191,7 +191,7 @@ Here $\varepsilon$ is some positive constant ($`\varepsilon > 0`$) for which the
 
 *Figure 3. Recursion tree of T(n) = 3T(n/4) + cn²*
 
-> **Note:** **Regularity Condition for Case 3.** Case 3 also requires the *regularity condition*: for some constant $c < 1$ and all sufficiently large $n$, $a \cdot f(n/b) \le c \cdot f(n)$ must hold.
+**Regularity Condition for Case 3.** Case 3 also requires the *regularity condition*: for some constant $c < 1$ and all sufficiently large $n$, $a \cdot f(n/b) \le c \cdot f(n)$ must hold.
 
 **Worked Example:** For $T(n) = 3T(n/4) + cn^2$: $a=3$, $b=4$, $f(n)=cn^2$. Compute $n^{\log_4 3} \approx n^{0.79}$. Since $f(n) = cn^2$ grows polynomially faster than $n^{0.79}$ (i.e., $f(n) = \Omega(n^{\log_4 3 + \varepsilon})$ for $`\varepsilon \approx 1.21`$), this is **Case 3**, giving $T(n) = \Theta(n^2)$. The regularity condition also holds because $3f(n/4) = \frac{3}{16}f(n)$.
 
@@ -383,7 +383,7 @@ Step 3: p=5, r=6, mid=5 → A[5]=23 == 23 → found at index 5!
 
 Found in **3 comparisons** out of 10 elements (the maximum is $`\lfloor\log_2 10\rfloor + 1 = 4`$).
 
-> **Note:** Binary search can only be used on **sorted arrays**. To apply it to unsorted data, sorting at $O(n \log n)$ is required first, so for a single search, linear search ($`O(n)`$) may actually be more efficient. Sorting + binary search becomes advantageous when multiple searches are performed.
+Binary search can only be used on **sorted arrays**. To apply it to unsorted data, sorting at $O(n \log n)$ is required first, so for a single search, linear search ($`O(n)`$) may actually be more efficient. Sorting + binary search becomes advantageous when multiple searches are performed.
 
 ---
 
@@ -441,25 +441,7 @@ Variable `i` tracks the last index of the region of elements ≤ pivot. As `j` s
 
 ### 4.3 Partition: Step-by-Step Example
 
-Partitioning `A = [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]` with pivot = **15**:
-
-```text
-pivot = A[9] = 15,  i = -1
-
-j=0: A[0]=31 > 15         → skip              [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]
-j=1: A[1]=8  <= 15 → i=0  → swap(A[0],A[1]) [ 8, 31, 48, 73, 11, 3, 20, 29, 65, 15]
-j=2: A[2]=48 > 15         → skip              [ 8, 31, 48, 73, 11, 3, 20, 29, 65, 15]
-j=3: A[3]=73 > 15         → skip              [ 8, 31, 48, 73, 11, 3, 20, 29, 65, 15]
-j=4: A[4]=11 <= 15 → i=1  → swap(A[1],A[4]) [ 8, 11, 48, 73, 31, 3, 20, 29, 65, 15]
-j=5: A[5]=3  <= 15 → i=2  → swap(A[2],A[5]) [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
-j=6: A[6]=20 > 15         → skip              [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
-j=7: A[7]=29 > 15         → skip              [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
-j=8: A[8]=65 > 15         → skip              [ 8, 11,  3, 73, 31, 48, 20, 29, 65, 15]
-
-Final: swap A[i+1]=A[3] and A[r]=A[9]:
-     [ 8, 11,  3, 15, 31, 48, 20, 29, 65, 73]
-                   ^pivot (index 3)
-```
+We partition the same array as in the example of Week 3, Section 3.7, `A = [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]`, around the pivot 15. With 0-based indices, starting from `i = -1`, each time `j` meets an element no greater than the pivot, 8 (`j=1`), 11 (`j=4`), and 3 (`j=5`), `i` is increased to 0, 1, and 2 and `A[i]` is swapped with `A[j]`, while 31, 48, 73, 20, 29, and 65, which are greater than the pivot, are skipped. After these swaps the array is `[8, 11, 3, 73, 31, 48, 20, 29, 65, 15]`, and swapping `A[i+1] = A[3]` with the pivot `A[9]` at the end places the pivot at index 3.
 
 Result: `[8, 11, 3 | 15 | 31, 48, 20, 29, 65, 73]`
 
@@ -479,7 +461,7 @@ $$T(n) = \frac{1}{n}\sum_{i=0}^{n-1}[T(i) + T(n-1-i)] + \Theta(n) = \Theta(n \lo
 
 **Space:** $O(\log n)$ average (recursion stack), $O(n)$ worst case
 
-> **Note:** **Inputs That Cause the Worst Case.** With a PARTITION that uses the last element as pivot, an already sorted (or reverse-sorted) array produces a split of sizes 0 and $n-1$ every time, which is the worst case. To prevent this, in practice strategies such as **random pivot** and **median-of-three** are used.
+**Inputs That Cause the Worst Case.** With a PARTITION that uses the last element as pivot, an already sorted (or reverse-sorted) array produces a split of sizes 0 and $n-1$ every time, which is the worst case. To prevent this, in practice strategies such as **random pivot** and **median-of-three** are used.
 
 **Randomized Partition:** Pick a random index $r'$ in $[p..r]$, swap $A[r']$ with $A[r]$, then call PARTITION as before. This simple modification avoids worst-case behavior on sorted or nearly-sorted input.
 
@@ -556,52 +538,11 @@ Step 3: PARTITION [8, 11] with pivot=11
 Step 4: Only one element → return 8
 ```
 
-> **Note:** Step 2 of the trace above writes the result as [3 | 8, 11], but applying the PARTITION of Section 4.2 to [8, 11, 3] exactly swaps the pivot 3 with the first element 8, giving [3 | 11, 8]. In that case, Step 3 partitions [11, 8] around the pivot 8 to get [8 | 11] with k = 1, and since i = 1 = k, it returns the pivot 8 immediately. Either way, the answer is 8.
+Step 2 of the trace above writes the result as [3 | 8, 11], but applying the PARTITION of Section 4.2 to [8, 11, 3] exactly swaps the pivot 3 with the first element 8, giving [3 | 11, 8]. In that case, Step 3 partitions [11, 8] around the pivot 8 to get [8 | 11] with k = 1, and since i = 1 = k, it returns the pivot 8 immediately. Either way, the answer is 8.
 
 ### 5.4 Selection Example 2: 7th Smallest Element
 
-```text
-Input: [31, 8, 48, 73, 11, 3, 20, 29, 65, 15]   Find: i=7
-
-Step 1: PARTITION with pivot=15
-  Result: [8, 11, 3 | 15 | 31, 48, 20, 29, 65, 73]
-  Left group has 3 elements, pivot is k=4
-
-  i=7 > k=4 → search right group [31, 48, 20, 29, 65, 73]
-              for (7-4)=3rd smallest element
-
-Step 2: Recurse on [31, 48, 20, 29, 65, 73], find 3rd smallest
-  PARTITION with pivot=73
-  Result: [31, 48, 20, 29, 65 | 73]
-  Pivot position k=6
-
-  i=3 < k=6 → search left group [31, 48, 20, 29, 65]
-
-Step 3: Recurse on [31, 48, 20, 29, 65], find 3rd smallest
-  PARTITION with pivot=65
-  Result: [31, 48, 20, 29 | 65]
-  Pivot position k=5
-
-  i=3 < k=5 → search left group [31, 48, 20, 29]
-
-Step 4: Recurse on [31, 48, 20, 29], find 3rd smallest
-  PARTITION with pivot=29
-  Result: [20 | 29 | 31, 48]
-  Pivot position k=2
-
-  i=3 > k=2 → search right group [31, 48] for (3-2)=1st smallest
-
-Step 5: Recurse on [31, 48], find 1st smallest
-  PARTITION with pivot=48
-  Result: [31 | 48]
-  Pivot position k=2
-
-  i=1 < k=2 → search left group [31]
-
-Step 6: Only one element → return 31
-
-Answer: The 7th smallest element is 31.
-```
+Searching the same array for $i = 7$, the same procedure as in Section 5.3 proceeds into the right group. The pivot 15 has rank $k = 4$, so we look for the $7 - 4 = 3$rd smallest element in the right group [31, 48, 20, 29, 65, 73]. At the pivots 73 ($k = 6$) and 65 ($k = 5$), $i = 3 < k$, so the search narrows to the left group. Partitioning [31, 48, 20, 29] around the pivot 29 gives [20 | 29 | 31, 48] with $k = 2$, so we look for the $3 - 2 = 1$st smallest in the right group [31, 48], and the one element left of the pivot 48 ($k = 2$), **31**, is the answer.
 
 ### 5.5 Selection: Average Time Analysis
 
@@ -649,7 +590,7 @@ LINEAR-SELECT(A, p, r, i)
 
 **Key insight:** M is **guaranteed to be a balanced pivot**. Roughly $3n/10$ or more elements are smaller than M, and roughly $3n/10$ or more are larger.
 
-> **Note:** The reason for grouping by 5 is that grouping by 3 yields a recurrence $T(n) = T(n/3) + T(2n/3) + \Theta(n)$, which does not achieve linear time, while 7 or more unnecessarily increases the within-group sorting cost. 5 is the smallest group size that guarantees linear time.
+The reason for grouping by 5 is that grouping by 3 yields a recurrence $T(n) = T(n/3) + T(2n/3) + \Theta(n)$, which does not achieve linear time, while 7 or more unnecessarily increases the within-group sorting cost. 5 is the smallest group size that guarantees linear time.
 
 ### 5.8 Median of Medians: Step-by-Step Example
 
@@ -718,7 +659,7 @@ $$\therefore T(n) = O(n)$$
 
 $T(n) = \Omega(n)$ is trivial, so: $T(n) = \Theta(n)$
 
-> **Note:** **Condition for Linear Time.** The condition $1/5 + 7/10 = 9/10 < 1$ is the key to guaranteeing linear time. If this sum were ≥ 1, the geometric decrease would not hold and linear time would not be achieved. Both the choice of group size 5 and the reason the algorithm is linear are explained by this condition.
+**Condition for Linear Time.** The condition $1/5 + 7/10 = 9/10 < 1$ is the key to guaranteeing linear time. If this sum were ≥ 1, the geometric decrease would not hold and linear time would not be achieved. Both the choice of group size 5 and the reason the algorithm is linear are explained by this condition.
 
 ---
 

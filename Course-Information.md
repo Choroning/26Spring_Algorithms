@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -104,3 +104,4 @@
 | Lecture Materials | [Instructor's Markdown notes and slides (GitHub)](https://github.com/codingchild2424/2026-lecture-algorithm) |
 | Coding Practice | [Baekjoon](https://www.acmicpc.net/), [Programmers](https://programmers.co.kr/), [LeetCode](https://leetcode.com/), [Codeforces](https://codeforces.com/), [solved.ac](https://solved.ac/) |
 | Algorithm Visualizations | [VisuAlgo](https://visualgo.net/), [Data Structure Visualizations](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html) |
+| Supplementary-Unit Reference | T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, *Introduction to Algorithms*, 4th ed. Cambridge, MA, USA: MIT Press, 2022. The stable matching in Chapter 26 follows Section 25.2 of this edition, and the other sources are listed in the references of Chapter 26. |

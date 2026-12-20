@@ -2,7 +2,9 @@
 
 [Repository Guide](../README.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-20
+
+## Lecture Units
 
 | Unit | Topics | Documents |
 |:-----|:-----|:-----|
@@ -18,3 +20,11 @@
 | [Week 12 Graph Algorithms II](Week12_Graph-Algorithms-II/) | Optimal substructure of shortest paths and relaxation, Dijkstra's algorithm, the Bellman-Ford algorithm, the Floyd-Warshall algorithm, DAG shortest paths, strongly connected components and Kosaraju's algorithm, implementing Dijkstra with a heap and lazy deletion and Bellman-Ford, Dijkstra with negative weights, route finding on a campus map | [Lecture notes](Week12_Graph-Algorithms-II/Concepts_Lecture.md), [Lab notes](Week12_Graph-Algorithms-II/Concepts_Lab.md) |
 | [Week 13 NP-Completeness and Approximation Algorithms](Week13_NP-Completeness-and-Approximation-Algorithms/) | Complexity classes of problems, decision and optimization problems, the classes P and NP, polynomial-time reductions, NP-hard and NP-complete, NP-completeness proofs, handling NP-complete problems in practice and an overview of approximation algorithms | [Lecture notes](Week13_NP-Completeness-and-Approximation-Algorithms/Concepts_Lecture.md) |
 | [Week 14 Approximation Algorithms](Week14_Approximation-Algorithms/) | Approximation ratio and the indirect-optimal technique, the MST-based 2-approximation for TSP, the maximal-matching 2-approximation for vertex cover, four greedy heuristics for bin packing, a 2-approximation for job scheduling, the farthest-first 2-approximation for k-clustering | [Lecture notes](Week14_Approximation-Algorithms/Concepts_Lecture.md) |
+
+## Supplementary Units
+
+These units supplement topics not covered in class. Chapter 26 covers maximum flow and bipartite matching from Chapter 26 of the textbook, together with stable matching from Section 25.2 of the fourth edition of the textbook.
+
+| Unit | Topics | Documents |
+|:-----|:-----|:-----|
+| [Chapter 26 Maximum Flow and Matching](Ch26_Maximum-Flow-and-Matching/) | Flow networks and flows, antiparallel edges, supersources and supersinks, residual networks and augmenting paths, the Ford-Fulkerson method and cancellation of flow, net flow and capacity of cuts, the max-flow min-cut theorem and finding a minimum cut, the running time of the Ford-Fulkerson method, the Edmonds-Karp algorithm and its analysis, the push-relabel method and the recent almost-linear-time algorithm, the flow reduction for maximum bipartite matching and the integrality theorem, stable matching and blocking pairs, the Gale-Shapley algorithm and optimality for the proposing side, Python implementations of the Edmonds-Karp algorithm, bipartite matching, and the Gale-Shapley algorithm | [Lecture notes](Ch26_Maximum-Flow-and-Matching/Concepts_Lecture.md) |

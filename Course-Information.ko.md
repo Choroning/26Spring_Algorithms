@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-08
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -104,3 +104,4 @@
 | 강의자료 | [교수자 제공 Markdown 노트 및 슬라이드 (GitHub)](https://github.com/codingchild2424/2026-lecture-algorithm) |
 | 코딩 연습 | [백준](https://www.acmicpc.net/), [프로그래머스](https://programmers.co.kr/), [LeetCode](https://leetcode.com/), [Codeforces](https://codeforces.com/), [solved.ac](https://solved.ac/) |
 | 알고리즘 시각화 | [VisuAlgo](https://visualgo.net/), [자료구조 시각화](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html) |
+| 보충 단원 참고 자료 | T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, *Introduction to Algorithms*, 4th ed. Cambridge, MA, USA: MIT Press, 2022. 26장의 안정 매칭은 이 판의 25.2절을 따랐고, 그 밖의 출처는 26장의 참고 문헌에 적었습니다. |

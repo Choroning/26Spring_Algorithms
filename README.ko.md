@@ -24,6 +24,7 @@
 
 - `Lecture-Notes/`에는 주차별(`Week##`) 강의 노트가 있고, 1\~6주차와 10\~12주차에는 실습 노트가 함께 있습니다.
 - `Coursework/`에는 과제(안내문, 해설, 웹 앱 풀이 코드), 실습 코드와 해설, 중간고사 대비 자료, 팀 단위 텀 프로젝트가 있습니다.
+- `Ch26`은 수업에서 다루지 않은 최대 유량과 매칭을 교재 26장을 바탕으로 보충한 단원이므로, [강의 정보 문서](Course-Information.ko.md)의 진도 표의 어느 주차에도 대응하지 않습니다.
 - 모든 노트는 영어(`.md`)와 한국어(`.ko.md`) 파일이 짝을 이룹니다.
 
 > **🤖 생성형 AI 도구 사용**
@@ -61,7 +62,7 @@
 
 ```plaintext
 26Spring_Algorithms
-├── Lecture-Notes               Weekly lecture notes and lab notes
+├── Lecture-Notes               Weekly lecture notes, lab notes, and a supplementary unit
 ├── Coursework                  Assignments, lab code, midterm preparation, team-based term project
 ├── images                      Figures for all documents
 ├── Course-Information.ko.md    Course operations
