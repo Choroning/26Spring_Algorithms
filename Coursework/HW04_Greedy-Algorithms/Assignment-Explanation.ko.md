@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 16
 
@@ -48,7 +48,7 @@
 
 > **풀어 보기:** 이 문서는 정답과 풀이를 담고 있다. 먼저 [과제 안내문](Original/Assignment.ko.md)의 문제를 직접 풀어 본 뒤 읽는다.
 
-5주차 가정 과제는 강의실 하나에 들어온 예약 요청 가운데 서로 겹치지 않는 예약을 가능한 한 많이 고르는 **강의실 예약 시스템** 웹 앱을 만드는 과제이다. 선택에는 그리디 활동 선택 알고리즘을 쓰고, 웹 화면에서 예약을 직접 추가하거나 무작위로 만든 뒤 스케줄링 결과를 타임라인과 단계별 추적표로 보여 주어야 한다. 백엔드는 Python(FastAPI 또는 Flask), 프런트엔드는 HTML, CSS, JavaScript로 만들며, 소스 코드와 2쪽 이내의 보고서를 함께 제출한다. 활동 선택 문제의 이론은 [5주차 이론 5절](../../Lecture-Notes/Week05_Greedy-Algorithms/Concepts_Lecture.ko.md#5-활동-선택-문제)에, 같은 문제를 다루는 회의실 예약 시스템 예제는 [5주차 실습 3.1절](../../Lecture-Notes/Week05_Greedy-Algorithms/Concepts_Lab.ko.md#31-b-1-회의실-예약-시스템)에 있다.
+5주차 가정 과제는 강의실 하나에 들어온 예약 요청 가운데 서로 겹치지 않는 예약을 가능한 한 많이 고르는 **강의실 예약 시스템** 웹 앱을 만드는 과제이다. 선택에는 그리디 활동 선택 알고리즘을 쓰고, 웹 화면에서 예약을 직접 추가하거나 무작위로 만든 뒤 스케줄링 결과를 타임라인과 단계별 추적표로 보여 주어야 한다. 백엔드는 Python(FastAPI 또는 Flask), 프런트엔드는 HTML, CSS, JavaScript로 만들며, 소스코드와 2쪽 이내의 보고서를 함께 제출한다. 활동 선택 문제의 이론은 [5주차 이론 5절](../../Lecture-Notes/Week05_Greedy-Algorithms/Concepts_Lecture.ko.md#5-활동-선택-문제)에, 같은 문제를 다루는 회의실 예약 시스템 예제는 [5주차 실습 3.1절](../../Lecture-Notes/Week05_Greedy-Algorithms/Concepts_Lab.ko.md#31-b-1-회의실-예약-시스템)에 있다.
 
 ```text
 Coursework/HW04_Greedy-Algorithms/

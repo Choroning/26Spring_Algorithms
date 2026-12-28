@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 15
 
@@ -49,7 +49,7 @@
 
 > **풀어 보기:** 이 문서는 정답과 풀이를 담고 있다. 먼저 [과제 안내문](Original/Assignment.ko.md)의 문제를 직접 풀어 본 뒤 읽는다.
 
-6주차 가정 과제는 두 문서를 비교하여 LCS(최장 공통 부분 수열, Longest Common Subsequence) 알고리즘으로 유사도를 계산하는 **표절 검사기** 웹 앱을 만드는 과제이다. 동적 프로그래밍으로 두 텍스트의 DP 표를 만들고, 표를 역추적하여 LCS를 찾고, 유사도 점수와 색으로 구분한 diff 보기를 화면에 보여 주어야 한다. 백엔드는 Python(FastAPI 또는 Flask), 프런트엔드는 HTML, CSS, JavaScript로 만들며, 소스 코드와 2쪽 이내의 보고서를 함께 제출한다. LCS의 정의와 점화식은 [6주차 이론 2.1\~2.4절](../../Lecture-Notes/Week06_Dynamic-Programming/Concepts_Lecture.ko.md#21-lcs-문제-정의)에, DP 표를 출력하는 실습은 [6주차 실습 2.2절](../../Lecture-Notes/Week06_Dynamic-Programming/Concepts_Lab.ko.md#22-a-2-lcs와-dp-테이블-시각화)에, LCS 기반 diff 뷰어 예제는 [6주차 실습 3.1절](../../Lecture-Notes/Week06_Dynamic-Programming/Concepts_Lab.ko.md#31-b-1-텍스트-diff-뷰어)에 있다.
+6주차 가정 과제는 두 문서를 비교하여 LCS(최장 공통 부분 수열, Longest Common Subsequence) 알고리즘으로 유사도를 계산하는 **표절 검사기** 웹 앱을 만드는 과제이다. 동적 프로그래밍으로 두 텍스트의 DP 표를 만들고, 표를 역추적하여 LCS를 찾고, 유사도 점수와 색으로 구분한 diff 보기를 화면에 보여 주어야 한다. 백엔드는 Python(FastAPI 또는 Flask), 프런트엔드는 HTML, CSS, JavaScript로 만들며, 소스코드와 2쪽 이내의 보고서를 함께 제출한다. LCS의 정의와 점화식은 [6주차 이론 2.1\~2.4절](../../Lecture-Notes/Week06_Dynamic-Programming/Concepts_Lecture.ko.md#21-lcs-문제-정의)에, DP 표를 출력하는 실습은 [6주차 실습 2.2절](../../Lecture-Notes/Week06_Dynamic-Programming/Concepts_Lab.ko.md#22-a-2-lcs와-dp-테이블-시각화)에, LCS 기반 diff 뷰어 예제는 [6주차 실습 3.1절](../../Lecture-Notes/Week06_Dynamic-Programming/Concepts_Lab.ko.md#31-b-1-텍스트-diff-뷰어)에 있다.
 
 ```text
 Coursework/HW05_Dynamic-Programming/

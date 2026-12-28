@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 2, 6, 7
 
@@ -66,7 +66,7 @@
 
 ### 1.1 과제 개요
 
-3주차 가정 과제로, 곡 목록을 여러 기준으로 정렬하는 **음악 재생 목록 관리기**(music playlist manager) 웹 앱을 만든다. 서로 다른 정렬 알고리즘으로 재생 목록을 정렬하고, 재생 목록이 커질 때 정렬 성능이 어떻게 달라지는지 비교해야 한다. 백엔드는 Python(FastAPI 또는 Flask), 프런트엔드는 HTML, CSS, JavaScript로 만들며, 소스 코드와 2쪽 이내의 보고서를 제출한다. [3주차 이론](../../Lecture-Notes/Week03_Arrays-Stacks-Queues-and-Basic-Sorting-Algorithms/Concepts_Lecture.ko.md)의 정렬 알고리즘과 이어진다. 문제의 원문은 [과제 안내문](Original/Assignment.ko.md)에 있다.
+3주차 가정 과제로, 곡 목록을 여러 기준으로 정렬하는 **음악 재생 목록 관리기**(music playlist manager) 웹 앱을 만든다. 서로 다른 정렬 알고리즘으로 재생 목록을 정렬하고, 재생 목록이 커질 때 정렬 성능이 어떻게 달라지는지 비교해야 한다. 백엔드는 Python(FastAPI 또는 Flask), 프런트엔드는 HTML, CSS, JavaScript로 만들며, 소스코드와 2쪽 이내의 보고서를 제출한다. [3주차 이론](../../Lecture-Notes/Week03_Arrays-Stacks-Queues-and-Basic-Sorting-Algorithms/Concepts_Lecture.ko.md)의 정렬 알고리즘과 이어진다. 문제의 원문은 [과제 안내문](Original/Assignment.ko.md)에 있다.
 
 ### 1.2 디렉토리 구성
 
@@ -90,7 +90,7 @@ Coursework/HW02_Arrays-Stacks-Queues-and-Basic-Sorting-Algorithms/
 
 *그림 1. HW2 과제의 디렉토리 구성*
 
-`Solution/`은 제출한 소스 코드이며, 안내문이 정한 제출 구성(`app.py`, `static/`, `requirements.txt`)을 그대로 따른다.
+`Solution/`은 제출한 소스코드이며, 안내문이 정한 제출 구성(`app.py`, `static/`, `requirements.txt`)을 그대로 따른다.
 
 ### 1.3 설치와 실행
 
@@ -788,7 +788,7 @@ O(n²) 정렬도 다음 경우에는 여전히 쓸 만하다.
 - **작은 n (50개 미만):** N = 100에서도 모든 알고리즘이 2.5 ms 안에 끝났다. 단순한 알고리즘은 상수 계수가 작고 재귀 호출의 오버헤드가 없다.
 - **거의 정렬된 데이터:** 삽입 정렬은 최선의 경우 O(n)이므로, 이미 정렬된 목록에 곡을 조금씩 추가하며 순서를 유지하는 데 알맞다. 6.5절에서 정렬된 900곡을 비교 899번, 이동 0번에 처리한 것이 그 예이다. 조기 종료가 있는 버블 정렬도 마찬가지이다.
 - **메모리 제약:** 선택 정렬과 삽입 정렬은 추가 공간이 O(1)이고, 병합 정렬은 O(n)이 필요하다. 메모리가 작은 임베디드 시스템에서는 이 차이가 중요하다.
-- **쓰기 비용이 큰 저장 장치:** 선택 정렬은 교환을 많아야 n−1번 한다. 표 10에서 선택 정렬의 교환이 모든 크기에서 가장 적었듯이, 원소를 옮기는 비용이 비교보다 훨씬 큰 환경에서는 이 성질이 장점이 된다.
+- **쓰기 비용이 큰 저장장치:** 선택 정렬은 교환을 많아야 n−1번 한다. 표 10에서 선택 정렬의 교환이 모든 크기에서 가장 적었듯이, 원소를 옮기는 비용이 비교보다 훨씬 큰 환경에서는 이 성질이 장점이 된다.
 - **혼합 정렬의 일부:** Python의 `sorted`와 `list.sort`가 쓰는 Timsort는 짧은 구간을 이진 삽입 정렬로 최소 길이 minrun(32\~64)까지 늘려 정렬한 뒤 병합 정렬처럼 합친다. 원소가 64개보다 적으면 전체를 이진 삽입 정렬로 처리한다 [1]. 작은 구간에서는 삽입 정렬의 낮은 오버헤드를, 큰 입력에서는 병합의 확장성을 함께 얻는다.
 
 ---

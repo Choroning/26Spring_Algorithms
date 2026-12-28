@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 4, 33
 
@@ -57,7 +57,7 @@
 
 - **백엔드:** Python의 Flask (`Solution/app.py`)
 - **프런트엔드:** HTML, CSS, JavaScript와 Canvas (`Solution/static/`)
-- **제출물:** 소스 코드(`.zip`)와 2쪽 이내의 보고서(`.pdf`)
+- **제출물:** 소스코드(`.zip`)와 2쪽 이내의 보고서(`.pdf`)
 
 ### 1.2 디렉토리 구성
 
@@ -192,7 +192,7 @@ flowchart LR
 
 ### 3.3 무작위 점 생성
 
-`/generate`의 규칙은 다음과 같다. 요청 본문의 n을 정수로 바꾸어 2 이상 50,000 이하로 제한하고, 800×600 캔버스의 가장자리에서 10픽셀 안쪽인 x ∈ [10, 790], y ∈ [10, 590] 범위에서 균등 분포로 점을 만든다.
+`/generate`의 규칙은 다음과 같다. 요청 본문의 n을 정수로 바꾸어 2 이상 50,000 이하로 제한하고, 800×600 캔버스의 가장자리에서 10픽셀 안쪽인 x ∈ [10, 790], y ∈ [10, 590] 범위에서 균등분포로 점을 만든다.
 
 ```python
 @app.route("/generate", methods=["POST"])
