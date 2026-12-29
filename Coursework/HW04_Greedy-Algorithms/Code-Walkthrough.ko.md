@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 16
 
@@ -52,7 +52,7 @@
 
 > **풀어 보기:** 이 문서는 작성한 코드 전체와 줄별 설명을 담고 있다. 먼저 [과제 안내문](Original/Assignment.ko.md)의 문제를 직접 풀어 본 뒤 읽는다.
 
-짝이 되는 문서 [HW4 과제 해설](Assignment-Explanation.ko.md)은 요구사항, 설계, 테스트, 보고서의 분석 질문을 정리한다. 이 문서는 `Solution`의 다섯 파일을 처음부터 끝까지 읽는다. 줄 번호는 모두 각 파일 기준이다. `app.py`(87줄)는 Flask 백엔드, `static/index.html`(54줄)은 화면 구조, `static/app.js`(139줄)는 화면의 동작, `static/style.css`(188줄)는 화면 스타일, `requirements.txt`(1줄)는 의존성 목록이다.
+짝이 되는 문서 [HW4 과제 해설](Assignment-Explanation.ko.md)은 요구 사항, 설계, 테스트, 보고서의 분석 질문을 정리한다. 이 문서는 `Solution`의 다섯 파일을 처음부터 끝까지 읽는다. 줄 번호는 모두 각 파일 기준이다. `app.py`(87줄)는 Flask 백엔드, `static/index.html`(54줄)은 화면 구조, `static/app.js`(139줄)는 화면의 동작, `static/style.css`(188줄)는 화면 스타일, `requirements.txt`(1줄)는 의존성 목록이다.
 
 | 파일 | 줄 | 부분 | 역할 |
 |:-----|:-----|:-----|:-----|

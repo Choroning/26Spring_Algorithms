@@ -12,7 +12,7 @@
 
 - [레포지토리 소개](#about-this-repository)
 - [강의 정보](#course-information)
-- [사전 요구사항](#prerequisites)
+- [사전 요구 사항](#prerequisites)
 - [레포지토리 구조](#repository-structure)
 - [라이선스](#license)
 
@@ -45,7 +45,7 @@
 알고리즘의 설계, 분석, 구현을 다룹니다. 알고리즘의 정확성과 시간 복잡도, 공간 복잡도 분석을 배우고, 분할 정복, 탐욕법, 동적 프로그래밍, 그래프 알고리즘 같은 핵심 설계 패러다임을 학습합니다. 교수자와 연구실, 수업 일정과 형식, 평가, 수업 운영 규정, 주차별 계획 및 진도, 참고 자료는 [강의 정보 문서](Course-Information.ko.md)에 정리했습니다.
 
 <br><a name="prerequisites"></a>
-## ✅ 사전 요구사항
+## ✅ 사전 요구 사항
 
 - 자료구조와 기본 프로그래밍에 대한 이해
 - Python 인터프리터 설치

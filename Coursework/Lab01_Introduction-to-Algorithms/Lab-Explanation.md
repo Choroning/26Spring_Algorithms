@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Lab-Explanation.md) | [한국어](Lab-Explanation.ko.md)
 
-> **Last Updated:** 2026-12-17
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Trace, together with the program output, how the iterative and recursive binary searches narrow the search range

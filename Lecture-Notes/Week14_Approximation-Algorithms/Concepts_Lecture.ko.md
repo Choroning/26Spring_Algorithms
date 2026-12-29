@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Algorithms, Cormen, Leiserson, Rivest, and Stein, Ch 35
 
@@ -238,7 +238,7 @@ $$
 
 ### 3.1 문제
 
-그래프 $G = (V, E)$의 **정점 덮개(vertex cover)** 는 모든 간선의 끝점 중 적어도 하나가 속하는 부분집합 $S \subseteq V$이다. **목표:** 크기가 최소인 정점 덮개를 찾는다.
+그래프 $G = (V, E)$의 **정점 덮개(vertex cover)** 는 모든 간선의 끝점 중 적어도 하나가 속하는 부분 집합 $S \subseteq V$이다. **목표:** 크기가 최소인 정점 덮개를 찾는다.
 
 **실세계 비유:** 모든 복도(간선)가 감시되도록 교차로(정점)에 CCTV 카메라를 최소 개수로 설치하는 문제와 같다.
 
